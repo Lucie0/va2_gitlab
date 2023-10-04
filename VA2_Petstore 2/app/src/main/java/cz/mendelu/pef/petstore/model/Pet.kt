@@ -27,8 +27,8 @@ data class Pet(
     var id: Long?, // null kvuli nejistote a neznalosti api -- nedostatecna dokumentace
     @Json(name = "category")
     var category: Category?,
-    var name: String,
+    var name: String?,
     var photoUrls: List<String>?,
     var tags: List<Tag>?,
-    var status: String
+    var status: String?
 )

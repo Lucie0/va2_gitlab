@@ -2,6 +2,8 @@ package cz.mendelu.pef.petstore.di
 
 import cz.mendelu.pef.petstore.communication.pets.PetsAPI
 import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
+import cz.mendelu.pef.petstore.communication.user.LoginResponsesAPI
+import cz.mendelu.pef.petstore.communication.user.LoginResponsesRemoteRepositoryImpl
 
 import dagger.Module
 import dagger.Provides
@@ -15,6 +17,10 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideRepository(petsAPI: PetsAPI): PetsRemoteRepositoryImpl = PetsRemoteRepositoryImpl(petsAPI)
+    fun providePetsRepository(petsAPI: PetsAPI): PetsRemoteRepositoryImpl = PetsRemoteRepositoryImpl(petsAPI)
+
+    @Provides
+    @Singleton
+    fun provideLoginResponsesRepository(loginResponsesAPI: LoginResponsesAPI): LoginResponsesRemoteRepositoryImpl = LoginResponsesRemoteRepositoryImpl(loginResponsesAPI)
 
 }

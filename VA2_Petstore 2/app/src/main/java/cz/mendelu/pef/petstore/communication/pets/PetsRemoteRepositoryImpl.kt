@@ -9,9 +9,9 @@ import javax.inject.Inject
 
 // vytvoreni nove tridy -> DI Module
 class PetsRemoteRepositoryImpl
-    @Inject constructor(private val petsAPI: PetsAPI)
-    : IPetsRemoteRepository {
+@Inject constructor(private val petsAPI: PetsAPI) : IPetsRemoteRepository {
     // potreba injectnout API, nezajima nas uz Retrofit
+    /*
     override suspend fun findByStatus(status: String): CommunicationResult<List<Pet>> {
         try {
             val response = withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
@@ -20,9 +20,16 @@ class PetsRemoteRepositoryImpl
             if (response.isSuccessful) {
                 // dosla ze serveru 200, ale muze dojit prazdna odpoved
                 if (response.body() != null) {
-                    // vse je ok
-                    return CommunicationResult.Success(response.body()!!)
+                    // not null body
+//                    if (response.body().size != 0) {
+                        // vse je ok
+                        // neni prazdny seznam
+                        return CommunicationResult.Success(response.body()!!)
+//                    } else {
+//                        return CommunicationResult.Error(Error(response.code(), response.errorBody().toString()))
+//                    }
                 } else {
+                    // null body
                     //chyba -- chybi data v odpovedi
                     return CommunicationResult.Error(
                         Error(response.code(), response.errorBody().toString())
@@ -37,5 +44,14 @@ class PetsRemoteRepositoryImpl
         } catch (ex: Exception) {
             return CommunicationResult.Exception(ex)
         }
+    }
+    */
+
+    override suspend fun findByStatus(status: String): CommunicationResult<List<Pet>> {
+        return processResponse(
+            withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
+                petsAPI.findByStatus(status)
+            }
+        )
     }
 }

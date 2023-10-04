@@ -19,7 +19,7 @@ import javax.inject.Inject
 class ListOfPetsVM @Inject constructor(
     private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl
 ) : BaseViewModel() {
-    // programator rozhoduje, kdy bude inicialovana komunikace a kdy bude volana -- nenechat ji na pozadi bezet samo o sobe
+    // programator rozhoduje, kdy bude inicialovana komunikace a kdy bude volana -- NEnechat ji na pozadi bezet samo o sobe
 
     // ve chvili, kdy se inicializuje VM, tak se provede metoda
     init {
@@ -57,10 +57,21 @@ class ListOfPetsVM @Inject constructor(
                     )
                 }
                 is CommunicationResult.Success -> {
-                    petsUIState.value = UIState(
-                        loading = false,
-                        data = result.data,
-                        errors = null)
+                    if (result.data.size > 0) {
+                        // neprazdny list
+                        petsUIState.value = UIState(
+                            loading = false,
+                            data = result.data,
+                            errors = null
+                        )
+                    } else {
+                        // prazdny list
+                        petsUIState.value = UIState(
+                            loading = false,
+                            data = null,
+                            errors = ListOfPetsErrors(R.string.empty_list)
+                        )
+                    }
                 }
             }
         }

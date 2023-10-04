@@ -75,7 +75,8 @@ fun BaseScreen(
             if (placeholderScreenContent != null){
                 PlaceHolderScreen(
                     modifier = Modifier.padding(it),
-                    content = placeholderScreenContent)
+                    content = placeholderScreenContent
+                )
             } else if (showLoading){
                 LoadingScreen(modifier = Modifier.padding(it))
             } else {
