@@ -1,0 +1,11 @@
+package cz.mendelu.pef.petstore.communication.pets
+
+import cz.mendelu.pef.petstore.architecture.CommunicationResult
+import cz.mendelu.pef.petstore.model.Pet
+import retrofit2.http.Query
+
+interface IPetsRemoteRepository {
+
+    // fce jmeno nejlepe stejne jako PetsAPI
+    suspend fun findByStatus(status: String): CommunicationResult<List<Pet>>
+}
