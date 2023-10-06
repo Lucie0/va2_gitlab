@@ -1,0 +1,80 @@
+package cz.mendelu.pef.petstore.ui.screens.listofpets
+
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import cz.mendelu.pef.petstore.R
+import cz.mendelu.pef.petstore.architecture.BaseViewModel
+import cz.mendelu.pef.petstore.architecture.CommunicationResult
+import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
+import cz.mendelu.pef.petstore.model.Pet
+import cz.mendelu.pef.petstore.model.UIState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
+
+@HiltViewModel // oznaceni, ze se jedna o DI
+class ListOfPetsVM @Inject constructor(
+    private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl
+) : BaseViewModel() {
+    // programator rozhoduje, kdy bude inicialovana komunikace a kdy bude volana -- NEnechat ji na pozadi bezet samo o sobe
+
+    // ve chvili, kdy se inicializuje VM, tak se provede metoda
+    init {
+        loadPets()
+    }
+
+    val petsUIState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = mutableStateOf(UIState())
+
+    var petsStatus = "available"
+
+    fun loadPets() {
+        launch {
+            val result = withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
+                petsRemoteRepositoryImpl.findByStatus(petsStatus) // parametr, ktery je v ramci api
+            }
+            when (result) {
+                is CommunicationResult.CommunicationError -> {
+                    petsUIState.value = UIState(
+                        loading = false,
+                        data = null,
+                        errors = ListOfPetsErrors(R.string.no_internet_connection) // "communication error" resource code
+                    )
+
+                }
+                is CommunicationResult.Error -> {
+                    petsUIState.value = UIState(
+                        loading = false,
+                        data = null,
+                        errors = ListOfPetsErrors(R.string.failed_to_load_the_list) // "exception" resource code
+                    )
+                }
+                is CommunicationResult.Exception -> {
+                    petsUIState.value = UIState(
+                        loading = false,
+                        data = null,
+                        errors = ListOfPetsErrors(R.string.unknown_error) // "exception" resource code
+                    )
+                }
+                is CommunicationResult.Success -> {
+                    if (result.data.isNotEmpty()) {
+                        // neprazdny list
+                        petsUIState.value = UIState(
+                            loading = false,
+                            data = result.data,
+                            errors = null
+                        )
+                    } else {
+                        // prazdny list
+                        petsUIState.value = UIState(
+                            loading = false,
+                            data = null,
+                            errors = ListOfPetsErrors(R.string.empty_list)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
