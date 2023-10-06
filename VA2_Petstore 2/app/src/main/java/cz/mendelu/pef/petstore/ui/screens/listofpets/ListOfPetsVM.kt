@@ -5,7 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
-import cz.mendelu.pef.petstore.communication.pets.IPetsRemoteRepository
 import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.UIState
@@ -28,10 +27,12 @@ class ListOfPetsVM @Inject constructor(
 
     val petsUIState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = mutableStateOf(UIState())
 
+    var petsStatus = "available"
+
     fun loadPets() {
         launch {
             val result = withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
-                petsRemoteRepositoryImpl.findByStatus("available") // parametr, ktery je v ramci api
+                petsRemoteRepositoryImpl.findByStatus(petsStatus) // parametr, ktery je v ramci api
             }
             when (result) {
                 is CommunicationResult.CommunicationError -> {
@@ -57,7 +58,7 @@ class ListOfPetsVM @Inject constructor(
                     )
                 }
                 is CommunicationResult.Success -> {
-                    if (result.data.size > 0) {
+                    if (result.data.isNotEmpty()) {
                         // neprazdny list
                         petsUIState.value = UIState(
                             loading = false,

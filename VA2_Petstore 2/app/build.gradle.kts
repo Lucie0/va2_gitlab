@@ -101,6 +101,9 @@ dependencies {
     implementation("androidx.datastore:datastore-core:1.0.0")
     implementation("androidx.datastore:datastore-preferences:1.0.0")
 
+    // Images
+    implementation("io.coil-kt:coil-compose:2.0.0-rc01")
+
 }
 
 // For Hilt

@@ -15,17 +15,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.model.LoginResponse
 import cz.mendelu.pef.petstore.model.UIState
 import cz.mendelu.pef.petstore.ui.elements.BaseScreen
+import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.petstore.ui.elements.RoundButton
 import cz.mendelu.pef.petstore.ui.elements.TextInputField
 import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsVM
 import cz.mendelu.pef.petstore.ui.theme.basicMargin
 
 
+@Destination(start = true)
 @Composable
 fun LoginScreen(
     navigator: DestinationsNavigator,
@@ -33,14 +36,28 @@ fun LoginScreen(
     val viewModel = hiltViewModel<LoginScreenViewModel>()
     val uiState: MutableState<UIState<LoginResponse, LoginErrors>> = rememberSaveable { mutableStateOf(UIState()) }
 
+    viewModel.loginResponsesUIState.value.let {
+        uiState.value = it
+    }
+
+    if (uiState.value.data != null) {
+        navigator.navigate("list_of_pets")
+    }
+
     BaseScreen(
-        topBarText = null,
-        showLoading = true,
-        placeholderScreenContent = null
+        topBarText = "Login",
+        showLoading = uiState.value.loading,
+        placeholderScreenContent = null,
+//        if (uiState.value.errors != null) {
+//            PlaceholderScreenContent(
+//                image = null,
+//                text = stringResource(id = uiState.value.errors!!.communicationError!!))
+//        } else null,
     ) {
         LoginScreenContent(
             paddingValues = it,
-            actions = viewModel
+            actions = viewModel,
+            uiState = uiState.value
         )
     }
 }
@@ -48,7 +65,8 @@ fun LoginScreen(
 @Composable
 fun LoginScreenContent(
     paddingValues: PaddingValues,
-    actions: LoginScreenActions
+    actions: LoginScreenActions,
+    uiState: UIState<LoginResponse, LoginErrors>
 ) {
 
     var username by rememberSaveable { mutableStateOf("") }
@@ -66,7 +84,10 @@ fun LoginScreenContent(
             onValueChange = {
                 username = it
             },
-            errorMessage = null
+            errorMessage = if (uiState.errors?.usernameError != null) {
+                stringResource(id = uiState.errors?.usernameError!!)
+            } else null
+
         )
 
         // PASSWORD -------------------------------
@@ -76,14 +97,22 @@ fun LoginScreenContent(
             onValueChange = {
                 password = it
             },
-            errorMessage = null,
+            errorMessage =
+            if (uiState.errors?.passwordError != null) {
+                stringResource(id = uiState.errors?.passwordError!!)
+            } else null,
             keyboardType = KeyboardType.Password
         )
 
         // BUTTON SIGN IN --------------------------
         RoundButton(
             text = stringResource(R.string.sign_in), onClick = {
-
+                println("----* Sign IN")
+                actions.login(
+                    username = username,
+                    password = password
+                )
+                //  todo navigate to list of pets
             })
 
     }
