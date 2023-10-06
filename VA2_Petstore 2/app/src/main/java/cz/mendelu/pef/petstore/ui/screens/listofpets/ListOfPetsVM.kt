@@ -1,5 +1,6 @@
 package cz.mendelu.pef.petstore.ui.screens.listofpets
 
+import android.webkit.URLUtil
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import cz.mendelu.pef.petstore.R
@@ -17,7 +18,7 @@ import javax.inject.Inject
 @HiltViewModel // oznaceni, ze se jedna o DI
 class ListOfPetsVM @Inject constructor(
     private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl
-) : BaseViewModel() {
+) : BaseViewModel(), ListOfPetsActions {
     // programator rozhoduje, kdy bude inicialovana komunikace a kdy bude volana -- NEnechat ji na pozadi bezet samo o sobe
 
     // ve chvili, kdy se inicializuje VM, tak se provede metoda
@@ -27,7 +28,7 @@ class ListOfPetsVM @Inject constructor(
 
     val petsUIState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = mutableStateOf(UIState())
 
-    var petsStatus = "available"
+    var petsStatus = "sold"
 
     fun loadPets() {
         launch {
@@ -76,5 +77,18 @@ class ListOfPetsVM @Inject constructor(
                 }
             }
         }
+    }
+
+    override fun validPhotoUrl(photoUrls: List<String>): String {
+//        return photoUrls.first { it.contains("https://") }
+        var photoUrlsCopy: MutableList<String> = arrayListOf()
+        photoUrlsCopy.addAll(photoUrls)
+        photoUrlsCopy.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
+
+        URLUtil.isValidUrl("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
+//        print("---*" + photoUrls.first { URLUtil.isValidUrl(it) })
+//        return photoUrlsCopy.first { URLUtil.isValidUrl(it) }
+
+        return photoUrlsCopy.first { URLUtil.isValidUrl(it) }
     }
 }

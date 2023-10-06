@@ -1,0 +1,5 @@
+package cz.mendelu.pef.petstore.ui.screens.listofpets
+
+interface ListOfPetsActions {
+    fun validPhotoUrl(photoUrls: List<String>): String
+}
