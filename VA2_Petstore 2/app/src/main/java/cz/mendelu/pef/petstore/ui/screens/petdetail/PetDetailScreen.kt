@@ -53,7 +53,7 @@ fun PetDetailScreen(
     }
 
     BaseScreen(
-        topBarText = "Detail of the Pet", //  ${uiState.value.data!!.name.toString()}", --> ERROR vyhazuje nullPointerEx???
+        topBarText = "Detail of the Pet ${pet.name ?: ""}", //--> ERROR vyhazuje nullPointerEx???
         drawFullScreenContent = false,
         showLoading = uiState.value.loading,
         placeholderScreenContent = if (uiState.value.errors != null) {
@@ -68,7 +68,7 @@ fun PetDetailScreen(
     ) {
         PetDetailScreenContent(
             paddingValues = it,
-            pet = uiState.value.data,
+            pet = pet,
         )
     }
 }
@@ -90,7 +90,7 @@ fun PetDetailScreenContent(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        if (pet!!.photoUrls != null) {
+        if (pet?.photoUrls != null) {
             pet.photoUrls!!.forEach {
                 // if photo url is valid? obalit to cele?
                 Image(
@@ -106,12 +106,12 @@ fun PetDetailScreenContent(
 //                item {
             Column() {
                 Text("Hello world!!!", color = Color.Black)
-                Text(pet!!.name ?: "No name",
+                Text(pet?.name ?: "No name",
                     color = Color.Black,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 30.sp
                 )
-                Text(pet.status ?: "No status", color = Color.Black)
+                Text(pet?.status ?: "No status", color = Color.Black)
 
 //                Text(
 //                text = "○ id: ${pet.id}",

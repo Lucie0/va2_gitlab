@@ -28,7 +28,7 @@ class PetDetailVM @Inject constructor(
     }
 
 
-    private fun loadPet() {
+    fun loadPet(id: Long) {
         launch {
             val result = withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
                 petsRemoteRepositoryImpl.getPetById(id) // parametr, ktery je v ramci api
