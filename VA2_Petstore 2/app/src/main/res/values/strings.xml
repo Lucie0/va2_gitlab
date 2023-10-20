@@ -13,4 +13,5 @@
     <string name="invalid_name_or_password">Invalid name or password</string>
     <string name="invalid_email_address">Invalid email address</string>
     <string name="password_must_have_at_least_7_characters">Password must have at least 7 characters</string>
+    <string name="failed_to_load_pet">Failed to load pet</string>
 </resources>

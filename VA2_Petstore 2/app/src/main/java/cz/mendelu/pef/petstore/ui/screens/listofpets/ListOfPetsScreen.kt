@@ -2,20 +2,18 @@ package cz.mendelu.pef.petstore.ui.screens.listofpets
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -25,11 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.capitalize
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.rememberAsyncImagePainter
@@ -41,9 +35,11 @@ import cz.mendelu.pef.petstore.model.Tag
 import cz.mendelu.pef.petstore.model.UIState
 import cz.mendelu.pef.petstore.ui.elements.BaseScreen
 import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
+import cz.mendelu.pef.petstore.ui.screens.destinations.LoginScreenDestination
+import cz.mendelu.pef.petstore.ui.screens.destinations.PetDetailScreenDestination
 
 //@Destination(start = true) // do teto obrazovky se dostane navigace; pocatecni
-@Destination(route = "list_of_pets")
+@Destination
 @Composable
 fun ListOfPetsScreen(
     navigator: DestinationsNavigator
@@ -65,12 +61,21 @@ fun ListOfPetsScreen(
             PlaceholderScreenContent(
                 image = R.drawable.undraw_warning,
                 text = stringResource(id = uiState.value.errors!!.communicationError))
-        } else null
+        } else null,
+        floatingActionButton = {
+            FloatingActionButton(onClick = {
+                navigator.navigate(LoginScreenDestination)
+                // todo navigate to add pet
+            }) {
+                Text("+")
+            }
+        }
     ) {
         ListOfPetsScreenContent(
             paddingValues = it,
             uiState = uiState.value,
-            actions = viewModel
+            actions = viewModel,
+            navigator = navigator
         )
     }
 }
@@ -79,7 +84,8 @@ fun ListOfPetsScreen(
 fun ListOfPetsScreenContent(
     paddingValues: PaddingValues,
     uiState: UIState<List<Pet>, ListOfPetsErrors>,
-    actions: ListOfPetsActions
+    actions: ListOfPetsActions,
+    navigator: DestinationsNavigator
 ){
     LazyColumn (modifier = Modifier.padding(paddingValues)) {
         if (uiState.data != null) {
@@ -89,7 +95,10 @@ fun ListOfPetsScreenContent(
                         MyRow(
                             pet = it,
 //                            imageResource = it.photoUrls?.get(0) ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
-                            imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!) // ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"
+//                             todo ma fungovat imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!), // ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"
+                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
+                            onRowClick = {
+                                navigator.navigate(PetDetailScreenDestination(idPet = it.id!!)) } // pet v seznamu urcite id ma!!
                         )
                     }
                 }
@@ -98,57 +107,99 @@ fun ListOfPetsScreenContent(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MyRow(pet: Pet, imageResource: String){
-    Row (
-        modifier = Modifier
-            .background(Color.LightGray)
-            .clip(RoundedCornerShape(5.dp))){
-        Image(
-            painter = rememberAsyncImagePainter(imageResource),
-            contentDescription = null,
-            modifier = Modifier
-                .size(100.dp)
-                .clip(shape = CircleShape)
+fun MyRow(pet: Pet,
+          imageResource: String,
+          onRowClick: () -> Unit) {
 
+    Column(modifier = Modifier.clickable(onClick = onRowClick)) {
+        ListItem(
+            headlineText = {
+                pet.name?.let { Text(it) }
+            },
+            supportingText = {
+                Text(convertTags(tags = pet.tags))
+            },
+            leadingContent = {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(40.dp) //40.dp)
+                        .clip(CircleShape)
+                        .background(color = Color.Magenta)
+                )
+                {
+                    Image(
+                        painter = rememberAsyncImagePainter(imageResource),
+                        contentDescription = null,
+                        modifier = Modifier
+
+                            .clip(shape = CircleShape)
+                            .size(128.dp)
+
+                    )
+                }
+            }
         )
 
-        Spacer(modifier = Modifier.width(16.dp))
-        Column(modifier = Modifier.padding()) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .height(32.dp)
-                    .padding()
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-            ) {
-                Text(
-                    text = pet.name!!,
-                    textAlign = TextAlign.Center,
-                    color = Color.Black,
-                )
-            }
-
-
-            Text(
-                text = "○ id: ${pet.id}",
-                color = Color.Black,
-            )
-            Text(
-                text = "○ category: ${pet.category?.name ?: "not set"}",
-                color = Color.Black
-
-            )
-            Text(
-                text = "○ tags: ${convertTags(tags = pet.tags)}",
-                color = Color.Black
-            )
-        }
-
     }
-    Spacer(Modifier.height(16.dp))
 }
+
+
+
+
+
+//
+//    Row (
+//        modifier = Modifier
+//            .background(Color.LightGray)
+//            .clip(RoundedCornerShape(5.dp))){
+//        Image(
+//            painter = rememberAsyncImagePainter(imageResource),
+//            contentDescription = null,
+//            modifier = Modifier
+//                .size(100.dp)
+//                .clip(shape = CircleShape)
+//
+//        )
+//
+//        Spacer(modifier = Modifier.width(16.dp))
+//        Column(modifier = Modifier.padding()) {
+//            Box(
+//                contentAlignment = Alignment.Center,
+//                modifier = Modifier
+//                    .height(32.dp)
+//                    .padding()
+//                    .fillMaxWidth()
+//                    .fillMaxHeight()
+//            ) {
+//                Text(
+//                    text = pet.name!!,
+//                    textAlign = TextAlign.Center,
+//                    color = Color.Black,
+//                )
+//            }
+//
+//
+//            Text(
+//                text = "○ id: ${pet.id}",
+//                color = Color.Black,
+//            )
+//            Text(
+//                text = "○ category: ${pet.category?.name ?: "not set"}",
+//                color = Color.Black
+//
+//            )
+//            Text(
+//                text = "○ tags: ${convertTags(tags = pet.tags)}",
+//                color = Color.Black
+//            )
+//        }
+//
+//    }
+//    Spacer(Modifier.height(16.dp))
+
 
 fun convertTags(tags: List<Tag>?): String {
     var string: String = "not set"
@@ -160,5 +211,5 @@ fun convertTags(tags: List<Tag>?): String {
         }
     }
 
-    return string
+    return string.dropLast(2)
 }

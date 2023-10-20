@@ -30,7 +30,7 @@ class ListOfPetsVM @Inject constructor(
 
     var petsStatus = "sold"
 
-    fun loadPets() {
+    private fun loadPets() {
         launch {
             val result = withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
                 petsRemoteRepositoryImpl.findByStatus(petsStatus) // parametr, ktery je v ramci api
@@ -85,8 +85,8 @@ class ListOfPetsVM @Inject constructor(
         photoUrlsCopy.addAll(photoUrls)
         photoUrlsCopy.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
 
-        URLUtil.isValidUrl("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
-//        print("---*" + photoUrls.first { URLUtil.isValidUrl(it) })
+        print("URL VLID" + URLUtil.isValidUrl("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"))
+        print("---*" + photoUrlsCopy.first { URLUtil.isValidUrl(it) })
 //        return photoUrlsCopy.first { URLUtil.isValidUrl(it) }
 
         return photoUrlsCopy.first { URLUtil.isValidUrl(it) }

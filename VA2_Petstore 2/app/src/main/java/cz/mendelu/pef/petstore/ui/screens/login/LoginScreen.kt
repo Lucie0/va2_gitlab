@@ -25,6 +25,7 @@ import cz.mendelu.pef.petstore.ui.elements.BaseScreen
 import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.petstore.ui.elements.RoundButton
 import cz.mendelu.pef.petstore.ui.elements.TextInputField
+import cz.mendelu.pef.petstore.ui.screens.destinations.ListOfPetsScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsVM
 import cz.mendelu.pef.petstore.ui.theme.basicMargin
 
@@ -42,7 +43,7 @@ fun LoginScreen(
     }
 
     if (uiState.value.data != null) {
-        navigator.navigate("list_of_pets")
+        navigator.navigate(ListOfPetsScreenDestination())
     }
 
     BaseScreen(
@@ -108,7 +109,7 @@ fun LoginScreenContent(
         // BUTTON SIGN IN --------------------------
         RoundButton(
             text = stringResource(R.string.sign_in), onClick = {
-                println("----* Sign IN")
+//                println("----* Sign IN")
                 actions.login(
                     username = username,
                     password = password

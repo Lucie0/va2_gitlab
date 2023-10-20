@@ -54,4 +54,12 @@ class PetsRemoteRepositoryImpl
             }
         )
     }
+
+    override suspend fun getPetById(id: Long): CommunicationResult<Pet> {
+        return processResponse(
+            withContext(Dispatchers.IO) {
+                petsAPI.getPetById(id)
+            }
+        )
+    }
 }
