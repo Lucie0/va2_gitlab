@@ -2,6 +2,7 @@ package cz.mendelu.pef.petstore.model
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
+import java.io.Serializable
 
 //{
 //    "id": 9223372036854594000,
@@ -31,4 +32,4 @@ data class Pet(
     var photoUrls: List<String>?,
     var tags: List<Tag>?,
     var status: String?
-)
+) : Serializable
