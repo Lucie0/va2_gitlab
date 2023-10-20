@@ -37,20 +37,24 @@ import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 @Destination
 @Composable
 fun PetDetailScreen(
-    idPet: Long,
-//    pet: Pet,
+//    idPet: Long,
+    pet: Pet,
     navigator: DestinationsNavigator,
 
 ) {
 
     val viewModel = hiltViewModel<PetDetailVM>()
-    viewModel.id = idPet
+//    viewModel.id = idPet
 
     val uiState: MutableState<UIState<Pet, PetDetailErrors>> = rememberSaveable { mutableStateOf(UIState()) }
+
 
     viewModel.petDetailUIState.value.let {
         uiState.value = it
     }
+
+//    viewModel.loadPet(idPet)
+//    viewModel.loadPet(idPet)
 
     BaseScreen(
         topBarText = "Detail of the Pet ${pet.name ?: ""}", //--> ERROR vyhazuje nullPointerEx???

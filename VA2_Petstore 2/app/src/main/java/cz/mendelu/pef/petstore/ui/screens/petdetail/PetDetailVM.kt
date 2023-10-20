@@ -2,6 +2,7 @@ package cz.mendelu.pef.petstore.ui.screens.petdetail
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.SavedStateHandle
 import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
@@ -19,12 +20,14 @@ import javax.inject.Inject
 @HiltViewModel
 class PetDetailVM @Inject constructor(
     private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl,
+    private val savedStateHandle: SavedStateHandle
 ) : BaseViewModel(), PetDetailActions {
     val petDetailUIState: MutableState<UIState<Pet, PetDetailErrors>> = mutableStateOf(UIState())
     var id: Long = -1
     init {
-        loadPet()
-        petDetailUIState.value.loading = true
+//        loadPet()
+        petDetailUIState.value.loading = false
+        savedStateHandle.set("refresh",true)
     }
 
 

@@ -3,6 +3,7 @@ package cz.mendelu.pef.petstore.ui.screens.listofpets
 import android.webkit.URLUtil
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.SavedStateHandle
 import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
@@ -17,13 +18,15 @@ import javax.inject.Inject
 
 @HiltViewModel // oznaceni, ze se jedna o DI
 class ListOfPetsVM @Inject constructor(
-    private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl
+    private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl,
+    private val savedStateHandle: SavedStateHandle
 ) : BaseViewModel(), ListOfPetsActions {
     // programator rozhoduje, kdy bude inicialovana komunikace a kdy bude volana -- NEnechat ji na pozadi bezet samo o sobe
 
     // ve chvili, kdy se inicializuje VM, tak se provede metoda
     init {
         loadPets()
+//        savedStateHandle.set("refresh", false)
     }
 
     val petsUIState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = mutableStateOf(UIState())
@@ -90,5 +93,13 @@ class ListOfPetsVM @Inject constructor(
 //        return photoUrlsCopy.first { URLUtil.isValidUrl(it) }
 
         return photoUrlsCopy.first { URLUtil.isValidUrl(it) }
+    }
+
+    fun checkRefresh(){
+        val shouldRefresh: Boolean? = savedStateHandle.get("refresh")
+        if (shouldRefresh != null && shouldRefresh) {
+            loadPets()
+            savedStateHandle.set("refresh", false)
+        }
     }
 }

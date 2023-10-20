@@ -53,6 +53,8 @@ fun ListOfPetsScreen(
         uiState.value = it
     }
 
+    viewModel.checkRefresh()
+
     BaseScreen(
         topBarText = "List of Pets -- ${viewModel.petsStatus.toUpperCase()}",
         drawFullScreenContent = true,
@@ -87,6 +89,9 @@ fun ListOfPetsScreenContent(
     actions: ListOfPetsActions,
     navigator: DestinationsNavigator
 ){
+
+
+
     LazyColumn (modifier = Modifier.padding(paddingValues)) {
         if (uiState.data != null) {
             uiState.data!!.forEach {
