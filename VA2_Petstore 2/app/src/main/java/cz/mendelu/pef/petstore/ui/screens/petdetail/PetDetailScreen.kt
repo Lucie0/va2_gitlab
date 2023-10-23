@@ -5,11 +5,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -103,19 +106,23 @@ fun PetDetailScreenContent(
                     contentDescription = null,
                     modifier = Modifier
                         .size(256.dp)
+                        .clip(CircleShape)
                 )
+                Spacer(modifier = Modifier.height(20.dp))
+
             }
         }
-        Box(modifier = Modifier.align(Alignment.Start).padding(start = 8.dp)) {
+        Box(modifier = Modifier
+            .align(Alignment.CenterHorizontally)
+            .padding(start = 16.dp)) {
 //                item {
             Column() {
-                Text("Hello world!!!", color = Color.Black)
+//                Text("Hello world!!!")
                 Text(pet?.name ?: "No name",
-                    color = Color.Black,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 30.sp
                 )
-                Text(pet?.status ?: "No status", color = Color.Black)
+                Text(pet?.status ?: "No status")
 
 //                Text(
 //                text = "○ id: ${pet.id}",

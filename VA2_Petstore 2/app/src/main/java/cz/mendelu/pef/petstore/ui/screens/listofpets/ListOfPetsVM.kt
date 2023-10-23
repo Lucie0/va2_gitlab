@@ -14,7 +14,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.net.URL
 import javax.inject.Inject
+
 
 @HiltViewModel // oznaceni, ze se jedna o DI
 class ListOfPetsVM @Inject constructor(
@@ -82,17 +84,58 @@ class ListOfPetsVM @Inject constructor(
         }
     }
 
-    override fun validPhotoUrl(photoUrls: List<String>): String {
+    override fun validPhotoUrl(photoUrls: List<String>): List<String> {
+
+        val photoUrlsCopy: ArrayList<String> = arrayListOf()
+        photoUrlsCopy.addAll(photoUrls)
+        photoUrlsCopy.filter {
+            URLUtil.isValidUrl(it)
+        }
+        if(photoUrlsCopy.isEmpty()) photoUrlsCopy.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
+
+        return photoUrlsCopy
 //        return photoUrls.first { it.contains("https://") }
-        var photoUrlsCopy: MutableList<String> = arrayListOf()
+
+        /*
+        val photoUrlsCopy: MutableList<String> = arrayListOf()
         photoUrlsCopy.addAll(photoUrls)
         photoUrlsCopy.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
 
-        print("URL VLID" + URLUtil.isValidUrl("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"))
+        print("---* URL VALID" + URLUtil.isValidUrl("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"))
         print("---*" + photoUrlsCopy.first { URLUtil.isValidUrl(it) })
 //        return photoUrlsCopy.first { URLUtil.isValidUrl(it) }
 
         return photoUrlsCopy.first { URLUtil.isValidUrl(it) }
+        */
+        /*
+        val photoUrlsCopy: MutableList<String> = arrayListOf()
+        photoUrlsCopy.addAll(photoUrls)
+        val photoUrlsResult: MutableList<String> = arrayListOf()
+
+        photoUrlsCopy.forEach {
+            if (URLUtil.isValidUrl(it)){
+                if (URL(it).openConnection().getHeaderField("Content-Type").startsWith("image/"))
+                    photoUrlsResult.add(it)
+            }
+        }
+
+        if (photoUrlsResult.isEmpty())
+            photoUrlsResult.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
+        */
+//        photoUrlsCopy.filter {
+////            val connection = URL(it).openConnection()
+////            val contentType = connection.getHeaderField("Content-Type")
+////            val image: Boolean = contentType.startsWith("image/")
+////
+//            URLUtil.isValidUrl(it) && image = URL(it).openConnection().getHeaderField("Content-Type").startsWith("image/")
+//        }
+
+//        val connection = URL("http://foo.bar/w23afv").openConnection()
+//        val contentType = connection.getHeaderField("Content-Type")
+//        val image: Boolean = contentType.startsWith("image/")
+
+//        return photoUrlsResult
+
     }
 
     fun checkRefresh(){

@@ -89,9 +89,6 @@ fun ListOfPetsScreenContent(
     actions: ListOfPetsActions,
     navigator: DestinationsNavigator
 ){
-
-
-
     LazyColumn (modifier = Modifier.padding(paddingValues)) {
         if (uiState.data != null) {
             uiState.data!!.forEach {
@@ -101,7 +98,8 @@ fun ListOfPetsScreenContent(
                             pet = it,
 //                            imageResource = it.photoUrls?.get(0) ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
 //                             todo ma fungovat imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!), // ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"
-                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
+//                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
+                            imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!).first(),
                             onRowClick = {
 //                                navigator.navigate(PetDetailScreenDestination(idPet = it.id!!)) } // pet v seznamu urcite id ma!!
                                 navigator.navigate(PetDetailScreenDestination(pet = it)) } // pet v seznamu urcite id ma!!

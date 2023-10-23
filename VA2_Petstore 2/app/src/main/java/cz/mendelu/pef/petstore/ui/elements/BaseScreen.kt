@@ -33,7 +33,7 @@ fun BaseScreen(
     content: @Composable (paddingValues: PaddingValues) -> Unit) {
 
         Scaffold(
-            contentColor = getBackgroundColor(),
+            contentColor = basicTextColor(),
             containerColor = getBackgroundColor(),
             floatingActionButton = floatingActionButton,
             topBar = {

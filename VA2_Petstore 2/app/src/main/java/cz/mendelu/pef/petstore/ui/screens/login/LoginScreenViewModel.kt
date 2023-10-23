@@ -32,7 +32,9 @@ class LoginScreenViewModel @Inject constructor(
 
     override fun login(username: String, password: String) {
 //        if(!isUserNameValid(username) || !isPasswordValid(password)){
-        if (isUserNameValid(username) && isPasswordValid(password)) {
+        var username1 = "f@m.cz"
+        var password1 = "sdfghjksdfgh"
+        if (isUserNameValid(username1) && isPasswordValid(password1)) {
             println("---* VALID")
             launch {
                 val result = withContext(Dispatchers.IO) {
