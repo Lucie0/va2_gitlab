@@ -33,6 +33,7 @@ class ListOfPetsVM @Inject constructor(
 
     val petsUIState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = mutableStateOf(UIState())
 
+    var clickedOnDetailOfPet: Boolean = false
     var petsStatus = "sold"
 
     private fun loadPets() {
@@ -91,6 +92,7 @@ class ListOfPetsVM @Inject constructor(
         photoUrlsCopy.filter {
             URLUtil.isValidUrl(it)
         }
+
         if(photoUrlsCopy.isEmpty()) photoUrlsCopy.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
 
         return photoUrlsCopy
@@ -138,11 +140,19 @@ class ListOfPetsVM @Inject constructor(
 
     }
 
-    fun checkRefresh(){
-        val shouldRefresh: Boolean? = savedStateHandle.get("refresh")
-        if (shouldRefresh != null && shouldRefresh) {
+    override fun clickOnDetailOfPet() {
+        clickedOnDetailOfPet = true
+    }
+
+    override fun checkRefresh(){
+        if (clickedOnDetailOfPet) {
             loadPets()
-            savedStateHandle.set("refresh", false)
+            clickedOnDetailOfPet = false
         }
+//        val shouldRefresh: Boolean? = savedStateHandle.get("refresh")
+//        if (shouldRefresh != null && shouldRefresh) {
+//            loadPets()
+//            savedStateHandle.set("refresh", false)
+//        }
     }
 }

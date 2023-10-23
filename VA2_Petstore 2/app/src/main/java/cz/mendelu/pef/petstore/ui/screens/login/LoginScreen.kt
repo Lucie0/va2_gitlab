@@ -31,6 +31,7 @@ import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsVM
 import cz.mendelu.pef.petstore.ui.theme.basicMargin
 
 
+// todo ulozit po prihlaseni do DataStore, ze je prihlasen
 @Destination(start = true)
 @Composable
 fun LoginScreen(

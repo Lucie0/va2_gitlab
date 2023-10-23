@@ -38,6 +38,8 @@ import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.petstore.ui.screens.destinations.LoginScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.destinations.PetDetailScreenDestination
 
+
+// todo AddScreena -- nove zviratko
 //@Destination(start = true) // do teto obrazovky se dostane navigace; pocatecni
 @Destination
 @Composable
@@ -102,7 +104,9 @@ fun ListOfPetsScreenContent(
                             imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!).first(),
                             onRowClick = {
 //                                navigator.navigate(PetDetailScreenDestination(idPet = it.id!!)) } // pet v seznamu urcite id ma!!
-                                navigator.navigate(PetDetailScreenDestination(pet = it)) } // pet v seznamu urcite id ma!!
+                                it.photoUrls = actions.validPhotoUrl(photoUrls = it.photoUrls!!)
+                                actions.clickOnDetailOfPet()
+                                navigator.navigate(PetDetailScreenDestination(pet = it)) }
                         )
                     }
                 }
@@ -206,9 +210,9 @@ fun MyRow(pet: Pet,
 
 
 fun convertTags(tags: List<Tag>?): String {
-    var string: String = "not set"
+    var string: String = "not set, "
 
-    if (tags != null) {
+    if (!tags.isNullOrEmpty()) {
         string = ""
         tags.forEach {
             string += "${it.name}, "

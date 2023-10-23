@@ -1,41 +1,33 @@
 package cz.mendelu.pef.petstore.ui.screens.petdetail
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.rememberAsyncImagePainter
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.model.Pet
-import cz.mendelu.pef.petstore.model.UIState
+import cz.mendelu.pef.petstore.model.Tag
 import cz.mendelu.pef.petstore.ui.elements.BaseScreen
-import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 
 @Destination
 @Composable
@@ -44,31 +36,30 @@ fun PetDetailScreen(
     pet: Pet,
     navigator: DestinationsNavigator,
 
-) {
+    ) {
 
-    val viewModel = hiltViewModel<PetDetailVM>()
+//    val viewModel = hiltViewModel<ListOfPetsVM>()
 //    viewModel.id = idPet
 
-    val uiState: MutableState<UIState<Pet, PetDetailErrors>> = rememberSaveable { mutableStateOf(UIState()) }
+//    val uiState: MutableState<UIState<Pet, PetDetailErrors>> = rememberSaveable { mutableStateOf(UIState()) }
 
 
-    viewModel.petDetailUIState.value.let {
-        uiState.value = it
-    }
+//    viewModel.petsUIState.value.let {
+//        uiState.value = it
+//    }
 
-//    viewModel.loadPet(idPet)
 //    viewModel.loadPet(idPet)
 
     BaseScreen(
-        topBarText = "Detail of the Pet ${pet.name ?: ""}", //--> ERROR vyhazuje nullPointerEx???
+        topBarText = "Detail of the Pet ${pet.name ?: ""}",
         drawFullScreenContent = false,
-        showLoading = uiState.value.loading,
-        placeholderScreenContent = if (uiState.value.errors != null) {
-            PlaceholderScreenContent(
-                image = R.drawable.undraw_warning,
-                text = stringResource(id = uiState.value.errors!!.communicationError)
-            )
-        } else null,
+        showLoading = false, //uiState.value.loading,
+//        placeholderScreenContent = if (uiState.value.errors != null) {
+//            PlaceholderScreenContent(
+//                image = R.drawable.undraw_warning,
+//                text = stringResource(id = uiState.value.errors!!.communicationError)
+//            )
+//        } else null,
         onBackClick = {
             navigator.popBackStack()
         }
@@ -83,7 +74,7 @@ fun PetDetailScreen(
 @Composable
 fun PetDetailScreenContent(
     paddingValues: PaddingValues,
-    pet: Pet?,
+    pet: Pet,
 ) {
 
 //    if(pet != null) {
@@ -91,18 +82,21 @@ fun PetDetailScreenContent(
 //            verticalAlignment = Alignment.CenterVertically
 //        ) {
 
-
-    Column (
+    Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        if (pet?.photoUrls != null) {
-            pet.photoUrls!!.forEach {
+        // todo nezobrazuji se zadne obrazky!!!
+        // todo pridat mazani zviratka
+        if (pet.photoUrls.isNullOrEmpty()) {
+
+//            pet.photoUrls!!.forEach {
                 // if photo url is valid? obalit to cele?
                 Image(
 //                        painter = rememberAsyncImagePainter(it),
-                    painter = rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
+                    painter = rememberAsyncImagePainter(pet.photoUrls!!.first()),
+//            rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
                     contentDescription = null,
                     modifier = Modifier
                         .size(256.dp)
@@ -110,19 +104,65 @@ fun PetDetailScreenContent(
                 )
                 Spacer(modifier = Modifier.height(20.dp))
 
-            }
+//            }
         }
-        Box(modifier = Modifier
-            .align(Alignment.CenterHorizontally)
-            .padding(start = 16.dp)) {
+//        Box(modifier = Modifier
+//            .align(Alignment.CenterHorizontally)
+////            .padding(start = 16.dp)
+//        ) {
 //                item {
-            Column() {
+        Column(modifier = Modifier.align(Alignment.CenterHorizontally)) {
 //                Text("Hello world!!!")
-                Text(pet?.name ?: "No name",
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 30.sp
-                )
-                Text(pet?.status ?: "No status")
+            Text(
+                pet.name ?: "No name",
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 30.sp,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+            Divider()
+
+            MyRow("status: ", pet.status ?: "No status")
+            MyRow(tag = "category: ", text = pet.category?.name ?: "not set")
+            MyRow(tag = "tags: ", text = convertTags(tags = pet.tags))
+
+            Divider()
+
+            if(pet.photoUrls.isNullOrEmpty()) {
+                pet.photoUrls!!.forEach {
+                    // if photo url is valid? obalit to cele?
+                    // todo kontrola, jestli url obsahuje obrazek
+                    Image(
+//                        painter = rememberAsyncImagePainter(it),
+                        painter = rememberAsyncImagePainter(it),
+//            rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(256.dp)
+                            .clip(CircleShape)
+                    )
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                }
+            }
+
+
+//            Text(
+//                pet?.status ?: "No status",
+//                modifier = Modifier.align(Alignment.CenterHorizontally)
+//            )
+//            Divider()
+//            Text(
+//                text = "category: ${pet?.category?.name ?: "not set"}",
+//                modifier = Modifier.align(Alignment.CenterHorizontally)
+//            )
+//            Divider()
+//            Text(
+//                text = "tags:\n${convertTags(tags = pet?.tags)}",
+//                modifier = Modifier
+//                    .align(Alignment.CenterHorizontally)
+//                    .widthIn(0.dp, 256.dp),
+//                overflow = TextOverflow.Clip
+//            )
 
 //                Text(
 //                text = "○ id: ${pet.id}",
@@ -139,11 +179,44 @@ fun PetDetailScreenContent(
 //            )
 //                    Text(pet.id.toString(), color = Color.Black)
 //                    Text(pet.name.toString(), color = Color.Black)
-            }
         }
+//        }
     }
 //            }
 }
 //    } else {
 //        Text("Pet was not found... probably deleted...")
 //    }
+
+
+fun convertTags(tags: List<Tag>?): String {
+    var string: String = "not set, "
+
+    if (!tags.isNullOrEmpty()) {
+        string = ""
+        tags.forEach {
+            string += "${it.name},\n"
+        }
+    }
+
+    return string.dropLast(2)
+}
+
+@Composable
+fun MyRow(tag: String, text: String){
+    val configuration = LocalConfiguration.current
+
+//    val screenHeight = configuration.screenHeightDp.dp
+    val screenWidth = configuration.screenWidthDp.dp
+
+    Row {
+        Column (modifier = Modifier.width(screenWidth/2)) {
+            Text(text = tag,modifier = Modifier.align(Alignment.End))
+        }
+        Column (modifier = Modifier.width(screenWidth/2)) {
+            Text(text = text,
+                modifier = Modifier.align(Alignment.Start))
+
+        }
+    }
+}
