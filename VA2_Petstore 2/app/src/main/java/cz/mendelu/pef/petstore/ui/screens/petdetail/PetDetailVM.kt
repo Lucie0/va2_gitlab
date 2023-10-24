@@ -1,4 +1,4 @@
-//package cz.mendelu.pef.petstore.ui.screens.petdetail
+package cz.mendelu.pef.petstore.ui.screens.petdetail
 //
 //import androidx.compose.runtime.MutableState
 //import androidx.compose.runtime.mutableStateOf

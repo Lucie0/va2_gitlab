@@ -11,4 +11,6 @@ interface IPetsRemoteRepository : IBaseRemoteRepository {
     suspend fun findByStatus(status: String): CommunicationResult<List<Pet>>
     suspend fun getPetById(id: Long) : CommunicationResult<Pet>
 
+    suspend fun addPet(pet: Pet)
+
 }

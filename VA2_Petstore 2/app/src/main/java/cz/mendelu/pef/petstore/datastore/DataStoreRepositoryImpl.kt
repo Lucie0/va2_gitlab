@@ -11,7 +11,7 @@ class DataStoreRepositoryImpl(private val context: Context) : IDataStoreReposito
     override suspend fun setLoginSuccessful() {
         val preferencesKey = booleanPreferencesKey(DataStoreConstants.LOGIN_SUCCESSFUL)
         context.dataStore.edit { preferences ->
-            preferences[preferencesKey] = false
+            preferences[preferencesKey] = true
         }
     }
 

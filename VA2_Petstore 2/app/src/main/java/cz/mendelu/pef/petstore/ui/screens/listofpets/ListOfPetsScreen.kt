@@ -35,11 +35,11 @@ import cz.mendelu.pef.petstore.model.Tag
 import cz.mendelu.pef.petstore.model.UIState
 import cz.mendelu.pef.petstore.ui.elements.BaseScreen
 import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
+import cz.mendelu.pef.petstore.ui.screens.destinations.AddPetScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.destinations.LoginScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.destinations.PetDetailScreenDestination
 
 
-// todo AddScreena -- nove zviratko
 //@Destination(start = true) // do teto obrazovky se dostane navigace; pocatecni
 @Destination
 @Composable
@@ -68,7 +68,8 @@ fun ListOfPetsScreen(
         } else null,
         floatingActionButton = {
             FloatingActionButton(onClick = {
-                navigator.navigate(LoginScreenDestination)
+//                navigator.navigate(LoginScreenDestination)
+                navigator.navigate(AddPetScreenDestination)
                 // todo navigate to add pet
             }) {
                 Text("+")
