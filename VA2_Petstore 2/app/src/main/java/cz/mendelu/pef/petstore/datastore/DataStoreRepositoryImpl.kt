@@ -2,16 +2,22 @@
 package cz.mendelu.pef.petstore.datastore
 
 import android.content.Context
+import androidx.compose.ui.platform.LocalContext
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import dagger.Provides
 import kotlinx.coroutines.flow.first
+import javax.inject.Inject
 
-class DataStoreRepositoryImpl(private val context: Context) : IDataStoreRepository {
+
+class DataStoreRepositoryImpl @Inject constructor(
+    private val context: Context
+) : IDataStoreRepository {
 
     override suspend fun setLoginSuccessful() {
         val preferencesKey = booleanPreferencesKey(DataStoreConstants.LOGIN_SUCCESSFUL)
         context.dataStore.edit { preferences ->
-            preferences[preferencesKey] = true
+            preferences[preferencesKey] = false
         }
     }
 
