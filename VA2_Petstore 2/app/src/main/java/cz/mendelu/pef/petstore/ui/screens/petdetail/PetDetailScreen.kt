@@ -3,15 +3,21 @@ package cz.mendelu.pef.petstore.ui.screens.petdetail
 import android.webkit.URLUtil
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -61,7 +67,7 @@ fun PetDetailScreen(
 
     BaseScreen(
         topBarText = "Detail of the Pet ${pet.name ?: ""}",
-        drawFullScreenContent = false,
+        drawFullScreenContent = true,
         showLoading = false, //uiState.value.loading,
 //        placeholderScreenContent = if (uiState.value.errors != null) {
 //            PlaceholderScreenContent(
@@ -96,39 +102,34 @@ fun PetDetailScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PetDetailScreenContent(
     paddingValues: PaddingValues,
     pet: Pet,
 ) {
-
-//    if(pet != null) {
-//        Row(
-//            verticalAlignment = Alignment.CenterVertically
-//        ) {
-
+    // todo ERROR java.lang.RuntimeException: Parcelable encountered IOException writing serializable object (name = cz.mendelu.pef.petstore.model.UIState)
+    // kdy z appku neocekavane zavru...
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(paddingValues),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        // todo nezobrazuji se zadne obrazky!!!
+        //  nezobrazuji se zadne obrazky!!!
         if (pet.photoUrls.isNullOrEmpty()) {
+            Image(
+                painter = rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(256.dp)
+                    .clip(CircleShape)
+            )
 
-//            pet.photoUrls!!.forEach {
-                // if photo url is valid? obalit to cele?
-                Image(
-//                        painter = rememberAsyncImagePainter(it),
-                    painter = rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
-//            rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(256.dp)
-                        .clip(CircleShape)
-                )
-                Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-//            }
         } else if (pet.photoUrls != null && pet.photoUrls!!.isNotEmpty()) {
             Image(
                 painter = rememberAsyncImagePainter(pet.photoUrls!!.first()),
@@ -160,27 +161,28 @@ fun PetDetailScreenContent(
 
             Divider()
 
-            if(!pet.photoUrls.isNullOrEmpty()) {
-
-                pet.photoUrls!!.forEach {
-                    if (it != pet.photoUrls!![0]) {
-                        // if photo url is valid? obalit to cele?
-                        // todo kontrola, jestli url obsahuje obrazek
-                        if (URLUtil.isValidUrl(it)) {
-                            Image(
+            if (!pet.photoUrls.isNullOrEmpty()) {
+                FlowRow(modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    pet.photoUrls!!.forEach {
+                        if (it != pet.photoUrls!![0]) {
+                            // if photo url is valid? obalit to cele?
+                            // todo kontrola, jestli url obsahuje obrazek
+                            if (URLUtil.isValidUrl(it)) {
+                                Image(
 //                        painter = rememberAsyncImagePainter(it),
-                                painter = rememberAsyncImagePainter(it),
+                                    painter = rememberAsyncImagePainter(it),
 //            rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(128.dp)
-                                    .clip(CircleShape)
-                            )
-                            Spacer(modifier = Modifier.width(20.dp))
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .size(128.dp)
+                                        .clip(CircleShape)
+                                )
+                                Spacer(modifier = Modifier.width(20.dp))
+                            }
                         }
                     }
-
                 }
+
             }
 
 
@@ -220,6 +222,7 @@ fun PetDetailScreenContent(
         }
 //        }
     }
+
 //            }
 }
 //    } else {

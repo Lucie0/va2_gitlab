@@ -23,6 +23,7 @@ class AddPetVM @Inject constructor(
     val addPetUIState: MutableState<UIState<Nothing, ListOfPetsErrors>> = mutableStateOf(UIState())
 
 
+    //todo nepridava -- NullPointerException
     fun addPet(pet: Pet){
         launch {
             val result = withContext(Dispatchers.IO){

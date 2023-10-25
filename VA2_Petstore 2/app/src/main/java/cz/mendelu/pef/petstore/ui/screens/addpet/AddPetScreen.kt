@@ -1,5 +1,6 @@
 package cz.mendelu.pef.petstore.ui.screens.addpet
 
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -92,11 +93,11 @@ fun AddPetScreenContent(
     actions: AddPetVM // todo interface PetActions
 ) {
 
-    var petName by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf("") }
-    var photoUrl by rememberSaveable { mutableStateOf("") } //todo photourlS ARRAY
-    var tag by rememberSaveable { mutableStateOf("") } //todo tagS ARRAY
-    var status by rememberSaveable { mutableStateOf("") } // todo enumerate?
+    var petName by rememberSaveable { mutableStateOf("a") }
+    var category by rememberSaveable { mutableStateOf("dfs") }
+    var photoUrl by rememberSaveable { mutableStateOf("fdsa") } //todo photourlS ARRAY
+    var tag by rememberSaveable { mutableStateOf("fds") } //todo tagS ARRAY
+    var status by rememberSaveable { mutableStateOf("sold") } // todo enumerate?
 
 
     Column(
@@ -181,16 +182,16 @@ fun AddPetScreenContent(
             }
         }
         RoundButton(text = "Add Pet", onClick = {
-            actions.addPet(
-                Pet(
-                    id = 0,
-                    category = Category(0, category),
-                    name = petName,
-                    photoUrls = listOf(photoUrl),
-                    tags = listOf(Tag(0, tag)),
-                    status = status
-                )
+            val pet = Pet(
+                id = 0,
+                category = Category(0, category),
+                name = petName,
+                photoUrls = listOf(photoUrl),
+                tags = listOf(Tag(0, tag)),
+                status = status
             )
+            actions.addPet(pet)
+            Log.e("MY", pet.toString())
         }
         )
     }
