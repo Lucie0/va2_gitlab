@@ -63,11 +63,12 @@ class PetsRemoteRepositoryImpl
         )
     }
 
-    override suspend fun addPet(pet: Pet) {
-//        return processResponse(
-//            withContext(Dispatchers.IO) {
-//                petsAPI.addPet(pet)
-//            }
-//        )
+    override suspend fun addPet(pet: Pet): CommunicationResult<Void> {
+        // todo process response 2 odstranit!!!
+        return processResponse2(
+            withContext(Dispatchers.IO) {
+                petsAPI.addPet(pet)
+            }
+        )
     }
 }

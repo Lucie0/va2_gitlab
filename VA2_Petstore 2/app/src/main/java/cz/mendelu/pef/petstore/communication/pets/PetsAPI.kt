@@ -24,5 +24,5 @@ interface PetsAPI {
     @POST("pet")
     suspend fun addPet(
         @Body pet: Pet
-    )
+    ): Response<Void>
 }
