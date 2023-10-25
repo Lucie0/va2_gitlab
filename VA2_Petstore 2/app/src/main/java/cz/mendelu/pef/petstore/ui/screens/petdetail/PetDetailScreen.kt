@@ -12,23 +12,31 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Divider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.PlainTooltipBox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.rememberAsyncImagePainter
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.Tag
 import cz.mendelu.pef.petstore.ui.elements.BaseScreen
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Destination
 @Composable
 fun PetDetailScreen(
@@ -38,7 +46,7 @@ fun PetDetailScreen(
 
     ) {
 
-//    val viewModel = hiltViewModel<ListOfPetsVM>()
+    val viewModel = hiltViewModel<PetDetailVM>()
 //    viewModel.id = idPet
 
 //    val uiState: MutableState<UIState<Pet, PetDetailErrors>> = rememberSaveable { mutableStateOf(UIState()) }
@@ -62,6 +70,22 @@ fun PetDetailScreen(
 //        } else null,
         onBackClick = {
             navigator.popBackStack()
+        },
+        actions = {
+            PlainTooltipBox(
+                tooltip = { Text("Delete") },
+            ) {
+                IconButton(onClick = {
+                    viewModel.deletePet(petId = pet.id!!) // pet urcite id ma
+                    navigator.popBackStack()
+                }) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.baseline_delete_24),
+                        contentDescription = null,
+                    )
+                }
+
+            }
         }
     ) {
         PetDetailScreenContent(
@@ -88,7 +112,6 @@ fun PetDetailScreenContent(
     ) {
 
         // todo nezobrazuji se zadne obrazky!!!
-        // todo pridat mazani zviratka
         if (pet.photoUrls.isNullOrEmpty()) {
 
 //            pet.photoUrls!!.forEach {

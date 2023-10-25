@@ -1,27 +1,38 @@
 package cz.mendelu.pef.petstore.ui.screens.petdetail
-//
-//import androidx.compose.runtime.MutableState
-//import androidx.compose.runtime.mutableStateOf
-//import androidx.lifecycle.SavedStateHandle
-//import cz.mendelu.pef.petstore.R
-//import cz.mendelu.pef.petstore.architecture.BaseViewModel
-//import cz.mendelu.pef.petstore.architecture.CommunicationResult
-//import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
-//import cz.mendelu.pef.petstore.communication.user.LoginResponsesRemoteRepositoryImpl
-//import cz.mendelu.pef.petstore.model.Pet
-//import cz.mendelu.pef.petstore.model.UIState
-//import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsErrors
-//import dagger.hilt.android.lifecycle.HiltViewModel
-//import kotlinx.coroutines.Dispatchers
-//import kotlinx.coroutines.launch
-//import kotlinx.coroutines.withContext
-//import javax.inject.Inject
-//
-//@HiltViewModel
-//class PetDetailVM @Inject constructor(
-//    private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl,
+
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.SavedStateHandle
+import cz.mendelu.pef.petstore.R
+import cz.mendelu.pef.petstore.architecture.BaseViewModel
+import cz.mendelu.pef.petstore.architecture.CommunicationResult
+import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
+import cz.mendelu.pef.petstore.communication.user.LoginResponsesRemoteRepositoryImpl
+import cz.mendelu.pef.petstore.model.Pet
+import cz.mendelu.pef.petstore.model.UIState
+import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsErrors
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
+
+@HiltViewModel
+class PetDetailVM @Inject constructor(
+    private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl,
 //    private val savedStateHandle: SavedStateHandle
-//) : BaseViewModel(), PetDetailActions {
+) : BaseViewModel(), PetDetailActions {
+
+    fun deletePet(petId: Long) {
+        launch {
+            val result =
+                withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
+                    petsRemoteRepositoryImpl.deletePet(petId) // parametr, ktery je v ramci api
+                }
+            // todoo when reault osetrit chyby pri mazani
+        }
+    }
+
 //    val petDetailUIState: MutableState<UIState<Pet, PetDetailErrors>> = mutableStateOf(UIState())
 //    var id: Long = -1
 //    init {
@@ -71,4 +82,4 @@ package cz.mendelu.pef.petstore.ui.screens.petdetail
 //        }
 //    }
 //
-//}
+}

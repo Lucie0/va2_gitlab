@@ -35,6 +35,7 @@ fun TextInputField(value: String,
                    hint: String,
                    leadingIcon: Int? = null,
                    keyboardType: KeyboardType = KeyboardType.Ascii,
+                   readOnly: Boolean = false,
                    onValueChange: ((String) -> Unit),
                    errorMessage: String? = null){
 
@@ -55,6 +56,7 @@ fun TextInputField(value: String,
         keyboardOptions =KeyboardOptions(keyboardType = keyboardType),
         isError = false,
         maxLines = 1,
+        readOnly = readOnly,
         trailingIcon = {
             if (keyboardType == KeyboardType.Password) {
                 val image = if (passwordVisible)

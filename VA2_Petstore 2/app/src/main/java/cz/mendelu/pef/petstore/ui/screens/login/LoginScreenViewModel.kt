@@ -9,6 +9,7 @@ import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
 import cz.mendelu.pef.petstore.communication.user.LoginResponsesRemoteRepositoryImpl
+import cz.mendelu.pef.petstore.datastore.DataStoreRepositoryImpl
 import cz.mendelu.pef.petstore.model.LoginResponse
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.UIState
@@ -24,8 +25,10 @@ import javax.inject.Inject
 @HiltViewModel
 class LoginScreenViewModel @Inject constructor(
     private val loginResponsesRemoteRepositoryImpl: LoginResponsesRemoteRepositoryImpl,
+//    private val dsRepository: DataStoreRepositoryImpl,
     ): BaseViewModel(), LoginScreenActions {
 
+    private var sucessfullLogin: Boolean = false
     val loginResponsesUIState: MutableState<UIState<LoginResponse, LoginErrors>> = mutableStateOf(
         UIState(loading = false)
     )
@@ -102,6 +105,18 @@ class LoginScreenViewModel @Inject constructor(
             )
         }
     }
+
+//    fun getLoginSucessfull(): Boolean {
+//        getLoginSuccesfullDS()
+//        return sucessfullLogin
+//
+//    }
+
+//    private fun getLoginSuccesfullDS(){
+//        launch {
+//            sucessfullLogin = dsRepository.getLoginSuccessful()
+//        }
+//    }
 
     private fun isUserNameValid(username: String): Boolean {
         return if (username.contains("@")) {

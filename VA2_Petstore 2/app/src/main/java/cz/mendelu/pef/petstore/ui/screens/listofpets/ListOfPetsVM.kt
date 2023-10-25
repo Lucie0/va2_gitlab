@@ -8,6 +8,8 @@ import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
 import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
+import cz.mendelu.pef.petstore.datastore.DataStoreRepositoryImpl
+import cz.mendelu.pef.petstore.datastore.IDataStoreRepository
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.UIState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,7 +23,9 @@ import javax.inject.Inject
 @HiltViewModel // oznaceni, ze se jedna o DI
 class ListOfPetsVM @Inject constructor(
     private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl,
-    private val savedStateHandle: SavedStateHandle
+//    private val dsRepository: DataStoreRepositoryImpl,
+    private val savedStateHandle: SavedStateHandle,
+
 ) : BaseViewModel(), ListOfPetsActions {
     // programator rozhoduje, kdy bude inicialovana komunikace a kdy bude volana -- NEnechat ji na pozadi bezet samo o sobe
 
@@ -33,7 +37,7 @@ class ListOfPetsVM @Inject constructor(
 
     val petsUIState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = mutableStateOf(UIState())
 
-    var clickedOnDetailOfPet: Boolean = false
+    private var clickedOnDetailOfPet: Boolean = false
     var petsStatus = "sold"
 
     private fun loadPets() {
@@ -84,6 +88,13 @@ class ListOfPetsVM @Inject constructor(
             }
         }
     }
+
+//    fun setLoginSuccesfull(){
+//        launch {
+//            dsRepository.setLoginSuccessful()
+//        }
+//
+//    }
 
     override fun validPhotoUrl(photoUrls: List<String>): List<String> {
 

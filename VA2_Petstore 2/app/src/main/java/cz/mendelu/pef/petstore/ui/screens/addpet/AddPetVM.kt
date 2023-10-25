@@ -62,10 +62,4 @@ class AddPetVM @Inject constructor(
 
     }
 
-    fun deletePet(petId: Int){
-        launch {
-
-        }
-    }
-
 }

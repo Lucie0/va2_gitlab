@@ -47,6 +47,9 @@ fun LoginScreen(
     if (uiState.value.data != null) {
         navigator.navigate(ListOfPetsScreenDestination())
     }
+//    if (viewModel.getLoginSucessfull()) {
+//        navigator.navigate(ListOfPetsScreenDestination())
+//    }
 
     BaseScreen(
         topBarText = "Login",
@@ -116,7 +119,6 @@ fun LoginScreenContent(
                     username = username,
                     password = password
                 )
-                //  todo navigate to list of pets
             })
 
     }

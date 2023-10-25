@@ -59,7 +59,7 @@ fun AddPetScreen(
     if (uiState.value.errors == null) {
         // zobrazuje se hned pri otevreni stranky
         Toast.makeText(LocalContext.current, "Pet was added", Toast.LENGTH_SHORT).show()
-//        navigator.popBackStack() todo
+//       todo navigator.popBackStack()
     } else {
 
     }
@@ -120,6 +120,8 @@ fun AddPetScreenContent(
             }
         )
 
+        // todo pokyny k zadavani url
+        // tood parsovani stringu na jendotlive url
         TextInputField(
             value = photoUrl,
             hint = "PhotoUrls",
@@ -179,7 +181,6 @@ fun AddPetScreenContent(
             }
         }
         RoundButton(text = "Add Pet", onClick = {
-//            todo actions.addPet(Pet(petName, category, photoUrl, tag, status))
             actions.addPet(
                 Pet(
                     id = 0,

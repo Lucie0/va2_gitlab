@@ -71,4 +71,12 @@ class PetsRemoteRepositoryImpl
             }
         )
     }
+
+    override suspend fun deletePet(id: Long): CommunicationResult<Void> {
+        return processResponse2(
+            withContext(Dispatchers.IO) {
+                petsAPI.deletePet(id)
+            }
+        )
+    }
 }

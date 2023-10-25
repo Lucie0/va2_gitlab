@@ -39,6 +39,8 @@ import cz.mendelu.pef.petstore.ui.screens.destinations.AddPetScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.destinations.LoginScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.destinations.PetDetailScreenDestination
 
+// todo prepinani mezi SOLD, AVAILABLE, PENDING
+// todo a zobrazovat to podle toho v nazvu
 
 //@Destination(start = true) // do teto obrazovky se dostane navigace; pocatecni
 @Destination
@@ -56,6 +58,7 @@ fun ListOfPetsScreen(
     }
 
     viewModel.checkRefresh()
+//    viewModel.setLoginSuccesfull()
 
     BaseScreen(
         topBarText = "List of Pets -- ${viewModel.petsStatus.toUpperCase()}",
@@ -68,9 +71,7 @@ fun ListOfPetsScreen(
         } else null,
         floatingActionButton = {
             FloatingActionButton(onClick = {
-//                navigator.navigate(LoginScreenDestination)
                 navigator.navigate(AddPetScreenDestination)
-                // todo navigate to add pet
             }) {
                 Text("+")
             }
@@ -101,11 +102,11 @@ fun ListOfPetsScreenContent(
                             pet = it,
 //                            imageResource = it.photoUrls?.get(0) ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
 //                             todo ma fungovat imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!), // ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"
-//                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
-                            imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!).first(),
+                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
+//                            imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!).first(),
                             onRowClick = {
 //                                navigator.navigate(PetDetailScreenDestination(idPet = it.id!!)) } // pet v seznamu urcite id ma!!
-                                it.photoUrls = actions.validPhotoUrl(photoUrls = it.photoUrls!!)
+//                              todo add?  it.photoUrls = actions.validPhotoUrl(photoUrls = it.photoUrls!!)
                                 actions.clickOnDetailOfPet()
                                 navigator.navigate(PetDetailScreenDestination(pet = it)) }
                         )

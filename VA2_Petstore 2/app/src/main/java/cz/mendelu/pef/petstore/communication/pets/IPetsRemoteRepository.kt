@@ -13,4 +13,6 @@ interface IPetsRemoteRepository : IBaseRemoteRepository {
 
     suspend fun addPet(pet: Pet): CommunicationResult<Void>
 
+    suspend fun deletePet(id: Long): CommunicationResult<Void>
+
 }
