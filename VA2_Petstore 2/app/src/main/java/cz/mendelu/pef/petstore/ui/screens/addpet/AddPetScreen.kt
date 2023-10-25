@@ -75,20 +75,6 @@ fun AddPetScreen(
                 text = stringResource(uiState.value.errors!!.communicationError)
             )
         } else null,
-        actions = {
-            PlainTooltipBox(
-                tooltip = { Text("Delete") },
-            ) {
-                IconButton(onClick = {
-                    viewModel.deletePet()
-                }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.baseline_delete_24),
-                        contentDescription = null,
-                    )
-                }
-
-            }
     ) {
         AddPetScreenContent(
             paddingValues = it,
