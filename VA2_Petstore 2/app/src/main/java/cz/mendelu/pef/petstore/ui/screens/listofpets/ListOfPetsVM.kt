@@ -8,15 +8,12 @@ import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
 import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
-import cz.mendelu.pef.petstore.datastore.DataStoreRepositoryImpl
-import cz.mendelu.pef.petstore.datastore.IDataStoreRepository
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.UIState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.net.URL
 import javax.inject.Inject
 
 
@@ -104,7 +101,7 @@ class ListOfPetsVM @Inject constructor(
             URLUtil.isValidUrl(it)
         }
 
-        if(photoUrlsCopy.isEmpty()) photoUrlsCopy.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
+//        if(photoUrlsCopy.isEmpty()) photoUrlsCopy.add("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
 
         return photoUrlsCopy
 //        return photoUrls.first { it.contains("https://") }

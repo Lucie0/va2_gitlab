@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -36,7 +35,6 @@ import cz.mendelu.pef.petstore.model.UIState
 import cz.mendelu.pef.petstore.ui.elements.BaseScreen
 import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.petstore.ui.screens.destinations.AddPetScreenDestination
-import cz.mendelu.pef.petstore.ui.screens.destinations.LoginScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.destinations.PetDetailScreenDestination
 
 // todo prepinani mezi SOLD, AVAILABLE, PENDING
@@ -102,11 +100,14 @@ fun ListOfPetsScreenContent(
                             pet = it,
 //                            imageResource = it.photoUrls?.get(0) ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
 //                             todo ma fungovat imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!), // ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"
-                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
-//                            imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!).first(),
+//                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
+                            imageResource = if (it.photoUrls != null && it.photoUrls!!.isNotEmpty()) {
+                                actions.validPhotoUrl(
+                                    photoUrls = it.photoUrls!!).first()
+                            } else null,
                             onRowClick = {
 //                                navigator.navigate(PetDetailScreenDestination(idPet = it.id!!)) } // pet v seznamu urcite id ma!!
-//                              todo add?  it.photoUrls = actions.validPhotoUrl(photoUrls = it.photoUrls!!)
+//                               it.photoUrls = actions.validPhotoUrl(photoUrls = it.photoUrls!!)
                                 actions.clickOnDetailOfPet()
                                 navigator.navigate(PetDetailScreenDestination(pet = it)) }
                         )
@@ -120,7 +121,7 @@ fun ListOfPetsScreenContent(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MyRow(pet: Pet,
-          imageResource: String,
+          imageResource: String?,
           onRowClick: () -> Unit) {
 
     Column(modifier = Modifier.clickable(onClick = onRowClick)) {
@@ -140,15 +141,26 @@ fun MyRow(pet: Pet,
                         .background(color = Color.Magenta)
                 )
                 {
-                    Image(
-                        painter = rememberAsyncImagePainter(imageResource),
-                        contentDescription = null,
-                        modifier = Modifier
+                    if (imageResource != null) {
+                        Image(
+                            painter = rememberAsyncImagePainter(imageResource),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .clip(shape = CircleShape)
+                                .size(128.dp)
 
-                            .clip(shape = CircleShape)
-                            .size(128.dp)
+                        )
 
-                    )
+                    } else {
+                        Image(
+                            painter = rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .clip(shape = CircleShape)
+                                .size(128.dp)
+
+                        )
+                    }
                 }
             }
         )
