@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1050736056182",
+    "project_id": "pushnotifications-3444d",
+    "storage_bucket": "pushnotifications-3444d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1050736056182:android:eb58fd308d731675550c57",
+        "android_client_info": {
+          "package_name": "com.strv.mendelu2023.pushnotifications"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3B6JUt84WsD1It4tJvYbDpvQcDY1redA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
