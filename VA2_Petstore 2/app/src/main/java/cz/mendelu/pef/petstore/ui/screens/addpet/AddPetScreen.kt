@@ -57,7 +57,7 @@ fun AddPetScreen(
     }
 
     if (uiState.value.errors == null) {
-        // zobrazuje se hned pri otevreni stranky
+        // TODO chyba zobrazuje se hned pri otevreni stranky
         Toast.makeText(LocalContext.current, "Pet was added", Toast.LENGTH_SHORT).show()
 //       todo navigator.popBackStack()
     } else {

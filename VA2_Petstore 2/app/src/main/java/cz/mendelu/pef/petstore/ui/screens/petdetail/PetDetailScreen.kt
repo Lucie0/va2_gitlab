@@ -1,5 +1,6 @@
 package cz.mendelu.pef.petstore.ui.screens.petdetail
 
+import android.webkit.URLUtil
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -118,7 +119,7 @@ fun PetDetailScreenContent(
                 // if photo url is valid? obalit to cele?
                 Image(
 //                        painter = rememberAsyncImagePainter(it),
-                    painter = rememberAsyncImagePainter(pet.photoUrls!!.first()),
+                    painter = rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
 //            rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
                     contentDescription = null,
                     modifier = Modifier
@@ -128,6 +129,15 @@ fun PetDetailScreenContent(
                 Spacer(modifier = Modifier.height(20.dp))
 
 //            }
+        } else if (pet.photoUrls != null && pet.photoUrls!!.isNotEmpty()) {
+            Image(
+                painter = rememberAsyncImagePainter(pet.photoUrls!!.first()),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(256.dp)
+                    .clip(CircleShape)
+            )
+            Spacer(modifier = Modifier.height(20.dp))
         }
 //        Box(modifier = Modifier
 //            .align(Alignment.CenterHorizontally)
@@ -150,20 +160,25 @@ fun PetDetailScreenContent(
 
             Divider()
 
-            if(pet.photoUrls.isNullOrEmpty()) {
+            if(!pet.photoUrls.isNullOrEmpty()) {
+
                 pet.photoUrls!!.forEach {
-                    // if photo url is valid? obalit to cele?
-                    // todo kontrola, jestli url obsahuje obrazek
-                    Image(
+                    if (it != pet.photoUrls!![0]) {
+                        // if photo url is valid? obalit to cele?
+                        // todo kontrola, jestli url obsahuje obrazek
+                        if (URLUtil.isValidUrl(it)) {
+                            Image(
 //                        painter = rememberAsyncImagePainter(it),
-                        painter = rememberAsyncImagePainter(it),
+                                painter = rememberAsyncImagePainter(it),
 //            rememberAsyncImagePainter("https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(256.dp)
-                            .clip(CircleShape)
-                    )
-                    Spacer(modifier = Modifier.height(20.dp))
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .size(128.dp)
+                                    .clip(CircleShape)
+                            )
+                            Spacer(modifier = Modifier.width(20.dp))
+                        }
+                    }
 
                 }
             }

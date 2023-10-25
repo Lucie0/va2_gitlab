@@ -1,7 +1,9 @@
 package cz.mendelu.pef.petstore.ui.screens.listofpets
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -136,9 +138,10 @@ fun MyRow(pet: Pet,
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(40.dp) //40.dp)
+                        .size(44.dp) //40.dp)
                         .clip(CircleShape)
-                        .background(color = Color.Magenta)
+//                        .background(color = Color.Magenta)
+                        .border(BorderStroke(1.dp,Color.Gray), shape = CircleShape)
                 )
                 {
                     if (imageResource != null) {
