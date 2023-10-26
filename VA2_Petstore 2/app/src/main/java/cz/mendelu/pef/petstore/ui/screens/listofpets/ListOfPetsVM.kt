@@ -8,6 +8,7 @@ import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
 import cz.mendelu.pef.petstore.communication.pets.PetsRemoteRepositoryImpl
+import cz.mendelu.pef.petstore.datastore.IDataStoreRepository
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.UIState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,7 +21,7 @@ import javax.inject.Inject
 @HiltViewModel // oznaceni, ze se jedna o DI
 class ListOfPetsVM @Inject constructor(
     private val petsRemoteRepositoryImpl: PetsRemoteRepositoryImpl,
-//    private val dsRepository: DataStoreRepositoryImpl,
+    private val dsRepository: IDataStoreRepository,
     private val savedStateHandle: SavedStateHandle,
 
 ) : BaseViewModel(), ListOfPetsActions {
@@ -34,7 +35,7 @@ class ListOfPetsVM @Inject constructor(
 
     val petsUIState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = mutableStateOf(UIState())
 
-    private var clickedOnDetailOfPet: Boolean = false
+    private var shouldRefresh: Boolean = false
     var petsStatus = "sold"
 
     private fun loadPets() {
@@ -66,7 +67,7 @@ class ListOfPetsVM @Inject constructor(
                     )
                 }
                 is CommunicationResult.Success -> {
-                    if (result.data.isNotEmpty()) {
+                    if (!result.data.isNullOrEmpty()) {
                         // neprazdny list
                         petsUIState.value = UIState(
                             loading = false,
@@ -86,12 +87,12 @@ class ListOfPetsVM @Inject constructor(
         }
     }
 
-//    fun setLoginSuccesfull(){
-//        launch {
-//            dsRepository.setLoginSuccessful()
-//        }
-//
-//    }
+    fun setLoginSuccessful(){
+        launch {
+            dsRepository.setLoginSuccessful()
+        }
+
+    }
 
     override fun validPhotoUrl(photoUrls: List<String>): List<String> {
 
@@ -148,19 +149,23 @@ class ListOfPetsVM @Inject constructor(
 
     }
 
-    override fun clickOnDetailOfPet() {
-        clickedOnDetailOfPet = true
+    override fun shouldRefresh() {
+        shouldRefresh = true
     }
 
     override fun checkRefresh(){
-        if (clickedOnDetailOfPet) {
+        if (shouldRefresh) {
             loadPets()
-            clickedOnDetailOfPet = false
+            shouldRefresh = false
         }
 //        val shouldRefresh: Boolean? = savedStateHandle.get("refresh")
 //        if (shouldRefresh != null && shouldRefresh) {
 //            loadPets()
 //            savedStateHandle.set("refresh", false)
 //        }
+    }
+
+    fun getShouldRefresh(): Boolean{
+        return shouldRefresh
     }
 }

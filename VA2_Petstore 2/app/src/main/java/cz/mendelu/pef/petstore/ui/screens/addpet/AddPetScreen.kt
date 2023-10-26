@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.PlainTooltipBox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -21,14 +18,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.model.Category
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.Tag
@@ -37,8 +31,8 @@ import cz.mendelu.pef.petstore.ui.elements.BaseScreen
 import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.petstore.ui.elements.RoundButton
 import cz.mendelu.pef.petstore.ui.elements.TextInputField
+import cz.mendelu.pef.petstore.ui.screens.destinations.ListOfPetsScreenDestination
 import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsErrors
-import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsVM
 
 @Destination
 @Composable
@@ -57,12 +51,10 @@ fun AddPetScreen(
         uiState.value = it
     }
 
-    if (uiState.value.errors == null) {
-        // TODO chyba zobrazuje se hned pri otevreni stranky
+    if (viewModel.clickedOnButton && uiState.value.errors == null) {
         Toast.makeText(LocalContext.current, "Pet was added", Toast.LENGTH_SHORT).show()
-//       todo navigator.popBackStack()
-    } else {
-
+//        navigator.popBackStack()
+        navigator.navigate(ListOfPetsScreenDestination())
     }
 
     BaseScreen(
@@ -95,7 +87,7 @@ fun AddPetScreenContent(
 
     var petName by rememberSaveable { mutableStateOf("a") }
     var category by rememberSaveable { mutableStateOf("dfs") }
-    var photoUrl by rememberSaveable { mutableStateOf("fdsa") } //todo photourlS ARRAY
+    var photoUrl by rememberSaveable { mutableStateOf("") } //todo photourlS ARRAY
     var tag by rememberSaveable { mutableStateOf("fds") } //todo tagS ARRAY
     var status by rememberSaveable { mutableStateOf("sold") } // todo enumerate?
 
@@ -122,7 +114,7 @@ fun AddPetScreenContent(
         )
 
         // todo pokyny k zadavani url
-        // tood parsovani stringu na jendotlive url
+        // tood parsovani stringu na jednotlive url
         TextInputField(
             value = photoUrl,
             hint = "PhotoUrls",
@@ -186,7 +178,7 @@ fun AddPetScreenContent(
                 id = 0,
                 category = Category(0, category),
                 name = petName,
-                photoUrls = listOf(photoUrl),
+                photoUrls = if (photoUrl == "") listOf() else listOf(photoUrl),
                 tags = listOf(Tag(0, tag)),
                 status = status
             )

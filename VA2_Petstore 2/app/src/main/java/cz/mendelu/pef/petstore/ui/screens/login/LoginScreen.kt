@@ -1,7 +1,6 @@
 
 package cz.mendelu.pef.petstore.ui.screens.login
 
-import android.inputmethodservice.Keyboard.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,11 +22,9 @@ import cz.mendelu.pef.petstore.R
 import cz.mendelu.pef.petstore.model.LoginResponse
 import cz.mendelu.pef.petstore.model.UIState
 import cz.mendelu.pef.petstore.ui.elements.BaseScreen
-import cz.mendelu.pef.petstore.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.petstore.ui.elements.RoundButton
 import cz.mendelu.pef.petstore.ui.elements.TextInputField
 import cz.mendelu.pef.petstore.ui.screens.destinations.ListOfPetsScreenDestination
-import cz.mendelu.pef.petstore.ui.screens.listofpets.ListOfPetsVM
 import cz.mendelu.pef.petstore.ui.theme.basicMargin
 
 
@@ -47,7 +44,8 @@ fun LoginScreen(
     if (uiState.value.data != null) {
         navigator.navigate(ListOfPetsScreenDestination())
     }
-//    if (viewModel.getLoginSucessfull()) {
+    // todo jestli se cetlo z DS
+//    if (viewModel.getLoginSuccessful()) {
 //        navigator.navigate(ListOfPetsScreenDestination())
 //    }
 

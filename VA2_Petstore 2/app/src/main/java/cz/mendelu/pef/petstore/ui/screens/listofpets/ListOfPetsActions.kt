@@ -5,5 +5,5 @@ interface ListOfPetsActions {
 
     fun checkRefresh()
 
-    fun clickOnDetailOfPet()
+    fun shouldRefresh()
 }

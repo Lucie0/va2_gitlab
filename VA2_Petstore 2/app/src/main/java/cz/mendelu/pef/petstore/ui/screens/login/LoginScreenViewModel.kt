@@ -10,6 +10,7 @@ import cz.mendelu.pef.petstore.architecture.BaseViewModel
 import cz.mendelu.pef.petstore.architecture.CommunicationResult
 import cz.mendelu.pef.petstore.communication.user.LoginResponsesRemoteRepositoryImpl
 import cz.mendelu.pef.petstore.datastore.DataStoreRepositoryImpl
+import cz.mendelu.pef.petstore.datastore.IDataStoreRepository
 import cz.mendelu.pef.petstore.model.LoginResponse
 import cz.mendelu.pef.petstore.model.Pet
 import cz.mendelu.pef.petstore.model.UIState
@@ -25,10 +26,15 @@ import javax.inject.Inject
 @HiltViewModel
 class LoginScreenViewModel @Inject constructor(
     private val loginResponsesRemoteRepositoryImpl: LoginResponsesRemoteRepositoryImpl,
-//    private val dsRepository: DataStoreRepositoryImpl,
+    private val dsRepository: IDataStoreRepository,
     ): BaseViewModel(), LoginScreenActions {
 
-    private var sucessfullLogin: Boolean = false
+    private var successfulLogin: Boolean = false
+//    init {
+//        launch {
+//            successfulLogin = dsRepository.getLoginSuccessful()
+//        }
+//    }
     val loginResponsesUIState: MutableState<UIState<LoginResponse, LoginErrors>> = mutableStateOf(
         UIState(loading = false)
     )
@@ -106,17 +112,42 @@ class LoginScreenViewModel @Inject constructor(
         }
     }
 
-//    fun getLoginSucessfull(): Boolean {
-//        getLoginSuccesfullDS()
-//        return sucessfullLogin
-//
-//    }
+    fun getLoginSuccessful(): Boolean {
+        getLoginSuccessfulDS()
+        return successfulLogin
 
-//    private fun getLoginSuccesfullDS(){
-//        launch {
-//            sucessfullLogin = dsRepository.getLoginSuccessful()
-//        }
-//    }
+    }
+
+    private fun getLoginSuccessfulDS(){
+        launch {
+            val username1 = "f@m.cz"
+            val password1 = "sdfghjksdfgh"
+
+            successfulLogin = dsRepository.getLoginSuccessful()
+
+            if(successfulLogin) {
+                val result = withContext(Dispatchers.IO) {
+                    loginResponsesRemoteRepositoryImpl.login(
+                        username = username1,
+                        password = password1
+                    )
+                }
+                when (result) {
+                    is CommunicationResult.Success ->
+                        loginResponsesUIState.value = UIState(
+                            loading = true,
+                            data = result.data,
+                            errors = null
+                        )
+
+                    else -> {
+
+                    }
+                }
+            }
+
+        }
+    }
 
     private fun isUserNameValid(username: String): Boolean {
         return if (username.contains("@")) {

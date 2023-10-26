@@ -1,5 +1,7 @@
 package cz.mendelu.pef.petstore.ui.screens.listofpets
 
-data class ListOfPetsErrors(val communicationError: Int) {
+import java.io.Serializable
+
+data class ListOfPetsErrors(val communicationError: Int) : Serializable{
 
 }

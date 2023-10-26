@@ -17,7 +17,7 @@ interface IBaseRemoteRepository {
 //                if (response.body() != null) {
                     // vse je ok
                     // muze byt prazdny seznam -- OSETRIT VE VM!!
-                    return CommunicationResult.Success(response.body()!!)
+                    return CommunicationResult.Success(response.body())
 //                } else {
                     // null body
                     //chyba -- chybi data v odpovedi

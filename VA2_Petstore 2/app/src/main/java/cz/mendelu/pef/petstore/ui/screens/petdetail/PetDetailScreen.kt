@@ -1,6 +1,7 @@
 package cz.mendelu.pef.petstore.ui.screens.petdetail
 
 import android.webkit.URLUtil
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -29,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,6 +56,7 @@ fun PetDetailScreen(
     ) {
 
     val viewModel = hiltViewModel<PetDetailVM>()
+    val ctx = LocalContext.current
 //    viewModel.id = idPet
 
 //    val uiState: MutableState<UIState<Pet, PetDetailErrors>> = rememberSaveable { mutableStateOf(UIState()) }
@@ -84,6 +87,7 @@ fun PetDetailScreen(
             ) {
                 IconButton(onClick = {
                     viewModel.deletePet(petId = pet.id!!) // pet urcite id ma
+                    Toast.makeText(ctx, "Pet was deleted", Toast.LENGTH_SHORT).show()
                     navigator.popBackStack()
                 }) {
                     Icon(

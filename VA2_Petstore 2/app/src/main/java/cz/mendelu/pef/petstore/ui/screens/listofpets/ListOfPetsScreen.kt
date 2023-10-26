@@ -17,6 +17,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -50,15 +51,19 @@ fun ListOfPetsScreen(
 ) {
     val viewModel = hiltViewModel<ListOfPetsVM>()
     // zpracovani vstupu
-    val uiState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> = rememberSaveable { mutableStateOf(UIState()) } // rememberSaveable si ulozi data i pri zmene orientace obrazovky
+    val uiState: MutableState<UIState<List<Pet>, ListOfPetsErrors>> =
+        rememberSaveable { mutableStateOf(UIState()) } // rememberSaveable si ulozi data i pri zmene orientace obrazovky
 
     // poslech nad uistatem
     viewModel.petsUIState.value.let {
         uiState.value = it
     }
 
-    viewModel.checkRefresh()
-//    viewModel.setLoginSuccesfull()
+    if (viewModel.getShouldRefresh()) {
+        viewModel.checkRefresh()
+    }
+
+//    viewModel.setLoginSuccessful()
 
     BaseScreen(
         topBarText = "List of Pets -- ${viewModel.petsStatus.toUpperCase()}",
@@ -71,7 +76,8 @@ fun ListOfPetsScreen(
         } else null,
         floatingActionButton = {
             FloatingActionButton(onClick = {
-                navigator.navigate(AddPetScreenDestination)
+                viewModel.shouldRefresh()
+                navigator.navigate(AddPetScreenDestination())
             }) {
                 Text("+")
             }
@@ -100,17 +106,13 @@ fun ListOfPetsScreenContent(
                     item {
                         MyRow(
                             pet = it,
-//                            imageResource = it.photoUrls?.get(0) ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg")
-//                             todo ma fungovat imageResource = actions.validPhotoUrl(photoUrls = it.photoUrls!!), // ?: "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg"
 //                            imageResource = "https://colormadehappy.com/wp-content/uploads/2022/02/How-to-draw-a-cute-dog-6.jpg",
                             imageResource = if (it.photoUrls != null && it.photoUrls!!.isNotEmpty()) {
                                 actions.validPhotoUrl(
                                     photoUrls = it.photoUrls!!).first()
                             } else null,
                             onRowClick = {
-//                                navigator.navigate(PetDetailScreenDestination(idPet = it.id!!)) } // pet v seznamu urcite id ma!!
-//                               it.photoUrls = actions.validPhotoUrl(photoUrls = it.photoUrls!!)
-                                actions.clickOnDetailOfPet()
+                                actions.shouldRefresh()
                                 navigator.navigate(PetDetailScreenDestination(pet = it)) }
                         )
                     }
@@ -141,7 +143,7 @@ fun MyRow(pet: Pet,
                         .size(44.dp) //40.dp)
                         .clip(CircleShape)
 //                        .background(color = Color.Magenta)
-                        .border(BorderStroke(1.dp,Color.Gray), shape = CircleShape)
+                        .border(BorderStroke(1.dp, Color.Gray), shape = CircleShape)
                 )
                 {
                     if (imageResource != null) {
@@ -167,7 +169,6 @@ fun MyRow(pet: Pet,
                 }
             }
         )
-
     }
 }
 

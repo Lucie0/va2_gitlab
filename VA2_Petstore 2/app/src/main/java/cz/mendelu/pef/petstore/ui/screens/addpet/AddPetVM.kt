@@ -22,9 +22,11 @@ class AddPetVM @Inject constructor(
 
     val addPetUIState: MutableState<UIState<Nothing, ListOfPetsErrors>> = mutableStateOf(UIState())
 
+    var clickedOnButton: Boolean = false
 
-    //todo nepridava -- NullPointerException
     fun addPet(pet: Pet){
+        clickedOnButton = true
+
         launch {
             val result = withContext(Dispatchers.IO){
                 petsRemoteRepositoryImpl.addPet(pet)
