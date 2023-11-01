@@ -80,7 +80,6 @@ fun MainScreenContent(
         modifier = Modifier.padding(start = 8.dp,)
     ){
         Text("Category: " + viewModel.listOfCategories[viewModel.currentCategory], fontWeight = FontWeight.Bold)
-        // todo spravit datum
         Text("Created at: " + (data.createdAt ?: "no data"))
         Text("Updated at: " + (data.updatedAt ?: "no data"))
         Text("Id: " + (data.id ?: "no data"))
@@ -112,7 +111,7 @@ fun MainScreenContent(
         )
 
         Button(modifier = Modifier.align(Alignment.CenterHorizontally), onClick = {
-            // todo novy request, s nahodnou kategorii, jinou nez prave aktualni
+
             viewModel.loadJoke()
         }) {
             Text("New joke")
