@@ -9,11 +9,11 @@ plugins {
 }
 
 android {
-    namespace = "cz.mendelu.pef.examtemplate2023"
+    namespace = "cz.mendelu.pef.thoughtsreader"
     compileSdk = 33
 
     defaultConfig {
-        applicationId = "cz.mendelu.pef.examtemplate2023"
+        applicationId = "cz.mendelu.pef.thoughtsreader"
         minSdk = 24
         targetSdk = 33
         versionCode = 1

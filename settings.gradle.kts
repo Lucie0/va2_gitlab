@@ -13,6 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ExamTemplate2023"
+rootProject.name = "ThoughtsReader"
 include(":app")
- 
