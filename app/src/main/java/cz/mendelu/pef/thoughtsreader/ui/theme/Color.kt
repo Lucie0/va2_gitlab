@@ -1,5 +1,7 @@
 package cz.mendelu.pef.thoughtsreader.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 val Purple80 = Color(0xFFD0BCFF)
@@ -9,3 +11,23 @@ val Pink80 = Color(0xFFEFB8C8)
 val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
+
+//val LightBackground = Color(0xFFFFFFFF)
+val LightBackground = Color(0xFFFFC682)
+val DarkBackground = Color(0xFFA05F00)
+
+val LightTextColor = Color(0xFF000000)
+val DarkTextColor = Color(0xFFFFFFFF)
+
+val LightTintColor = Color(0xFFFB8800)
+val DarkTintColor = Color(0xFFDA7600)
+
+
+@Composable
+fun getBackgroundColor() = if (isSystemInDarkTheme()) DarkBackground else LightBackground
+
+@Composable
+fun basicTextColor(): Color = if (isSystemInDarkTheme()) DarkTextColor else LightTextColor
+
+@Composable
+fun getTintColor() = if (isSystemInDarkTheme()) LightTintColor else DarkTintColor

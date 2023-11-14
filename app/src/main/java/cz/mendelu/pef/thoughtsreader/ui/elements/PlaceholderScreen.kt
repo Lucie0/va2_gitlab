@@ -11,6 +11,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
 
 data class PlaceholderScreenContent(val image: Int?,
                                     val text: String?)
@@ -23,9 +24,9 @@ fun PlaceHolderScreen(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-            .fillMaxWidth()
-            .align(Alignment.Center)
-            .padding(16.dp)) {
+                .fillMaxWidth()
+                .align(Alignment.Center)
+                .padding(16.dp)) {
 
             if (content.image != null) {
                 Image(
@@ -39,7 +40,7 @@ fun PlaceHolderScreen(
             if (content.text != null){
                 Text(text = content.text,
                     textAlign = TextAlign.Center,
-                    color = Color.Black)
+                    color = basicTextColor())
             }
         }
     }
