@@ -26,11 +26,26 @@ import cz.mendelu.pef.compose.arapp.utils.ARUtils
 
 class ARActivity : AppCompatActivity() {
 
+    // trida, ktera obsahuje vsechny odkazy na vsechan View
     private lateinit var binding: ActivityAractivityBinding
 
+    private lateinit var arFragment: ARMainFragment
+
+
+    // metoda onCreate je prvni volana fce
     override fun onCreate(savedInstanceState: Bundle?) {
+        // inicializce UI
         super.onCreate(savedInstanceState)
         binding = ActivityAractivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // rucne vytvoreny fragment
+        arFragment = ARMainFragment()
+        // poslani do layoutu, aby byl inicializovan
+        supportFragmentManager.commit {
+        // do obalky poslat arFragment
+            add(R.id.containerFragment, arFragment)
+        }
+
     }
 }
