@@ -1,0 +1,36 @@
+package cz.mendelu.pef.compose.arapp.activities
+
+import android.net.Uri
+import android.os.Bundle
+import android.util.Log
+import android.view.MotionEvent
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.commit
+import androidx.lifecycle.lifecycleScope
+import com.google.ar.core.*
+import com.google.ar.sceneform.AnchorNode
+import com.google.ar.sceneform.FrameTime
+import com.google.ar.sceneform.Node
+import com.google.ar.sceneform.Scene
+import com.google.ar.sceneform.math.Vector3
+import com.google.ar.sceneform.rendering.ModelRenderable
+import com.google.ar.sceneform.rendering.Renderable
+import com.google.ar.sceneform.ux.BaseArFragment
+import com.google.ar.sceneform.ux.TransformableNode
+import com.gorisse.thomas.sceneform.scene.await
+import cz.mendelu.pef.compose.arapp.R
+import cz.mendelu.pef.compose.arapp.ar.ARMainFragment
+import cz.mendelu.pef.compose.arapp.databinding.ActivityAractivityBinding
+import cz.mendelu.pef.compose.arapp.utils.ARUtils
+
+class ARActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityAractivityBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityAractivityBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+    }
+}
