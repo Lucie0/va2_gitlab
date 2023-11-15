@@ -50,8 +50,9 @@ class ARMainFragment : Fragment(R.layout.layout_ar_fragment) {
             }
             setOnViewCreatedListener { arSceneView ->
                 arSceneView.setFrameRateFactor(SceneView.FrameRate.FULL)
-                arSceneView.cameraStream.depthOcclusionMode =
-                    CameraStream.DepthOcclusionMode.DEPTH_OCCLUSION_ENABLED
+                // po zakomentovani stoji na zemi
+//                arSceneView.cameraStream.depthOcclusionMode =
+//                    CameraStream.DepthOcclusionMode.DEPTH_OCCLUSION_ENABLED
                 arSceneView.scene.addOnUpdateListener(onUpdateListener)
             }
             setOnTapArPlaneListener(onTapArPlaneListener)

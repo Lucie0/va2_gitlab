@@ -34,7 +34,8 @@ class ARActivity : AppCompatActivity(), Scene.OnUpdateListener,
 
     private lateinit var arFragment: ARMainFragment
     private var model: Renderable? = null
-
+    //hlavni kotva ve scene
+    private var mainAnchor: Anchor? = null
 
     // metoda onCreate je prvni volana fce
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -69,6 +70,20 @@ class ARActivity : AppCompatActivity(), Scene.OnUpdateListener,
     }
 
     override fun onUpdate(frameTime: FrameTime?) {
+        // provola se, kdy se objevi nova scena (novy frame)
+        val frame = arFragment.getFrame()
+        frame?.let {
+            // vzdalenost kamery a objektu
+            val camera = frame.camera
+            // omezili jsme objekt na jeden -- po znovutapnuti se objekt premisti?
+            if (camera.trackingState == TrackingState.TRACKING && mainAnchor != null){
+                val cameraPose = camera.displayOrientedPose
+                val objectPose = mainAnchor!!.pose
+                // zjisteni vzdalenosti objektu a kamery
+                val distance = ARUtils.getDistanceToObject(objectPose, cameraPose)
+                Toast.makeText(this, distance.toString(), Toast.LENGTH_SHORT).show()
+            }
+        }
 
     }
 
@@ -90,11 +105,13 @@ class ARActivity : AppCompatActivity(), Scene.OnUpdateListener,
 
         hitResult?.let {
             // vytvori anchor -- kotva
-            val mainAnchor: Anchor = hitResult.createAnchor()
+            mainAnchor = hitResult.createAnchor()
             // obalka pro modely
-            val anchorNode: AnchorNode = AnchorNode(mainAnchor)
-            //  transformaytionSystem -- zjisteni, jak je scena natocena
-            val transformableNode: TransformableNode = TransformableNode(arFragment.getTransformationSystem())
+            val anchorNode = AnchorNode(mainAnchor)
+            //  transformationSystem -- zjisteni, jak je scena natocena
+            val transformableNode = TransformableNode(arFragment.getTransformationSystem())
+            //skalovani objektu
+            transformableNode.localScale = Vector3(5.0f,5.0f,5.0f)
 
             // nastaveni modelu
             transformableNode.renderable = modelRenderable
