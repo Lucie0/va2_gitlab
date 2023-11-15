@@ -24,7 +24,8 @@ import cz.mendelu.pef.compose.arapp.ar.ARMainFragment
 import cz.mendelu.pef.compose.arapp.databinding.ActivityAractivityBinding
 import cz.mendelu.pef.compose.arapp.utils.ARUtils
 
-class ARActivity : AppCompatActivity() {
+class ARActivity : AppCompatActivity(), Scene.OnUpdateListener,
+    BaseArFragment.OnTapArPlaneListener {
 
     // trida, ktera obsahuje vsechny odkazy na vsechan View
     private lateinit var binding: ActivityAractivityBinding
@@ -46,6 +47,18 @@ class ARActivity : AppCompatActivity() {
         // do obalky poslat arFragment
             add(R.id.containerFragment, arFragment)
         }
+
+        // listenery
+        arFragment.setOnTapPlaneListener(this)
+        arFragment.setOnSceneChangeListener(this)
+
+    }
+
+    override fun onUpdate(frameTime: FrameTime?) {
+
+    }
+
+    override fun onTapPlane(hitResult: HitResult?, plane: Plane?, motionEvent: MotionEvent?) {
 
     }
 }
