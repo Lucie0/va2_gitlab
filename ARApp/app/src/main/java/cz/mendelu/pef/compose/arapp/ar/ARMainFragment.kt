@@ -1,32 +1,16 @@
 package cz.mendelu.pef.compose.arapp.ar
 
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.view.MotionEvent
 import android.view.View
-import android.widget.Toast
-import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import com.google.ar.core.Config
 import com.google.ar.core.Frame
-import com.google.ar.core.HitResult
-import com.google.ar.core.Plane
-import com.google.ar.sceneform.AnchorNode
 import com.google.ar.sceneform.Node
 import com.google.ar.sceneform.Scene
 import com.google.ar.sceneform.SceneView
-import com.google.ar.sceneform.math.Vector3
-import com.google.ar.sceneform.rendering.CameraStream
-import com.google.ar.sceneform.rendering.ModelRenderable
-import com.google.ar.sceneform.rendering.Renderable
-import com.google.ar.sceneform.rendering.ViewRenderable
 import com.google.ar.sceneform.ux.ArFragment
 import com.google.ar.sceneform.ux.BaseArFragment
-import com.google.ar.sceneform.ux.TransformableNode
 import com.google.ar.sceneform.ux.TransformationSystem
-import com.gorisse.thomas.sceneform.scene.await
 import cz.mendelu.pef.compose.arapp.R
 
 
