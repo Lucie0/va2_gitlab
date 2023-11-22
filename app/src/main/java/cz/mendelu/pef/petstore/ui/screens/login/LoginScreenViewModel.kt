@@ -26,6 +26,7 @@ class LoginScreenViewModel @Inject constructor(
         MutableStateFlow(UiState(loading = false))
 
     override fun login(email: String, password: String) {
+        // zmena visibility validacnich fci > byly private, ale pro testovani je potreba je zviditelnit -> presunuti do extension pro string
         val isEmailValid = email.isValidEmail()
         val isPasswordValid = password.isValidPassword()
 
