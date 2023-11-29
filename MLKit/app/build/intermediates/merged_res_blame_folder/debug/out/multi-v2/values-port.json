@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "cz.mendelu.pef.mlkit.app-mergeDebugResources-51:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "/Users/xpacako1/.gradle/caches/transforms-3/001faabf41c3e7d6a2f516fb6567cee8/transformed/appcompat-1.2.0/res/values-port/values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}

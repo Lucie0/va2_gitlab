@@ -1,0 +1,21 @@
+R_DEF: Internal format may change without notice
+local
+color black
+color purple_200
+color purple_500
+color purple_700
+color teal_200
+color teal_700
+color white
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+id graphic_overlay
+id preview_view
+layout activity_vision_camerax_live_preview
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+style MLKitTheme
+style Theme.MLKit
+xml backup_rules
+xml data_extraction_rules
