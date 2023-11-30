@@ -70,7 +70,7 @@ fun BaseScreen(
                             Icon(
                                 imageVector = Icons.Filled.ArrowBack,
                                 contentDescription = "Back",
-                                tint = Color.Black
+                                tint = basicTextColor()
                             )
                         }
                     }
