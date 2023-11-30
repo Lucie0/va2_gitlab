@@ -70,7 +70,6 @@ fun InputObjectScreenContent(
                 expanded = !expanded
             }
         ) {
-
             TextField(
                 readOnly = true,
                 value = if (selectedOptionText == "") "Vyberte kategorii..." else selectedOptionText,
@@ -90,7 +89,6 @@ fun InputObjectScreenContent(
                     expanded = false
                 }
             ) {
-
                 options.forEach { selectionOption ->
                     DropdownMenuItem(
                         text = {
@@ -103,7 +101,6 @@ fun InputObjectScreenContent(
                         colors = MenuDefaults.itemColors(getTintColor()) // barva options
                     )
                 }
-
             }
         }
 
@@ -112,7 +109,7 @@ fun InputObjectScreenContent(
 
         // tlacitko Pokracovat
         Button(onClick = {
-
+            // todo
         }) {
             Text("Pokračovat")
         }
