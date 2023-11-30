@@ -10,12 +10,12 @@ plugins {
 
 android {
     namespace = "cz.mendelu.pef.thoughtsreader"
-    compileSdk = 33
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "cz.mendelu.pef.thoughtsreader"
         minSdk = 24
-        targetSdk = 33
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
@@ -103,5 +103,11 @@ dependencies {
     // Gson
     implementation("com.google.code.gson:gson:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // Android Maps Compose composables for the Maps SDK for Android
+    implementation("com.google.maps.android:maps-compose:4.3.0")
+
+    // statusbar
+    implementation("com.google.accompanist:accompanist-systemuicontroller:0.27.0")
 
 }
