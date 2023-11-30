@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +22,9 @@ import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
+import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 
 @Destination
@@ -37,13 +41,15 @@ fun PlacesScreen(
     ) {
         PlacesScreenContent(
             paddingValues = it,
+            navigator = navigator
         )
     }
 }
 
 @Composable
 fun PlacesScreenContent(
-    paddingValues: PaddingValues
+    paddingValues: PaddingValues,
+    navigator: DestinationsNavigator
 ){
     LazyColumn(
         modifier = Modifier
@@ -55,10 +61,8 @@ fun PlacesScreenContent(
             CheckBoxDemo("Text")
             CheckBoxDemo("Text")
             // tlacitko Zobrazit v mape
-            Button(onClick = {
-                // todo
-            }) {
-                Text("Zobrazit v mapě")
+            OrangeButton(text = "Zobrazit v mapě"){
+                navigator.navigate(MapScreenDestination())
             }
         }
 
@@ -84,7 +88,10 @@ fun CheckBoxDemo(
     ) {
         Checkbox(
             checked = checkedState,
-            onCheckedChange = null
+            onCheckedChange = null,
+            colors =CheckboxDefaults.colors(
+                checkedColor = getTintColor()
+            )
         )
         Text(
             text = text,
