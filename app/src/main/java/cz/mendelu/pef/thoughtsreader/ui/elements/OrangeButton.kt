@@ -30,7 +30,8 @@ fun OrangeButton(
             containerColor = getTintColor(),
             contentColor = basicTextColor()
         ),
-        contentPadding = PaddingValues(start=if (icon == null) 24.dp else 16.dp, end=24.dp),
+        contentPadding = PaddingValues(start = if (icon == null) 24.dp else 16.dp, end=24.dp),
+
     ) {
         if (icon != null) {
             Icon(
