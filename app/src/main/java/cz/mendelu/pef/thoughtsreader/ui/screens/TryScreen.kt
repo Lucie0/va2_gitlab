@@ -14,8 +14,8 @@ import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.smallMargin
 
-@Destination(start = true)
-@RootNavGraph(start = true)
+//@Destination(start = true)
+//@RootNavGraph(start = true)
 @Composable
 fun TryScreen(){
 
@@ -39,9 +39,11 @@ fun TryScreenContent(
         Text(text = "Hello world!", style = MaterialTheme.typography.displayMedium)
         Text(text = "Hello world!", style = MaterialTheme.typography.displaySmall)
         Divider()
+        Divider()
         Text(text = "Hello world!", style = MaterialTheme.typography.headlineLarge)
         Text(text = "Hello world!", style = MaterialTheme.typography.headlineMedium)
         Text(text = "Hello world!", style = MaterialTheme.typography.headlineSmall)
+        Divider()
         Divider()
         Text(text = "Hello world!", style = MaterialTheme.typography.titleLarge)
         Text(text = "Hello world!", style = MaterialTheme.typography.titleMedium)
