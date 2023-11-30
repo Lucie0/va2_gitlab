@@ -80,7 +80,7 @@ fun InputObjectScreenContent(
                         expanded = expanded
                     )
                 },
-                colors = ExposedDropdownMenuDefaults.textFieldColors(containerColor = Color.Transparent),
+                colors = ExposedDropdownMenuDefaults.textFieldColors(focusedContainerColor = Color.Transparent),
                 modifier = Modifier.menuAnchor(),
             )
             ExposedDropdownMenu(
