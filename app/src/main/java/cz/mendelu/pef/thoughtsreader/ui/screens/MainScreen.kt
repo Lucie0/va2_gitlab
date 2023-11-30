@@ -50,7 +50,6 @@ fun MainScreen(
             color = getBackgroundColor()
         )
     }
-
     BaseScreen(
         topBarText = "Thoughts Reader",
     ) {
@@ -84,10 +83,11 @@ fun MainScreenContent(
             navigator!!.navigate(ObjectIdentifiedScreenDestination())
         }
         // tlacitko Info
-        OrangeButton(text = "CannotRecognizeObject", ) {
+        OrangeButton(text = "CannotRecognizeObject Info", ) {
             navigator!!.navigate(CannotRecognizeObjectScreenDestination())
         }
 
+        // ------------- testovaci
         OrangeButton(text = "Places", ) {
             navigator!!.navigate(PlacesScreenDestination())
         }
