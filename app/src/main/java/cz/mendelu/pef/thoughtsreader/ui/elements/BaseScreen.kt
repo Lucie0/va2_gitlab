@@ -46,15 +46,15 @@ fun BaseScreen(
                 title = {
                     Row(
                         modifier = Modifier
-                            .fillMaxWidth()
-//                                .wrapContentWidth(align = Alignment.CenterHorizontally)
+//                            .fillMaxWidth()
+                                .wrapContentWidth(align = Alignment.CenterHorizontally)
                             .clip(shape = RoundedCornerShape(15.dp)), // todo TOPAPPBAR proc neni zaobleny?
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         if (topBarText != null) {
                             Text(
                                 text = topBarText,
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = MaterialTheme.typography.titleLarge,
                                 color = basicTextColor(),
                                 modifier = Modifier
                                     .padding(start = 0.dp)
