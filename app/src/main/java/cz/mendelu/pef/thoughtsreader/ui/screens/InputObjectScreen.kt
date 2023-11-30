@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
+import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
@@ -57,7 +58,7 @@ fun InputObjectScreenContent(
 ){
     // select box (dropdown menu) kategorie
 
-    val options = listOf("Option 1", "Option 2", "Option 3", "Option 4", "Option 5")
+    val options = listOf("Option 1", "Option 2", "Option 3", "Option 4", "Option 5") // spoustu policek to zvladne
     var expanded by remember { mutableStateOf(false) }
     var selectedOptionText by remember { mutableStateOf("") }
 
@@ -72,22 +73,32 @@ fun InputObjectScreenContent(
         ) {
             TextField(
                 readOnly = true,
-                value = if (selectedOptionText == "") "Vyberte kategorii..." else selectedOptionText,
+                value = selectedOptionText,
+                placeholder = { Text("Vyberte kategorii")},
                 onValueChange = { },
-                label = { Text("Label") },
+                label = { Text("Category") },
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(
-                        expanded = expanded
+                        expanded = expanded,
                     )
                 },
-                colors = ExposedDropdownMenuDefaults.textFieldColors(focusedContainerColor = Color.Transparent),
+                colors = ExposedDropdownMenuDefaults.textFieldColors(
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedIndicatorColor = getTintColor(),
+                    focusedIndicatorColor = basicTextColor(),
+                    focusedLabelColor = getTintColor(),
+                    unfocusedLabelColor = basicTextColor(),
+                    focusedTrailingIconColor = basicTextColor(),
+                    unfocusedTrailingIconColor = basicTextColor(),
+                    ),
                 modifier = Modifier.menuAnchor(),
             )
             ExposedDropdownMenu(
                 expanded = expanded,
                 onDismissRequest = {
                     expanded = false
-                }
+                },
             ) {
                 options.forEach { selectionOption ->
                     DropdownMenuItem(
@@ -108,10 +119,8 @@ fun InputObjectScreenContent(
         // chip -- kategorie, co vybrano
 
         // tlacitko Pokracovat
-        Button(onClick = {
+        OrangeButton(text = "Pokračovat") {
             // todo
-        }) {
-            Text("Pokračovat")
         }
     }
 
