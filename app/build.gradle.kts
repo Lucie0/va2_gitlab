@@ -6,6 +6,7 @@ plugins {
     id("com.google.dagger.hilt.android")
     // Navigation using: https://github.com/raamcosta/compose-destinations
     id("com.google.devtools.ksp") version "1.8.10-1.0.9"
+
 }
 
 android {
@@ -109,5 +110,21 @@ dependencies {
 
     // statusbar
     implementation("com.google.accompanist:accompanist-systemuicontroller:0.27.0")
+
+    // Koin
+    implementation("io.insert-koin:koin-core:3.1.5")
+    implementation("io.insert-koin:koin-android:3.1.5")
+    implementation("io.insert-koin:koin-androidx-compose:3.1.5")
+
+
+    // Room
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.5.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1")
+    implementation("androidx.room:room-ktx:2.5.0")
+    implementation("androidx.legacy:legacy-support-v4:1.0.0")
+    kapt("androidx.room:room-compiler:2.5.0")
+    implementation("androidx.room:room-runtime:2.5.0")
+    // End room
+
 
 }
