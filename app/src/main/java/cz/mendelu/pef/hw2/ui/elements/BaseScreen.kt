@@ -29,8 +29,8 @@ fun BaseScreen(
     content: @Composable (paddingValues: PaddingValues) -> Unit) {
 
         Scaffold(
-            contentColor = Color.Black,
-            containerColor = Color.White,
+//            contentColor = Color.Black,
+//            containerColor = Color.White,
             floatingActionButton = floatingActionButton,
             topBar = {
                 TopAppBar(
@@ -44,7 +44,7 @@ fun BaseScreen(
                                 Text(
                                     text = topBarText,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White,
+//                                    color = Color.White,
                                     modifier = Modifier
                                         .padding(start = 0.dp)
                                         .weight(1.5f)
@@ -59,7 +59,7 @@ fun BaseScreen(
                                 Icon(
                                     imageVector = Icons.Filled.ArrowBack,
                                     contentDescription = "Back",
-                                    tint = Color.Black
+//                                    tint = Color.Black
                                 )
                             }
                         }
