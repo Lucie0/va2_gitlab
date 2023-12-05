@@ -18,37 +18,73 @@ class MainVM
         private val remoteRepository: RemoteRepositoryImpl
     ) : BaseViewModel() {
 
-    val restaurants = listOf<Restaurant>()
-
-    val uiState: MutableState<UiState<List<Restaurant>, MarkerClusteringErrors>> = mutableStateOf(UiState(loading = false))
+//    val uiState: MutableState<UiState<List<Restaurant>, MarkerClusteringErrors>> = mutableStateOf(UiState(loading = false))
+    val uiState: MutableState<UiState<MapData, MarkerClusteringErrors>> = mutableStateOf(UiState(loading = false))
 
     private var mapData = MapData()
 
     init {
         launch {
-            val result = remoteRepository.getAllRestaurants()
+            launchRestaurants()
+            launchBounds()
+        }
+    }
 
-            when(result){
-                is CommunicationResult.ConnectionError -> {
-                    println("ConnectionError")
-                }
-                is CommunicationResult.Error -> {
-                    println("Error")
-                }
-                is CommunicationResult.Exception -> {
-                    println("Exception")
-                }
-                is CommunicationResult.Success -> {
-                    // todo uiState
-                    println("Success")
-                    println(result.data)
-                    uiState.value = UiState(
-                        data = result.data,
-                        errors = null
-                    )
-                }
+    private suspend fun launchRestaurants() {
+        val result = remoteRepository.getAllRestaurants()
+
+        when (result) {
+            is CommunicationResult.ConnectionError -> {
+                println("ConnectionError")
+            }
+
+            is CommunicationResult.Error -> {
+                println("Error")
+            }
+
+            is CommunicationResult.Exception -> {
+                println("Exception")
+            }
+
+            is CommunicationResult.Success -> {
+                // todo uiState
+                println("Success")
+                println(result.data)
+                mapData.restaurants = result.data
+                uiState.value = UiState(
+                    data = mapData,
+                    errors = null
+                )
             }
         }
     }
 
+    private suspend fun launchBounds() {
+        val result = remoteRepository.getBounds()
+
+        when (result) {
+            is CommunicationResult.ConnectionError -> {
+                println("ConnectionError")
+            }
+
+            is CommunicationResult.Error -> {
+                println("Error")
+            }
+
+            is CommunicationResult.Exception -> {
+                println("Exception")
+            }
+
+            is CommunicationResult.Success -> {
+                // todo uiState
+                println("Success")
+                println(result.data)
+                mapData.bounds = result.data
+                uiState.value = UiState(
+                    data = mapData,
+                    errors = null
+                )
+            }
+        }
+    }
 }

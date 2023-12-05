@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -26,6 +27,7 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapEffect
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.MapsComposeExperimentalApi
+import com.google.maps.android.compose.Polygon
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootNavGraph
@@ -43,7 +45,7 @@ fun MainScreen(
 ){
     val viewModel = hiltViewModel<MainVM>()
 
-    val uiState: MutableState<UiState<List<Restaurant>, MarkerClusteringErrors>> =
+    val uiState: MutableState<UiState<MapData, MarkerClusteringErrors>> =
         rememberSaveable { mutableStateOf(UiState()) }
 
     viewModel.uiState.value.let {
@@ -66,7 +68,7 @@ fun MainScreen(
 @Composable
 fun MainScreenContent(
     paddingValues: PaddingValues,
-    mapData: List<Restaurant>?
+    mapData: MapData?
 ) {
 
     // map
@@ -82,6 +84,12 @@ fun MainScreenContent(
     val cameraPositionState = rememberCameraPositionState {
         position = CameraPosition.fromLatLngZoom(LatLng(49.62352578743681, 15.346186434122867), 5f)
     }
+
+
+//        LatLng(44.43, 26.09),
+//        LatLng(44.03, 26.19),
+//        LatLng(44.83, 26.49)
+
     // do mockapi
     //"latitude": 49.62352578743681,
     //"longitude": 15.346186434122867,
@@ -94,7 +102,7 @@ fun MainScreenContent(
     var clusterRenderer by remember { mutableStateOf<ClusterRenderer<Restaurant>?>(value = null) }
 
     if (mapData != null) {
-        clusterManager?.addItems(mapData)
+        clusterManager?.addItems(mapData.restaurants)
         clusterManager?.cluster()
     }
 
@@ -109,39 +117,54 @@ fun MainScreenContent(
             cameraPositionState = cameraPositionState
         ) {
             if (mapData != null) {
-                // ziskani objekt mapy
-                MapEffect(mapData) {
-                    if (googleMap == null) {
-                        // nechci rekompozicovat neustale, jen na zacatku
-                        googleMap = it
-                    }
-                    if (clusterManager == null) {
-                        clusterManager = ClusterManager<Restaurant>(context, googleMap)
-                        clusterRenderer = CustomMapRenderer(
-                            context = context,
-                            map = googleMap!!,
-                            manager = clusterManager!!
-                        )
+                if (mapData.restaurants.isNotEmpty()) {
+                    // ziskani objekt mapy
+                    MapEffect(mapData) {
+                        if (googleMap == null) {
+                            // nechci rekompozicovat neustale, jen na zacatku
+                            googleMap = it
+                        }
+                        if (clusterManager == null) {
+                            clusterManager = ClusterManager<Restaurant>(context, googleMap)
+                            clusterRenderer = CustomMapRenderer(
+                                context = context,
+                                map = googleMap!!,
+                                manager = clusterManager!!
+                            )
 
-                        clusterManager?.apply {
+                            clusterManager?.apply {
 //                            algorithm = GridBasedAlgorithm()
-                            renderer = clusterRenderer
-                            renderer?.setOnClusterItemClickListener {
-                                // navigace do detailscreeny
+                                renderer = clusterRenderer
+                                renderer?.setOnClusterItemClickListener {
+                                    // navigace do detailscreeny
 //                                navigator.navigate(DetailScreenDestination)
-                                true
+                                    true
+                                }
                             }
+                            // nasypani dat do cluster manager
+                            clusterManager?.addItems(mapData.restaurants)
                         }
 
-                        // nasypani dat do cluster manager
-                        clusterManager?.addItems(mapData)
+                        // ve chvili, kdy se kamera zastavi
+                        googleMap?.setOnCameraIdleListener {
+                            // v tu chvili proved clusterovani
+                            clusterManager?.cluster()
+                        }
+                    }
+                }
+
+                if (mapData.bounds.isNotEmpty()) {
+
+                    val points = mapData.bounds.map {
+                        LatLng(it.latitude!!, it.longitude!!)
                     }
 
-                    // ve chvili, kdy se kamera zastavi
-                    googleMap?.setOnCameraIdleListener {
-                        // v tu chvili proved clusterovani
-                        clusterManager?.cluster()
-                    }
+                    // polygon
+                    Polygon(
+                        points = points,
+                        fillColor = Color.Transparent,
+                        strokeColor = Color.Blue
+                    )
                 }
             }
         }
