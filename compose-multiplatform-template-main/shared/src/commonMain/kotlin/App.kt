@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import cafe.adriel.voyager.navigator.Navigator
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
@@ -20,7 +21,7 @@ import org.jetbrains.compose.resources.painterResource
 fun App() {
     MaterialTheme {
 
-        ItemList { /*todo*/ }
+        Navigator(ItemListScreen)
 
 //        var greetingText by remember { mutableStateOf("Hello, World!") }
 //        var showImage by remember { mutableStateOf(false) }
