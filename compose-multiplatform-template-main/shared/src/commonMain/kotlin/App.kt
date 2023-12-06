@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.Navigator
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
@@ -21,7 +22,7 @@ import org.jetbrains.compose.resources.painterResource
 fun App() {
     MaterialTheme {
 
-        Navigator(ItemListScreen)
+        Navigator(getHomeScreen())
 
 //        var greetingText by remember { mutableStateOf("Hello, World!") }
 //        var showImage by remember { mutableStateOf(false) }
@@ -42,4 +43,7 @@ fun App() {
     }
 }
 
+// expect -- definice, ze ocekavam, ze tato fce bude deklarovana a definovana a bude vracet, v tomto pripade, String
 expect fun getPlatformName(): String
+
+expect fun getHomeScreen(): Screen
