@@ -11,21 +11,36 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafe.adriel.voyager.core.screen.Screen
 
-@Composable
-fun ItemList(onItemClicked: (Int) -> Unit){
 
-    Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ){
-        repeat(10){
-            Box(modifier = Modifier.padding(4.dp).border(BorderStroke(2.dp, Color.Blue)).padding(4.dp)) {
-                Text(
-                    modifier = Modifier.clickable { onItemClicked(it) },
-                    fontSize = 30.sp,
-                    text = "Item $it"
-                )
+object ItemListScreen: Screen {
+    @Composable
+    override fun Content() {
+        ItemList(onItemClicked = {
+            // todo
+        })
+    }
+
+    @Composable
+    fun ItemList(onItemClicked: (Int) -> Unit) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            repeat(10) {
+                Box(
+                    modifier = Modifier.padding(4.dp).border(BorderStroke(2.dp, Color.Blue))
+                        .padding(4.dp)
+                ) {
+                    Text(
+                        modifier = Modifier.clickable { onItemClicked(it) },
+                        fontSize = 30.sp,
+                        text = "Item $it"
+                    )
+                }
             }
         }
     }
+
+
 }
