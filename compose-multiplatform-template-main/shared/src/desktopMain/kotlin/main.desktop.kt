@@ -3,6 +3,7 @@ import androidx.compose.runtime.Composable
 import cafe.adriel.voyager.core.screen.Screen
 
 actual fun getPlatformName(): String = "Desktop"
+actual fun getHomeScreen(): Screen = ItemListDetailScreen()
 
 @Composable fun MainView() = App()
 
@@ -11,5 +12,3 @@ actual fun getPlatformName(): String = "Desktop"
 fun AppPreview() {
     App()
 }
-
-actual fun getHomeScreen(): Screen = ItemListDetailScreen()

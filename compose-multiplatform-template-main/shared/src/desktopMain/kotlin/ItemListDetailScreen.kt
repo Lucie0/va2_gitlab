@@ -27,7 +27,7 @@ class ItemListDetailScreen() : Screen{
                 ItemDetail(
                     item = it,
                     description = "",
-                    modifier = Modifier.padding(2.dp)
+                    modifier = Modifier.padding(32.dp)
                 )
             }
         }
