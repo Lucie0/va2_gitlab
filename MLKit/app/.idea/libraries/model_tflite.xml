@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="model.tflite">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/build/intermediates/compressed_assets/debug/out/assets/mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
