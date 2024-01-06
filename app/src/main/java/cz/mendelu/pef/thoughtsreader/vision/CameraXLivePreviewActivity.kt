@@ -2,23 +2,22 @@ package cz.mendelu.pef.thoughtsreader.vision
 
 // smazano 29 importy
 
-import android.app.Activity
-import android.content.Context
-import android.content.pm.PackageManager
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.util.Log
+import android.widget.CompoundButton
 import android.widget.Toast
+import android.widget.ToggleButton
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.Camera
+import androidx.camera.core.CameraInfoUnavailableException
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -26,19 +25,28 @@ import com.google.android.gms.common.annotation.KeepName
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.vision.label.ImageLabel
 import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.R
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.CannotRecognizeObjectScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MainScreenDestination
 
 
 /** Live preview demo app for ML Kit APIs using CameraX. */
 @KeepName
 @RequiresApi(VERSION_CODES.LOLLIPOP)
-class CameraXLivePreviewActivity :
+class CameraXLivePreviewActivity() :
 // interface step 32
-    AppCompatActivity(), OnImageFoundListener {
+    AppCompatActivity(), OnImageFoundListener, CompoundButton.OnCheckedChangeListener {
     // smazano dedeni 17
+    val navigator: DestinationsNavigator
+        get() {
+           return navigator
+        }
 
     private var previewView: PreviewView? = null
     private var graphicOverlay: GraphicOverlay? = null
+    private lateinit var button: ToggleButton
+
     private var cameraProvider: ProcessCameraProvider? = null
     private var camera: Camera? = null
     private var previewUseCase: Preview? = null
@@ -48,6 +56,7 @@ class CameraXLivePreviewActivity :
     // smazano 38
     private var lensFacing = CameraSelector.LENS_FACING_BACK
     private var cameraSelector: CameraSelector? = null
+
 
 //    fun checkCameraPermissions(context: Context?) {
 //        if (ContextCompat.checkSelfPermission(context!!, Manifest.permission.C)
@@ -72,6 +81,12 @@ class CameraXLivePreviewActivity :
         setContentView(R.layout.activity_vision_camerax_live_preview)
         //screen z camery
         previewView = findViewById(R.id.preview_view)
+        //button
+//        button = findViewById(android.R.id.switch_widget)
+//        button.setOnClickListener {
+//            navigator.navigate(MainScreenDestination)
+//        }
+
         if (previewView == null) {
             Log.d(TAG, "previewView is null")
         }
@@ -197,6 +212,36 @@ class CameraXLivePreviewActivity :
         cameraProvider!!.bindToLifecycle(/* lifecycleOwner= */ this, cameraSelector!!, analysisUseCase)
     }
 
+    override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
+        if (cameraProvider == null) {
+            return
+        }
+        val newLensFacing =
+            if (lensFacing == CameraSelector.LENS_FACING_FRONT) {
+                CameraSelector.LENS_FACING_BACK
+            } else {
+                CameraSelector.LENS_FACING_FRONT
+            }
+        val newCameraSelector = CameraSelector.Builder().requireLensFacing(newLensFacing).build()
+        try {
+            if (cameraProvider!!.hasCamera(newCameraSelector)) {
+                Log.d(TAG, "Set facing to " + newLensFacing)
+                lensFacing = newLensFacing
+                cameraSelector = newCameraSelector
+                bindAllCameraUseCases()
+                return
+            }
+        } catch (e: CameraInfoUnavailableException) {
+            // Falls through
+        }
+        Toast.makeText(
+            applicationContext,
+            "This device does not have lens with facing: $newLensFacing",
+            Toast.LENGTH_SHORT
+        )
+            .show()
+    }
+
     companion object {
         private const val TAG = "CameraXLivePreview"
         //smazat 36
@@ -222,6 +267,8 @@ class CameraXLivePreviewActivity :
     }
 
     override fun onFailure(exception: Exception) {
-        TODO("Not yet implemented")
+        navigator.navigate(CannotRecognizeObjectScreenDestination(exception))
     }
+
+
 }

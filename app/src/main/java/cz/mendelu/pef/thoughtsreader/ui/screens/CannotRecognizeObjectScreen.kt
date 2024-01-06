@@ -16,11 +16,13 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
+import java.lang.Exception
 
 @Destination
 @Composable
 fun CannotRecognizeObjectScreen(
-    navigator: DestinationsNavigator
+    navigator: DestinationsNavigator,
+    exception: Exception
 ) {
     BaseScreen(
         topBarText = "Cannot Recognize Object",
@@ -30,13 +32,15 @@ fun CannotRecognizeObjectScreen(
     ) {
         CannotRecognizeObjectScreenContent(
             paddingValues = PaddingValues(halfMargin()),
+            exception = exception
         )
     }
 }
 
 @Composable
 fun CannotRecognizeObjectScreenContent(
-    paddingValues: PaddingValues
+    paddingValues: PaddingValues,
+    exception: Exception
 ){
     Column(
         modifier = Modifier.padding(paddingValues),
@@ -47,6 +51,8 @@ fun CannotRecognizeObjectScreenContent(
             text = "Nelze rozpoznat objekt",
             style = MaterialTheme.typography.bodyLarge,
             )
+
+        exception.localizedMessage?.let { Text(it) }
 
         OrangeButton(text = "Zkusit znovu",
             icon = Icons.Rounded.RestartAlt) {

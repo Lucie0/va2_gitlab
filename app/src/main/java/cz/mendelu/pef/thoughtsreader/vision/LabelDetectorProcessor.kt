@@ -16,8 +16,10 @@
 
 package cz.mendelu.pef.thoughtsreader.vision
 
+import android.R
 import android.content.Context
 import android.util.Log
+import android.widget.ToggleButton
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.label.ImageLabel
@@ -25,6 +27,7 @@ import com.google.mlkit.vision.label.ImageLabeler
 import com.google.mlkit.vision.label.ImageLabelerOptionsBase
 import com.google.mlkit.vision.label.ImageLabeling
 import java.io.IOException
+
 
 /** Custom InputImage Classifier Demo.  */
 class LabelDetectorProcessor(

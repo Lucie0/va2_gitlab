@@ -91,7 +91,7 @@ fun InputObjectScreenContent(
             TextField(
                 readOnly = true,
                 value = selectedOptionText,
-                placeholder = { Text("Vyberte kategorii")},
+                placeholder = { Text("Choose category")},
                 onValueChange = { },
                 label = { Text("Category") },
                 trailingIcon = {

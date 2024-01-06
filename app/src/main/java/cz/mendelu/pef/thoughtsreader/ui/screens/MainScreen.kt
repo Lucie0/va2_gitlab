@@ -10,9 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
+import com.google.mlkit.vision.label.ImageLabel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootNavGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.CannotRecognizeObjectScreenDestination
@@ -23,6 +25,7 @@ import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestina
 import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 import cz.mendelu.pef.thoughtsreader.vision.CameraXLivePreviewActivity
+import java.lang.Exception
 
 @RootNavGraph(start = true)
 @Destination(start = true)
@@ -73,11 +76,13 @@ fun MainScreenContent(
 //        }
         // tlacitko Rucne vyhledat
         OrangeButton(text = "ObjectIdentified Vyfotit objekt", ) {
-            navigator!!.navigate(ObjectIdentifiedScreenDestination())
+//            var labels = listOf<ImageLabel>(ImageLabel("pok1",0.5f, 0),ImageLabel("pok2",0.5f, 0),ImageLabel("pok1",0.5f, 0))
+            val labels = arrayListOf<Label>(Label(100, "pok1"),Label(99, "pok2"))
+            navigator!!.navigate(ObjectIdentifiedScreenDestination(labels = labels))//labels = labels))
         }
         // tlacitko Info
         OrangeButton(text = "CannotRecognizeObject Info", ) {
-            navigator!!.navigate(CannotRecognizeObjectScreenDestination())
+            navigator!!.navigate(CannotRecognizeObjectScreenDestination(Exception("MyException")))
         }
 
         // ------------- testovaci
