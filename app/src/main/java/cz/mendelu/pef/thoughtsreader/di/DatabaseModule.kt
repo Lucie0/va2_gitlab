@@ -2,13 +2,20 @@ package cz.mendelu.pef.thoughtsreader.di
 
 import cz.mendelu.pef.thoughtsreader.MainApplication
 import cz.mendelu.pef.thoughtsreader.database.ThoughtsReaderDatabase
-import org.koin.dsl.module
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 
-val databaseModule = module {
-    //metoda, ktera bude vracet instanci
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+
+    @Provides
+    @Singleton
     fun provideDatabase(): ThoughtsReaderDatabase {
         return ThoughtsReaderDatabase.getDatabase(MainApplication.appContext)
     }
-
-    single { provideDatabase() }
 }

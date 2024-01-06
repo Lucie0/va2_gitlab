@@ -7,6 +7,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ThoughtsReaderDao {
-    @Query("SELECT * FROM labels")
+    @Query("SELECT * FROM labels ORDER BY name")
     fun getAllLabels(): Flow<List<Label>>
 }

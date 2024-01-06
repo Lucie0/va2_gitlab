@@ -16,16 +16,21 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.model.Label
+import cz.mendelu.pef.thoughtsreader.model.UiState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
@@ -39,13 +44,21 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 fun InputObjectScreen(
     navigator: DestinationsNavigator
 ){
+    val viewModel = hiltViewModel<InputObjectVM>()
+    val uiState: MutableState<UiState<List<Label>, InputObjectErrors>> = rememberSaveable { mutableStateOf(UiState()) }
+
+    viewModel.uiState.value.let {
+        uiState.value = it
+    }
+
     BaseScreen(
         topBarText = "Input an Object",
         onBackClick = {
             navigator.popBackStack()
         }) {
         InputObjectScreenContent(
-            paddingValues = PaddingValues(halfMargin())
+            paddingValues = PaddingValues(halfMargin()),
+            options = uiState.value.data
         )
     }
 }
@@ -54,11 +67,12 @@ fun InputObjectScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InputObjectScreenContent(
-    paddingValues: PaddingValues
+    paddingValues: PaddingValues,
+    options: List<Label>?
 ){
     // select box (dropdown menu) kategorie
 
-    val options = listOf("Option 1", "Option 2", "Option 3", "Option 4", "Option 5") // spoustu policek to zvladne
+//    val options = listOf("Option 1", "Option 2", "Option 3", "Option 4", "Option 5") // spoustu policek to zvladne -- scrolluje
     var expanded by remember { mutableStateOf(false) }
     var selectedOptionText by remember { mutableStateOf("") }
 
@@ -103,13 +117,13 @@ fun InputObjectScreenContent(
                     expanded = false
                 },
             ) {
-                options.forEach { selectionOption ->
+                options?.forEach { opt ->
                     DropdownMenuItem(
                         text = {
-                            Text(text = selectionOption)
+                            Text(text = opt.name ?: "no name")
                         },
                         onClick = {
-                            selectedOptionText = selectionOption
+                            selectedOptionText = opt.name ?: "no name"
                             expanded = false
                         },
                         colors = MenuDefaults.itemColors(getTintColor()) // barva options

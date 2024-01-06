@@ -1,9 +1,16 @@
 package cz.mendelu.pef.thoughtsreader.database
 
 import android.content.Context
+import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import cz.mendelu.pef.thoughtsreader.model.Label
 
+@Database(
+    entities = [Label::class],
+    version = 1,
+    exportSchema = true
+)
 abstract class ThoughtsReaderDatabase :
     RoomDatabase() { // abychom pracovali se soubory, potrebujeme context
 
@@ -19,9 +26,9 @@ abstract class ThoughtsReaderDatabase :
                         INSTANCE = Room.databaseBuilder(
                             context.applicationContext,
                             ThoughtsReaderDatabase::class.java,
-                            "ThoughtsReaderDatabase"
+                            "thoughts_reader_database"
                         )
-                            .createFromAsset("database/initDB.db")
+                            .createFromAsset("database/init.db")
                             .build()
                     }
                 }

@@ -1,15 +1,20 @@
 package cz.mendelu.pef.thoughtsreader.model
 
+import androidx.annotation.NonNull
 import androidx.room.ColumnInfo
+import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "labels")
 data class Label(
-    @PrimaryKey(autoGenerate = true)
+    @NonNull
+    @PrimaryKey//(autoGenerate = true)
     @ColumnInfo(name = "id")
-    var id: Long? = null,
+    var id: Long
 
+) {
+    @NonNull
     @ColumnInfo(name = "name")
-    var name: String? = null
-)
+    lateinit var name: String
+}
