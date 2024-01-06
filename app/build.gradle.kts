@@ -128,4 +128,23 @@ dependencies {
     // End room
 
 
+    // FROM MLKIT VISION
+
+    // step 3
+    // ML Kit
+    // Layouts
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("androidx.appcompat:appcompat:1.2.0")
+    implementation("androidx.annotation:annotation:1.2.0")
+    // CameraX -- prace s kamerou
+    implementation("androidx.camera:camera-camera2:1.0.0-SNAPSHOT")
+    implementation("androidx.camera:camera-lifecycle:1.0.0-SNAPSHOT")
+    implementation("androidx.camera:camera-view:1.0.0-SNAPSHOT")
+    // For graphic overlay
+    implementation("com.google.guava:guava:27.1-android")
+    // text Recognition
+    implementation("com.google.mlkit:text-recognition:16.0.0")
+
+//    Image  labeling
+    implementation("com.google.mlkit:image-labeling:17.0.7")
 }
