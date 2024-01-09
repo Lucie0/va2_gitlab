@@ -105,7 +105,7 @@ fun MainScreenContent(
         }
 
         OrangeButton(text = "Map", ) {
-            navigator!!.navigate(MapScreenDestination())
+            navigator!!.navigate(MapScreenDestination(types = arrayListOf<String>("", "")))
         }
 
         OrangeButton(text = "Camera", ) {

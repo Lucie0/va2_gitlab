@@ -9,7 +9,19 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="PlacesScreen, checkboxes, types of places, getting types from api">
+    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="PlacesScreen, typography">
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/map/CustomMapRenderer.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/map/MarkerUtils.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/model/Place.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MapErrors.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MapScreenUIState.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MapScreenVM.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreenUIState.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_marker.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/location.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.bin" afterDir="false" />
@@ -17,7 +29,12 @@
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/elements/OrangeButton.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/elements/OrangeButton.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainApplication.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainApplication.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/architecture/CommunicationResult.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/architecture/CommunicationResult.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/architecture/IBaseRemoteRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/architecture/IBaseRemoteRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MapScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MapScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreenActions.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreenActions.kt" afterDir="false" />
@@ -76,6 +93,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Kotlin File" />
+        <option value="resourceFile" />
       </list>
     </option>
   </component>
@@ -102,10 +120,12 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "SHOW_ALL_PROCESSES": "false",
     "android-custom-viewC:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/GraphicOverlay.java_SELECTED": "GraphicOverlay",
     "android-custom-viewC:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/GraphicOverlay.java_SELECTED": "GraphicOverlay",
     "cidr.known.project.marker": "true",
+    "com.google.services.firebase.aqiPopupShown": "true",
     "last_opened_file_path": "C:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/res/drawable",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.17",
@@ -131,6 +151,8 @@
       <recent name="cz.mendelu.pef.thoughtsreader.vision" />
     </key>
     <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
+      <recent name="cz.mendelu.pef.thoughtsreader.ui.screens.places" />
+      <recent name="cz.mendelu.pef.thoughtsreader.ui.screens" />
       <recent name="cz.mendelu.pef.thoughtsreader.vision" />
       <recent name="cz.mendelu.pef.thoughtsreader" />
     </key>
@@ -398,7 +420,14 @@
       <option name="project" value="LOCAL" />
       <updated>1704806590600</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="PlacesScreen, typography">
+      <created>1704808672954</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1704808672954</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -426,14 +455,15 @@
     <MESSAGE value="API, IRemoteRepository functions, models" />
     <MESSAGE value="API, IRemoteRepository functions, model" />
     <MESSAGE value="PlacesScreen, checkboxes, types of places, getting types from api" />
-    <option name="LAST_COMMIT_MESSAGE" value="PlacesScreen, checkboxes, types of places, getting types from api" />
+    <MESSAGE value="PlacesScreen, typography" />
+    <option name="LAST_COMMIT_MESSAGE" value="PlacesScreen, typography" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreenVM.kt</url>
-          <line>124</line>
+          <line>130</line>
           <option name="timeStamp" value="8" />
         </line-breakpoint>
       </breakpoints>

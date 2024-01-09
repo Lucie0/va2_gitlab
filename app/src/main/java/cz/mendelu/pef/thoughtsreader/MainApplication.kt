@@ -10,6 +10,8 @@ import dagger.hilt.android.HiltAndroidApp
 // request
 // https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=49.1951,16.6068&radius=1500&type=restaurant&key=AIzaSyDEAPIcxeoyw46WsU7S4he4JYgETAn_UHo
 
+// todo proc pada bez internetu
+
 @HiltAndroidApp
 class MainApplication : Application() {
 

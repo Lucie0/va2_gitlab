@@ -23,17 +23,17 @@ class PlacesScreenVM @Inject constructor(
     // UIState
     // pri initu stanout data z api o souradnicich na zaklade daneho labelu
 
-//    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = mutableStateOf(UIState())
+    //    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = mutableStateOf(UIState())
     val uiState: MutableState<UIState<List<String>, PlacesErrors>> = mutableStateOf(UIState())
 
     var types: MutableState<List<String>> = mutableStateOf(listOf())
 
     init {
         // gettnuti kvuli typum napsanych u jednotlivych mist z API pro vygenerovani moznosti
-        getResponse(49.1951,16.6068, "wetsuit")
+        getResponse(49.1951, 16.6068, "wetsuit")
     }
 
-    private fun getResponse(latitude: Double, longitude: Double, keyword: String){
+    private fun getResponse(latitude: Double, longitude: Double, keyword: String) {
         launch {
 //            print("*** LAUNCH ")
             val result =
@@ -56,6 +56,7 @@ class PlacesScreenVM @Inject constructor(
                     )
 
                 }
+
                 is CommunicationResult.Error -> {
                     uiState.value = UIState(
                         loading = false,
@@ -63,6 +64,7 @@ class PlacesScreenVM @Inject constructor(
                         errors = PlacesErrors(R.string.failed_to_load_the_list) // "exception" resource code
                     )
                 }
+
                 is CommunicationResult.Exception -> {
                     uiState.value = UIState(
                         loading = false,
@@ -70,6 +72,7 @@ class PlacesScreenVM @Inject constructor(
                         errors = PlacesErrors(R.string.unknown_error) // "exception" resource code
                     )
                 }
+
                 is CommunicationResult.Success -> {
 //                    print("*** SUCCESS")
 
@@ -78,7 +81,7 @@ class PlacesScreenVM @Inject constructor(
                         data = getMaxTypesFromResponse(result.data),
                         errors = null
                     )
-                    
+
 //                    if (!result.data.isNullOrEmpty()) {
 //                        // neprazdny list
 //                        UIState.value = UIState(
@@ -104,8 +107,8 @@ class PlacesScreenVM @Inject constructor(
 
         var set: Set<String> = setOf()
         var list: List<String> = listOf()
-        response.results?.forEach {result ->
-            result?.types?.forEach {type ->
+        response.results?.forEach { result ->
+            result?.types?.forEach { type ->
                 if (!type.isNullOrEmpty()) {
                     set = set.plusElement(type)
                 }
@@ -136,6 +139,21 @@ class PlacesScreenVM @Inject constructor(
     override fun removeTypeFromList(text: String) {
         types.value = types.value.minus(text)
 //        println("-- $types")
+    }
+
+
+
+    override fun getTypesInArrayList(): ArrayList<String> {
+        val array = arrayListOf<String>()
+
+        types.value.forEach {
+            array.add(it)
+        }
+        return array
+    }
+
+    override fun emptyList() {
+        types.value = arrayListOf()
     }
 
     override fun getListOfTypesIsNotEmpty(): Boolean {

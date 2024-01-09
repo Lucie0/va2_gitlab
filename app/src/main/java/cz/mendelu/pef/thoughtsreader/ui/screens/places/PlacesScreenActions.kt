@@ -11,4 +11,7 @@ interface PlacesScreenActions {
     fun addTypeToList(text: String)
     fun removeTypeFromList(text: String)
 
+    fun getTypesInArrayList(): ArrayList<String>
+    fun emptyList()
+
 }

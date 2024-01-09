@@ -65,6 +65,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
+    implementation("com.google.android.gms:play-services-places:17.0.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
@@ -128,6 +129,16 @@ dependencies {
     implementation("androidx.room:room-runtime:2.5.0")
     // End room
 
+    // Map
+    implementation("com.google.maps.android:maps-compose:3.1.1")
+    // sluzba v telefonu, aby vubec mohla fungovat mapa
+    implementation("com.google.android.gms:play-services-maps:18.1.0")
+    // umoznuje zobrazeni napr bodu v okoli
+    implementation("com.google.maps.android:android-maps-utils:3.5.3")
+    // widgety -- scalebar
+    implementation("com.google.maps.android:maps-compose-widgets:3.1.1")
+    implementation("com.google.maps.android:maps-compose-utils:3.1.1")
+
 
     // FROM MLKIT VISION
 
@@ -148,4 +159,6 @@ dependencies {
 
 //    Image  labeling
     implementation("com.google.mlkit:image-labeling:17.0.7")
+// load images from url
+    implementation("io.coil-kt:coil-compose:2.4.0")
 }

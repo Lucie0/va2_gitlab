@@ -13,14 +13,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeCheckBox
+import cz.mendelu.pef.thoughtsreader.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.getBodyTextStyle
@@ -58,7 +61,13 @@ fun PlacesScreen(
             navigator.popBackStack()
         },
         drawFullScreenContent = true,
-        showLoading = uiState.value.loading
+        showLoading = uiState.value.loading,
+        placeholderScreenContent = if (uiState.value.errors != null) {
+            PlaceholderScreenContent(
+                image = null, //R.drawable.undraw_warning,
+                text = stringResource(id = uiState.value.errors!!.communicationError))
+        } else null
+
     ) {
         PlacesScreenContent(
             paddingValues = it,
@@ -106,7 +115,8 @@ fun PlacesScreenContent(
                     text = "Zobrazit v mapě",
                     enabled = actions.getListOfTypesIsNotEmpty()
                 ) {
-                    navigator.navigate(MapScreenDestination())
+                    navigator.navigate(MapScreenDestination(types = actions.getTypesInArrayList()))
+                    actions.emptyList()
                 }
 
 //            Text(data?.results?.get(0)?.vicinity ?: "")
