@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.ui.screens
+package cz.mendelu.pef.thoughtsreader.ui.screens.inputObject
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -30,7 +30,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.model.Label
-import cz.mendelu.pef.thoughtsreader.model.UiState
+import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
@@ -45,7 +45,7 @@ fun InputObjectScreen(
     navigator: DestinationsNavigator
 ){
     val viewModel = hiltViewModel<InputObjectVM>()
-    val uiState: MutableState<UiState<List<Label>, InputObjectErrors>> = rememberSaveable { mutableStateOf(UiState()) }
+    val uiState: MutableState<UIState<List<Label>, InputObjectErrors>> = rememberSaveable { mutableStateOf(UIState()) }
 
     viewModel.uiState.value.let {
         uiState.value = it

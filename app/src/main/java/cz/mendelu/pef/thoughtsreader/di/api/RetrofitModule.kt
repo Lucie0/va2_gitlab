@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.di
+package cz.mendelu.pef.thoughtsreader.di.api
 
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -24,7 +24,7 @@ object RetrofitModule {
     @Singleton
     fun provideRetrofit(moshi: Moshi): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("https://maps.googleapis.com/maps/api/place/nearbysearch/json")
+            .baseUrl("https://maps.googleapis.com/maps/api/place/nearbysearch/")
             .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
     }

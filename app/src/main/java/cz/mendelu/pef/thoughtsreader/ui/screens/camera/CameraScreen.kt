@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.ui.screens
+package cz.mendelu.pef.thoughtsreader.ui.screens.camera
 
 import androidx.compose.runtime.Composable
 import com.google.mlkit.vision.label.ImageLabel

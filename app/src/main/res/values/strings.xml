@@ -6,4 +6,8 @@
     <string name="pref_key_front_camera_picture_size" translatable="false">fcpts</string>
     <string name="pref_key_info_hide" translatable="false">ih</string>
 
+    <string name="failed_to_load_the_list">Failed to load the list</string>
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="unknown_error">Unknown error</string>
+
 </resources>

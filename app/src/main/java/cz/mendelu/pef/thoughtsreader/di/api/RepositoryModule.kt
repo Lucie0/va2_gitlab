@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.di
+package cz.mendelu.pef.thoughtsreader.di.api
 
 import cz.mendelu.pef.thoughtsreader.database.IThoughtsReaderRepository
 import cz.mendelu.pef.thoughtsreader.database.ThoughtsReaderDao

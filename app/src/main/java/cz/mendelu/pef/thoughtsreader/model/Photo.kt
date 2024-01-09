@@ -18,7 +18,7 @@ data class Photo(
     var height: Int?,
 
     @Json(name = "html_attributions")
-    var htmlAttributions: ArrayList<String?>?,
+    var htmlAttributions: List<String?>?,
 
     @Json(name = "photo_reference")
     var photoReference: String?,

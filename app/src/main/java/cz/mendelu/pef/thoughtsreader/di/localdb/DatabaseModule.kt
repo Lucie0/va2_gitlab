@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.di
+package cz.mendelu.pef.thoughtsreader.di.localdb
 
 import cz.mendelu.pef.thoughtsreader.MainApplication
 import cz.mendelu.pef.thoughtsreader.database.ThoughtsReaderDatabase

@@ -13,9 +13,9 @@ import java.io.Serializable
 @JsonClass(generateAdapter = true)
 data class MyResponse(
     @Json(name = "html_attributions")
-    var htmlAttributions: ArrayList<String?>?,
+    var htmlAttributions: List<String?>?,
 
-    var results: ArrayList<MyResult?>?,
+    var results: List<MyResult?>?,
 
     var status: String?
 

@@ -2,6 +2,8 @@ package cz.mendelu.pef.thoughtsreader.communication
 
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class RemoteRepositoryImpl
@@ -11,7 +13,14 @@ class RemoteRepositoryImpl
         longitude: Double,
         keyword: String
     ): CommunicationResult<MyResponse> {
-        TODO("Not yet implemented")
+        return processResponse(
+            withContext(Dispatchers.IO) {
+                api.getNearbySearchByKeyword(
+                    location = fromLatLngToLoc(latitude, longitude),
+                    keyword = keyword
+                )
+            }
+        )
     }
 
     override suspend fun getNearbySearchByKeywords(
@@ -21,5 +30,10 @@ class RemoteRepositoryImpl
     ): CommunicationResult<MyResponse> {
         TODO("Not yet implemented")
     }
+
+    private fun fromLatLngToLoc(latitude: Double, longitude: Double): String {
+        return "$latitude,$longitude"
+    }
+
 
 }

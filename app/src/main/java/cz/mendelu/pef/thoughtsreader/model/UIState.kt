@@ -2,7 +2,7 @@ package cz.mendelu.pef.thoughtsreader.model
 
 import java.io.Serializable
 
-open class UiState<T, E>
+open class UIState<T, E>
     (
     var loading: Boolean = true,
     var data: T? = null,

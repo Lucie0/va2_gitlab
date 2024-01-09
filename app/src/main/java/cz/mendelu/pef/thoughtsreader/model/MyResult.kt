@@ -20,7 +20,7 @@ data class MyResult(
 
     var name: String?,
     var openingHours: OpeningHours?,
-    var photos: ArrayList<Photo?>?,
+    var photos: List<Photo?>?,
 
     @Json(name = "place_id")
     var placeId: String?,
@@ -31,7 +31,7 @@ data class MyResult(
     var rating: Float?,
     var reference: String?,
     var scope: String?,
-    var types: ArrayList<String?>?,
+    var types: List<String?>?,
 
     @Json(name = "user_ratings_total")
     var userRatingsTotal: Int?,
