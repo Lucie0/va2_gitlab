@@ -9,11 +9,13 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="added MLKit, kamera">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/elements/DropdownField.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_switch_camera_white_48dp.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_switch_camera_white_48dp_inset.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/layout/toggle_style.xml" afterDir="false" />
+    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="added button on camerascreen, parameter in navigators">
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/PlacesScreenVM.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/va2_design.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.bin" afterDir="false" />
@@ -21,15 +23,17 @@
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/assetWizardSettings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/assetWizardSettings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainActivity.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/model/Label.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/model/Label.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/CameraScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/CameraScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/CannotRecognizeObjectScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/CannotRecognizeObjectScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/InputObjectScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/InputObjectScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/ObjectIdentifiedScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/ObjectIdentifiedScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/PlacesScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/PlacesScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/CameraXLivePreviewActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/CameraXLivePreviewActivity.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/LabelDetectorProcessor.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/LabelDetectorProcessor.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_foreground.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/activity_vision_camerax_live_preview.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_vision_camerax_live_preview.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -368,7 +372,14 @@
       <option name="project" value="LOCAL" />
       <updated>1704561493234</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="added button on camerascreen, parameter in navigators">
+      <created>1704568958533</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1704568958533</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -391,6 +402,7 @@
     <MESSAGE value="modules" />
     <MESSAGE value="fixed room DB, init DB, spinner" />
     <MESSAGE value="added MLKit, kamera" />
-    <option name="LAST_COMMIT_MESSAGE" value="added MLKit, kamera" />
+    <MESSAGE value="added button on camerascreen, parameter in navigators" />
+    <option name="LAST_COMMIT_MESSAGE" value="added button on camerascreen, parameter in navigators" />
   </component>
 </project>

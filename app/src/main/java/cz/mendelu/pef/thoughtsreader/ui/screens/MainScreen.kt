@@ -1,19 +1,25 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens
 
 import android.content.Intent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
-import com.google.mlkit.vision.label.ImageLabel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootNavGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
@@ -60,11 +66,19 @@ fun MainScreenContent(
     navigator: DestinationsNavigator?
 ){
     val context = LocalContext.current
+//    val image: ImageBitmap = loadImageResource(id = R.drawable.va2_design).value.asImageBitmap()
 
     Column(
-        modifier = Modifier.padding(paddingValues)
+        modifier = Modifier.padding(paddingValues).fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // TODO ikonka
+        Image(
+            painterResource(R.drawable.va2_design),
+            contentDescription = "",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.padding()
+            )
 
         // tlacitko Vyfotit objekt
         OrangeButton(text = "InputObjectScreen Vyfotit objekt", ) {
@@ -87,7 +101,7 @@ fun MainScreenContent(
 
         // ------------- testovaci
         OrangeButton(text = "Places", ) {
-            navigator!!.navigate(PlacesScreenDestination())
+            navigator!!.navigate(PlacesScreenDestination(label = Label(0, "pokus")))
         }
 
         OrangeButton(text = "Map", ) {

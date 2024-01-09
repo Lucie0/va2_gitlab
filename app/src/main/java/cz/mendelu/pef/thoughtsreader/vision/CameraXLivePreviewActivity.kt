@@ -2,6 +2,7 @@ package cz.mendelu.pef.thoughtsreader.vision
 
 // smazano 29 importy
 
+import android.content.Intent
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.util.Log
@@ -18,6 +19,7 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -26,10 +28,11 @@ import com.google.mlkit.common.MlKitException
 import com.google.mlkit.vision.label.ImageLabel
 import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
+import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.CannotRecognizeObjectScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MainScreenDestination
-
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
 
 /** Live preview demo app for ML Kit APIs using CameraX. */
 @KeepName
@@ -264,6 +267,21 @@ class CameraXLivePreviewActivity() :
         for (l in labels) {
             println(l.text)
         }
+
+        // todo add navigation to objectIdentified
+
+        // toto funguje, ale hned se prebikne a zobrazi se mainScreen
+//        applicationContext.startActivity(Intent(applicationContext, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+
+
+//        navigator.navigate(
+//            ObjectIdentifiedScreenDestination(
+//                arrayListOf(
+////                    Label(labels[0].index, labels[0].text)
+//                    Label(0, "text")
+//                )
+//            )
+//        )
     }
 
     override fun onFailure(exception: Exception) {

@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId = "cz.mendelu.pef.thoughtsreader"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -76,6 +76,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:1.4.3")
     implementation("androidx.compose.material3:material3:1.1.0-alpha04")
 
+//    implementation("androidx.compose.foundation:foundation-image")
 
 
     // Hilt

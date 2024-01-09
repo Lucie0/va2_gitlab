@@ -29,6 +29,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
@@ -47,7 +48,8 @@ fun ObjectIdentifiedScreen(
     ) {
         ObjectIdentifiedScreenContent(
             paddingValues = PaddingValues(halfMargin()),
-            labels = labels
+            labels = labels,
+            navigator = navigator
         )
     }
 }
@@ -56,10 +58,17 @@ fun ObjectIdentifiedScreen(
 @Composable
 fun ObjectIdentifiedScreenContent(
     paddingValues: PaddingValues,
-    labels: ArrayList<Label>
-){
+    labels: ArrayList<Label>,
+    navigator: DestinationsNavigator
+) {
+//    Column(
+//        modifier = Modifier.padding(paddingValues)
+//    ) {
     Column(
-        modifier = Modifier.padding(paddingValues)
+        modifier = Modifier
+            .padding(paddingValues)
+            .fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         //label "Objekt identifikován jako"
         Text("Objekt identifikován jako")
@@ -68,84 +77,81 @@ fun ObjectIdentifiedScreenContent(
         var expanded by remember { mutableStateOf(false) }
         var selectedOptionText by remember { mutableStateOf("") }
 
-        Column(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = {
+                expanded = !expanded
+            }
         ) {
-            ExposedDropdownMenuBox(
+            TextField(
+                readOnly = true,
+                value = selectedOptionText,
+                placeholder = { Text("Choose category") },
+                onValueChange = { },
+                label = { Text("Category") },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(
+                        expanded = expanded,
+                    )
+                },
+                colors = ExposedDropdownMenuDefaults.textFieldColors(
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedIndicatorColor = getTintColor(),
+                    focusedIndicatorColor = basicTextColor(),
+                    focusedLabelColor = getTintColor(),
+                    unfocusedLabelColor = basicTextColor(),
+                    focusedTrailingIconColor = basicTextColor(),
+                    unfocusedTrailingIconColor = basicTextColor(),
+                ),
+                modifier = Modifier.menuAnchor(),
+            )
+            ExposedDropdownMenu(
                 expanded = expanded,
-                onExpandedChange = {
-                    expanded = !expanded
-                }
+                onDismissRequest = {
+                    expanded = false
+                },
             ) {
-                TextField(
-                    readOnly = true,
-                    value = selectedOptionText,
-                    placeholder = { Text("Choose category")},
-                    onValueChange = { },
-                    label = { Text("Category") },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(
-                            expanded = expanded,
-                        )
-                    },
-                    colors = ExposedDropdownMenuDefaults.textFieldColors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedIndicatorColor = getTintColor(),
-                        focusedIndicatorColor = basicTextColor(),
-                        focusedLabelColor = getTintColor(),
-                        unfocusedLabelColor = basicTextColor(),
-                        focusedTrailingIconColor = basicTextColor(),
-                        unfocusedTrailingIconColor = basicTextColor(),
-                    ),
-                    modifier = Modifier.menuAnchor(),
-                )
-                ExposedDropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = {
-                        expanded = false
-                    },
-                ) {
-                    labels?.forEach { opt ->
-                        DropdownMenuItem(
-                            text = {
-                                Text(text = opt.name ?: "no name")
-                            },
-                            onClick = {
-                                selectedOptionText = opt.name ?: "no name"
-                                expanded = false
-                            },
-                            colors = MenuDefaults.itemColors(getTintColor()) // barva options
-                        )
-                    }
+                labels?.forEach { opt ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(text = opt.name ?: "no name")
+                        },
+                        onClick = {
+                            selectedOptionText = opt.name ?: "no name"
+                            expanded = false
+                        },
+                        colors = MenuDefaults.itemColors(getTintColor()) // barva options
+                    )
                 }
             }
+        }
 
-            // text (vybrano)
-            // chip -- kategorie, co vybrano
+        // text (vybrano)
+        // chip -- kategorie, co vybrano
 
-            Spacer(modifier = Modifier.padding(PaddingValues(halfMargin())))
-            // tlacitko Pokracovat
-            OrangeButton(text = "Pokračovat") {
-                // todo
-            }
+        Spacer(modifier = Modifier.padding(PaddingValues(halfMargin())))
+        // tlacitko Pokracovat
+        OrangeButton(text = "Pokračovat") {
+            // todo
         }
 
 
         // tlacitko Zkusit znovu
         // todo ikonka
 
-        OrangeButton(text = "Zkusit znovu",
-            icon = Icons.Rounded.RestartAlt) {
+        OrangeButton(
+            text = "Zkusit znovu",
+            icon = Icons.Rounded.RestartAlt
+        ) {
             // todo
         }
-        // tlacitko Pokracovat
-        OrangeButton(text = "Pokračovat"){
 
+        // tlacitko Pokracovat
+        OrangeButton(text = "Pokračovat") {
+            // todo predavat arraylist nebo jen jednu polozku, kterou si uivate vybere?
+            navigator.navigate(PlacesScreenDestination(label = labels.get(0)))
         }
     }
-
 }

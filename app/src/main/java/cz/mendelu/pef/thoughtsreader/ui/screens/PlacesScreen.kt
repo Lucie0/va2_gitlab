@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestination
@@ -30,6 +31,8 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 @Destination
 @Composable
 fun PlacesScreen(
+//    labels: ArrayList<Label>,
+    label: Label,
     navigator: DestinationsNavigator
 ) {
     BaseScreen(
