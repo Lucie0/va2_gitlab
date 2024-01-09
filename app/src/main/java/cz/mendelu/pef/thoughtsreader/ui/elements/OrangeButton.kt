@@ -22,6 +22,7 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 fun OrangeButton(
     text: String,
     icon:  ImageVector? = null,
+    enabled: Boolean = true,
     onClick: () -> Unit
 ){
     Button(
@@ -31,7 +32,7 @@ fun OrangeButton(
             contentColor = basicTextColor()
         ),
         contentPadding = PaddingValues(start = if (icon == null) 24.dp else 16.dp, end=24.dp),
-
+        enabled = enabled
     ) {
         if (icon != null) {
             Icon(

@@ -4,4 +4,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 
 @Composable
-fun basicTextStyle() = MaterialTheme.typography.bodyMedium
+fun getBodyTextStyle() = MaterialTheme.typography.bodyMedium
+
+@Composable
+fun getHeadlineTextStyle() = MaterialTheme.typography.headlineMedium
+
+@Composable
+fun getDisplayTextStyle() = MaterialTheme.typography.displayMedium

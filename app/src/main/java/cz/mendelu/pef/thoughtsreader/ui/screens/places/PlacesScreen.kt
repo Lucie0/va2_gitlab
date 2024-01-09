@@ -1,9 +1,12 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.places
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -19,6 +22,9 @@ import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeCheckBox
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
+import cz.mendelu.pef.thoughtsreader.ui.theme.getBodyTextStyle
+import cz.mendelu.pef.thoughtsreader.ui.theme.getHeadlineTextStyle
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 
 // store
@@ -36,8 +42,14 @@ fun PlacesScreen(
 //    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
     val uiState: MutableState<UIState<List<String>, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
 
+    val types: MutableState<List<String>> = rememberSaveable { mutableStateOf(listOf()) }
+
     viewModel.uiState.value.let {
         uiState.value = it
+    }
+
+    viewModel.types.value.let {
+        types.value = it
     }
 
     BaseScreen(
@@ -64,36 +76,42 @@ fun PlacesScreenContent(
 //    data: MyResponse?
     data: List<String>?,
     actions: PlacesScreenActions
-){
-    LazyColumn(
+) {
+    Column(
         modifier = Modifier
             .padding(paddingValues)
-            .padding(halfMargin()),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(basicMargin()),
     ) {
-        item {
-            // checkboxy
+        Text("Choose type of place to show in map:", style = MaterialTheme.typography.titleMedium)
 
-//            data?.results?.forEach {
-//                Text(it?.name ?: "")
-//                it?.types?.forEach{
-//                    Text(it.toString(), style = MaterialTheme.typography.bodySmall)
-//                }
-//            }
+        LazyColumn(
+            modifier = Modifier
+                .padding(halfMargin()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            item {
+//                Text(
+//                    "Choose type of place to show in map",
+//                    style = MaterialTheme.typography.titleMedium
+//                )
+                // checkboxy
+                data?.forEach {
+                    OrangeCheckBox(actions.removeDashesFromText(it), actions)
+                }
 
-            data?.forEach {
-                OrangeCheckBox(actions.removeDashesFromText(it), actions)
-            }
+                Spacer(modifier = Modifier.padding(halfMargin()))
 
-            Spacer(modifier = Modifier.padding(halfMargin()))
-
-            // tlacitko Zobrazit v mape
-            OrangeButton(text = "Zobrazit v mapě"){
-                navigator.navigate(MapScreenDestination())
-            }
+                // tlacitko Zobrazit v mape
+                OrangeButton(
+                    text = "Zobrazit v mapě",
+                    enabled = actions.getListOfTypesIsNotEmpty()
+                ) {
+                    navigator.navigate(MapScreenDestination())
+                }
 
 //            Text(data?.results?.get(0)?.vicinity ?: "")
-        }
+            }
 
+        }
     }
 }

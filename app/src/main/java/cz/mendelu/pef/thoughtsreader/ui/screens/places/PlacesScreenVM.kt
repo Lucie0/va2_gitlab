@@ -26,7 +26,7 @@ class PlacesScreenVM @Inject constructor(
 //    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = mutableStateOf(UIState())
     val uiState: MutableState<UIState<List<String>, PlacesErrors>> = mutableStateOf(UIState())
 
-    private var types: List<String> = listOf()
+    var types: MutableState<List<String>> = mutableStateOf(listOf())
 
     init {
         // gettnuti kvuli typum napsanych u jednotlivych mist z API pro vygenerovani moznosti
@@ -129,14 +129,19 @@ class PlacesScreenVM @Inject constructor(
     }
 
     override fun addTypeToList(text: String) {
-        types = types.plus(text)
+        types.value = types.value.plus(text)
 //        println("++ $types")
     }
 
     override fun removeTypeFromList(text: String) {
-        types = types.minus(text)
+        types.value = types.value.minus(text)
 //        println("-- $types")
     }
+
+    override fun getListOfTypesIsNotEmpty(): Boolean {
+        return types.value.isNotEmpty()
+    }
+
 
 
 }

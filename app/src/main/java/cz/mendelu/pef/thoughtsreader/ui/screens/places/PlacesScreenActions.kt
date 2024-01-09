@@ -6,6 +6,8 @@ interface PlacesScreenActions {
 
     fun removeDashesFromText(text: String): String
 
+    fun getListOfTypesIsNotEmpty(): Boolean
+
     fun addTypeToList(text: String)
     fun removeTypeFromList(text: String)
 

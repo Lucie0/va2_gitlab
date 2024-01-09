@@ -12,19 +12,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import cz.mendelu.pef.thoughtsreader.ui.theme.Purple40
+import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
+import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 
 @Composable
 fun LoadingScreen(
     modifier: Modifier,
 ){
-    Column(modifier = modifier.fillMaxSize()
-        .background(Color.White),
+    Column(modifier = modifier
+        .fillMaxSize()
+        .background(getBackgroundColor()),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally) {
 
         CircularProgressIndicator(
             modifier = Modifier.size(48.dp),
-            color = Purple40,
+            color = getTintColor(),
             strokeWidth = 5.dp)
     }
 }

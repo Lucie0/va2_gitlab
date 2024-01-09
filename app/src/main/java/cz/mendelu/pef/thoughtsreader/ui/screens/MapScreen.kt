@@ -30,6 +30,7 @@ import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 @Destination
 @Composable
 fun MapScreen(
+    types: List<String>,
     navigator: DestinationsNavigator
 ) {
     BaseScreen(
