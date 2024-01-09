@@ -42,16 +42,16 @@ fun PlacesScreen(
 ) {
 
     val viewModel = hiltViewModel<PlacesScreenVM>()
+    viewModel.keyword = label
 //    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
-    val uiState: MutableState<UIState<List<String>, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
+    val apiUiState: MutableState<UIState<List<String>, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
 
     val types: MutableState<List<String>> = rememberSaveable { mutableStateOf(listOf()) }
 
-    viewModel.uiState.value.let {
-        uiState.value = it
+    viewModel.apiUiState.value.let {
+        apiUiState.value = it
     }
-
-    viewModel.types.value.let {
+    viewModel.types.let {
         types.value = it
     }
 
@@ -61,18 +61,18 @@ fun PlacesScreen(
             navigator.popBackStack()
         },
         drawFullScreenContent = true,
-        showLoading = uiState.value.loading,
-        placeholderScreenContent = if (uiState.value.errors != null) {
+        showLoading = apiUiState.value.loading,
+        placeholderScreenContent = if (apiUiState.value.errors != null) {
             PlaceholderScreenContent(
                 image = null, //R.drawable.undraw_warning,
-                text = stringResource(id = uiState.value.errors!!.communicationError))
+                text = stringResource(id = apiUiState.value.errors!!.communicationError))
         } else null
 
     ) {
         PlacesScreenContent(
             paddingValues = it,
             navigator = navigator,
-            data = uiState.value.data,
+            data = apiUiState.value.data,
             actions = viewModel
         )
     }

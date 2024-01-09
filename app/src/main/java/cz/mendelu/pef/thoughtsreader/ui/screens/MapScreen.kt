@@ -51,10 +51,14 @@ fun MapScreen(
 
     viewModel.uiState.value.let {
         when(it){
-            MapScreenUIState.Default -> {
+            MapScreenUIState.Init -> {
+                // todo souradnice z mobilu
                 viewModel.getResponse(49.1951, 16.6068, viewModel.fromArrayListToOneString())
             }
-            MapScreenUIState.Success -> { }
+            MapScreenUIState.Success -> {
+                viewModel.uiState.value = MapScreenUIState.Default
+            }
+            MapScreenUIState.Default -> {}
         }
     }
 

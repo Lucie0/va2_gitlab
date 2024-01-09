@@ -7,6 +7,7 @@ import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
 import cz.mendelu.pef.thoughtsreader.communication.IRemoteRepository
 import cz.mendelu.pef.thoughtsreader.communication.RemoteRepositoryImpl
+import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
 import cz.mendelu.pef.thoughtsreader.model.MyResult
 import cz.mendelu.pef.thoughtsreader.model.UIState
@@ -20,15 +21,16 @@ import javax.inject.Inject
 class PlacesScreenVM @Inject constructor(
     private val remoteRepository: RemoteRepositoryImpl,
 ): BaseViewModel(), PlacesScreenActions {
-    // UIState
-    // pri initu stanout data z api o souradnicich na zaklade daneho labelu
+    // todo resit rekompozicovani screeny kvuli nacteni keyword?
 
-    //    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = mutableStateOf(UIState())
-    val uiState: MutableState<UIState<List<String>, PlacesErrors>> = mutableStateOf(UIState())
+    val apiUiState: MutableState<UIState<List<String>, PlacesErrors>> = mutableStateOf(UIState())
+    var keyword: Label = Label(-1, "")
 
-    var types: MutableState<List<String>> = mutableStateOf(listOf())
+//    var types: MutableState<List<String>> = mutableStateOf(listOf())
+    var types = listOf<String>()
 
     init {
+        // todo nahradit za keyword a souradnice z mobilu
         // gettnuti kvuli typum napsanych u jednotlivych mist z API pro vygenerovani moznosti
         getResponse(49.1951, 16.6068, "wetsuit")
     }
@@ -37,7 +39,7 @@ class PlacesScreenVM @Inject constructor(
         launch {
 //            print("*** LAUNCH ")
             val result =
-                withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
+                withContext(Dispatchers.IO) {
                     remoteRepository.getNearbySearchByKeyword(
                         latitude,
                         longitude,
@@ -49,16 +51,15 @@ class PlacesScreenVM @Inject constructor(
 
             when (result) {
                 is CommunicationResult.ConnectionError -> {
-                    uiState.value = UIState(
+                    apiUiState.value = UIState(
                         loading = false,
                         data = null,
                         errors = PlacesErrors(R.string.no_internet_connection) // "communication error" resource code
                     )
-
                 }
 
                 is CommunicationResult.Error -> {
-                    uiState.value = UIState(
+                    apiUiState.value = UIState(
                         loading = false,
                         data = null,
                         errors = PlacesErrors(R.string.failed_to_load_the_list) // "exception" resource code
@@ -66,7 +67,7 @@ class PlacesScreenVM @Inject constructor(
                 }
 
                 is CommunicationResult.Exception -> {
-                    uiState.value = UIState(
+                    apiUiState.value = UIState(
                         loading = false,
                         data = null,
                         errors = PlacesErrors(R.string.unknown_error) // "exception" resource code
@@ -76,7 +77,7 @@ class PlacesScreenVM @Inject constructor(
                 is CommunicationResult.Success -> {
 //                    print("*** SUCCESS")
 
-                    uiState.value = UIState(
+                    apiUiState.value = UIState(
                         loading = false,
                         data = getMaxTypesFromResponse(result.data),
                         errors = null
@@ -132,12 +133,12 @@ class PlacesScreenVM @Inject constructor(
     }
 
     override fun addTypeToList(text: String) {
-        types.value = types.value.plus(text)
+        types = types.plus(text)
 //        println("++ $types")
     }
 
     override fun removeTypeFromList(text: String) {
-        types.value = types.value.minus(text)
+        types = types.minus(text)
 //        println("-- $types")
     }
 
@@ -146,18 +147,18 @@ class PlacesScreenVM @Inject constructor(
     override fun getTypesInArrayList(): ArrayList<String> {
         val array = arrayListOf<String>()
 
-        types.value.forEach {
+        types.forEach {
             array.add(it)
         }
         return array
     }
 
     override fun emptyList() {
-        types.value = arrayListOf()
+        types = arrayListOf()
     }
 
     override fun getListOfTypesIsNotEmpty(): Boolean {
-        return types.value.isNotEmpty()
+        return types.isNotEmpty()
     }
 
 

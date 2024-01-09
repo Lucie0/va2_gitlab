@@ -22,9 +22,9 @@ class MapScreenVM @Inject constructor(
     ) : BaseViewModel() {
 
     val apiUiState: MutableState<UIState<MyResponse, MapErrors>> = mutableStateOf(UIState())
-    var types: ArrayList<String> = arrayListOf()
-
     var uiState: MutableState<MapScreenUIState> = mutableStateOf(MapScreenUIState.Default)
+
+    var types: ArrayList<String> = arrayListOf()
 
 
     init {
