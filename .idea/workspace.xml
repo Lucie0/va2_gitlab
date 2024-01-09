@@ -9,32 +9,11 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="added button on camerascreen, parameter in navigators">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/PlacesScreenVM.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/va2_design.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/executionHistory/executionHistory.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/fileHashes/fileHashes.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.0/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/fileHashes/resourceHashesCache.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/assetWizardSettings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/assetWizardSettings.xml" afterDir="false" />
+    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="camerascreen navigation">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainActivity.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/model/Label.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/model/Label.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/ObjectIdentifiedScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/ObjectIdentifiedScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/PlacesScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/PlacesScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/CameraXLivePreviewActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/CameraXLivePreviewActivity.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_foreground.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/activity_vision_camerax_live_preview.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_vision_camerax_live_preview.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/communication/API.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/communication/API.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/communication/IRemoteRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/communication/IRemoteRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/di/RetrofitModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/di/RetrofitModule.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -106,22 +85,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "PROJECT_TRUSTED_KEY": "true",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "android-custom-viewC:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/GraphicOverlay.java_SELECTED": "GraphicOverlay",
-    "android-custom-viewC:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/GraphicOverlay.java_SELECTED": "GraphicOverlay",
-    "cidr.known.project.marker": "true",
-    "last_opened_file_path": "C:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/res/drawable",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.17",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "experimental"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;PROJECT_TRUSTED_KEY&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;android-custom-viewC:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/GraphicOverlay.java_SELECTED&quot;: &quot;GraphicOverlay&quot;,
+    &quot;android-custom-viewC:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/java/cz/mendelu/pef/thoughtsreader/vision/GraphicOverlay.java_SELECTED&quot;: &quot;GraphicOverlay&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/LUCINKA/MENDELU/5-semestr-ZS-2023-2024/VA2-Vyvoj-aplikaci-pro-Android-2/xpacako1_project/app/src/main/res/drawable&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.17&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;experimental&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\res\drawable" />
@@ -379,7 +358,14 @@
       <option name="project" value="LOCAL" />
       <updated>1704568958533</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="camerascreen navigation">
+      <created>1704794571897</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1704794571897</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -403,6 +389,7 @@
     <MESSAGE value="fixed room DB, init DB, spinner" />
     <MESSAGE value="added MLKit, kamera" />
     <MESSAGE value="added button on camerascreen, parameter in navigators" />
-    <option name="LAST_COMMIT_MESSAGE" value="added button on camerascreen, parameter in navigators" />
+    <MESSAGE value="camerascreen navigation" />
+    <option name="LAST_COMMIT_MESSAGE" value="camerascreen navigation" />
   </component>
 </project>

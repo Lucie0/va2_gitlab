@@ -24,7 +24,7 @@ object RetrofitModule {
     @Singleton
     fun provideRetrofit(moshi: Moshi): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("")
+            .baseUrl("https://maps.googleapis.com/maps/api/place/nearbysearch/json")
             .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
     }
