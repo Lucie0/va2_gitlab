@@ -6,7 +6,6 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PokScreenDestination
 
 @Composable
 fun CameraScreen(

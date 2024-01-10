@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,9 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 import cz.mendelu.pef.thoughtsreader.vision.CameraXLivePreviewActivity
 import java.lang.Exception
+
+import androidx.activity.result.registerForActivityResult
+import cz.mendelu.pef.thoughtsreader.MainActivity
 
 @RootNavGraph(start = true)
 @Destination(start = true)
@@ -70,7 +74,9 @@ fun MainScreenContent(
 //    val image: ImageBitmap = loadImageResource(id = R.drawable.va2_design).value.asImageBitmap()
 
     Column(
-        modifier = Modifier.padding(paddingValues).fillMaxWidth(),
+        modifier = Modifier
+            .padding(paddingValues)
+            .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // TODO ikonka
@@ -120,6 +126,7 @@ fun MainScreenContent(
 //            startActivity(Intent(Context, CameraXLivePreviewActivity::class.java))
 //            navigator!!.navigate(MapScreenDestination())
         }
+
     }
 
 }

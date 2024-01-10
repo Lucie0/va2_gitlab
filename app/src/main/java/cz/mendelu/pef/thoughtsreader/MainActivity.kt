@@ -28,7 +28,6 @@ class MainActivity : ComponentActivity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-//        if (requestCode === request_Code) {
         if (resultCode == RESULT_OK) {
             val returnedResult = data?.getStringExtra("key")
             println(data)
@@ -40,7 +39,6 @@ class MainActivity : ComponentActivity() {
                 viewModel.setLabels(returnedResult)
             }
         }
-//        }
     }
 }
 
