@@ -1,6 +1,5 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens
 
-import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
@@ -26,13 +25,10 @@ import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.CannotRecognizeObjectScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InputObjectScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
-import cz.mendelu.pef.thoughtsreader.vision.CameraXLivePreviewActivity
 
 @RootNavGraph(start = true)
 @Destination(start = true)
@@ -86,18 +82,18 @@ fun MainScreenContent(
             )
 
         // tlacitko Vyfotit objekt
-        OrangeButton(text = "InputObjectScreen Vyfotit objekt", ) {
-            navigator!!.navigate(InputObjectScreenDestination())
+        OrangeButton(text = "Identifikace pomocí fotografie", ) {
+            //            var labels = listOf<ImageLabel>(ImageLabel("pok1",0.5f, 0),ImageLabel("pok2",0.5f, 0),ImageLabel("pok1",0.5f, 0))
+            val labels = arrayListOf<Label>(Label(100, "chair"), Label(99, "musical instrument"))
+            navigator!!.navigate(ObjectIdentifiedScreenDestination())//labels = labels))
         }
 
 //        OrangeButton(text = "Text", icon = Icons.Rounded.RestartAlt) {
 //            navigator!!.navigate(InputObjectScreenDestination())
 //        }
         // tlacitko Rucne vyhledat
-        OrangeButton(text = "ObjectIdentified Vyfotit objekt", ) {
-//            var labels = listOf<ImageLabel>(ImageLabel("pok1",0.5f, 0),ImageLabel("pok2",0.5f, 0),ImageLabel("pok1",0.5f, 0))
-            val labels = arrayListOf<Label>(Label(100, "chair"),Label(99, "musical instrument"))
-            navigator!!.navigate(ObjectIdentifiedScreenDestination())//labels = labels))
+        OrangeButton(text = "Identifikace pomocí výběru", ) {
+            navigator!!.navigate(InputObjectScreenDestination())
         }
         // tlacitko Info
         OrangeButton(text = "CannotRecognizeObject Info", ) {
@@ -105,25 +101,25 @@ fun MainScreenContent(
         }
 
         // ------------- testovaci
-        OrangeButton(text = "Places", ) {
-            navigator!!.navigate(PlacesScreenDestination(label = "pokus"))
-        }
+//        OrangeButton(text = "Places", ) {
+//            navigator!!.navigate(PlacesScreenDestination(label = "pokus"))
+//        }
 
-        OrangeButton(text = "Map", ) {
-            navigator!!.navigate(MapScreenDestination(types = arrayListOf<String>("", "")))
-        }
+//        OrangeButton(text = "Map", ) {
+//            navigator!!.navigate(MapScreenDestination(types = arrayListOf<String>("", "")))
+//        }
 
-        OrangeButton(text = "Camera", ) {
-            // fungujici
-//            context.startActivity(Intent(context, CameraXLivePreviewActivity::class.java))
-
-            // pro result
-            context.startActivityForResult(Intent(context, CameraXLivePreviewActivity::class.java), 200)
-
-
-//            startActivity(Intent(Context, CameraXLivePreviewActivity::class.java))
-//            navigator!!.navigate(MapScreenDestination())
-        }
+//        OrangeButton(text = "Camera", ) {
+//            // fungujici
+////            context.startActivity(Intent(context, CameraXLivePreviewActivity::class.java))
+//
+//            // pro result
+//            context.startActivityForResult(Intent(context, CameraXLivePreviewActivity::class.java), 200)
+//
+//
+////            startActivity(Intent(Context, CameraXLivePreviewActivity::class.java))
+////            navigator!!.navigate(MapScreenDestination())
+//        }
 
     }
 

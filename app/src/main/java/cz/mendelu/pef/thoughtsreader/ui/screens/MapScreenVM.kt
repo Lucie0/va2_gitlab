@@ -9,7 +9,6 @@ import cz.mendelu.pef.thoughtsreader.communication.RemoteRepositoryImpl
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
 import cz.mendelu.pef.thoughtsreader.model.Place
 import cz.mendelu.pef.thoughtsreader.model.UIState
-import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesErrors
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -22,14 +21,14 @@ class MapScreenVM @Inject constructor(
     ) : BaseViewModel() {
 
     val apiUiState: MutableState<UIState<MyResponse, MapErrors>> = mutableStateOf(UIState())
-    var uiState: MutableState<MapScreenUIState> = mutableStateOf(MapScreenUIState.Default)
+    var uiState: MutableState<MapScreenUIState> = mutableStateOf(MapScreenUIState.Init)
 
     var types: ArrayList<String> = arrayListOf()
 
 
     init {
         // gettnuti kvuli points of interest
-//        println("***$types")
+        println("*** $types")
 //        getResponse(49.1951, 16.6068, "wetsuit")
 //        fromArrayListToOneString()
     }
@@ -37,7 +36,7 @@ class MapScreenVM @Inject constructor(
     fun getResponse(latitude: Double, longitude: Double, keyword: String) {
         println("*** $types")
         launch {
-//            print("*** LAUNCH ")
+            print("*** LAUNCH ")
             val result =
                 withContext(Dispatchers.IO) { // zpracovani bude bezet na vlakne pro zbracovani veci na pozadi -- DB, ....
                     remoteRepository.getNearbySearchByKeyword(

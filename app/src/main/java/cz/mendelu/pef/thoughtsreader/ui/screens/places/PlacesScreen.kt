@@ -67,6 +67,11 @@ fun PlacesScreen(
             PlaceholderScreenContent(
                 image = null, //R.drawable.undraw_warning,
                 text = stringResource(id = apiUiState.value.errors!!.communicationError))
+        } else if (apiUiState.value.data?.isEmpty() == true) {
+            PlaceholderScreenContent(
+                image = null,
+                text = "Nenalezeny žádné výsledky, vyberte jinou kategorii."
+            )
         } else null
 
     ) {
@@ -119,10 +124,7 @@ fun PlacesScreenContent(
                     navigator.navigate(MapScreenDestination(types = actions.getTypesInArrayList()))
                     actions.emptyList()
                 }
-
-//            Text(data?.results?.get(0)?.vicinity ?: "")
             }
-
         }
     }
 }

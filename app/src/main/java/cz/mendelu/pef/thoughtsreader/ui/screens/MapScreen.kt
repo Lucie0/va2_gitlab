@@ -1,11 +1,13 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,7 +32,6 @@ import com.google.maps.android.compose.rememberCameraPositionState
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.map.CustomMapRenderer
-import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
 import cz.mendelu.pef.thoughtsreader.model.Place
 import cz.mendelu.pef.thoughtsreader.model.UIState
@@ -53,6 +54,8 @@ fun MapScreen(
         when(it){
             MapScreenUIState.Init -> {
                 // todo souradnice z mobilu
+                println("* INIT")
+                println(viewModel.fromArrayListToOneString())
                 viewModel.getResponse(49.1951, 16.6068, viewModel.fromArrayListToOneString())
             }
             MapScreenUIState.Success -> {
@@ -110,7 +113,7 @@ fun MapScreenContent(
     }
 
     val cameraPositionState = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom(LatLng(49.62352578743681, 15.346186434122867), 10f)
+        position = CameraPosition.fromLatLngZoom(LatLng(49.1951, 16.6068,), 10f)
     }
 
     val context = LocalContext.current
@@ -131,7 +134,7 @@ fun MapScreenContent(
             cameraPositionState = cameraPositionState
         ) {
 
-            if (mapData != null) {
+            if (mapData.isNotEmpty()) {
                 // ziskani objekt mapy
                 MapEffect(mapData) {
                     if (googleMap == null) {
@@ -145,7 +148,6 @@ fun MapScreenContent(
                             map = googleMap!!,
                             manager = clusterManager!!
                         )
-
                         clusterManager?.apply {
                             algorithm = GridBasedAlgorithm()
                             renderer = clusterRenderer
@@ -155,11 +157,9 @@ fun MapScreenContent(
                                 true
                             }
                         }
-
                         // nasypani dat do cluster manager
                         clusterManager?.addItems(mapData)
                     }
-
                     // ve chvili, kdy se kamera zastavi
                     googleMap?.setOnCameraIdleListener {
                         // v tu chvili proved clusterovani
@@ -168,6 +168,14 @@ fun MapScreenContent(
                 }
 
 
+            } else {
+                LaunchedEffect(1) {
+                    Toast.makeText(
+                        context,
+                        "Nenalezena žádná místa",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
             /*
         Row(modifier = Modifier.align(Alignment.BottomCenter)) {
