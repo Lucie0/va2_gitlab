@@ -18,7 +18,6 @@ import javax.inject.Inject
 class PlacesScreenVM @Inject constructor(
     private val remoteRepository: RemoteRepositoryImpl,
 ): BaseViewModel(), PlacesScreenActions {
-    // todo resit rekompozicovani screeny kvuli nacteni keyword?
 
     val apiUiState: MutableState<UIState<List<String>, PlacesErrors>> = mutableStateOf(UIState())
     var keyword: String = ""
@@ -27,7 +26,7 @@ class PlacesScreenVM @Inject constructor(
 //    var types = listOf<String>()
 
     init {
-        // todo nahradit za keyword a souradnice z mobilu
+        // todo a souradnice z mobilu
         // gettnuti kvuli typum napsanych u jednotlivych mist z API pro vygenerovani moznosti
 //        getResponse(49.1951, 16.6068, keyword) //"wetsuit"
     }

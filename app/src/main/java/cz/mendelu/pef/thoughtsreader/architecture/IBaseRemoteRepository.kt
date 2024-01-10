@@ -1,14 +1,13 @@
 package cz.mendelu.pef.thoughtsreader.architecture
 
 import com.squareup.moshi.JsonDataException
-import cz.mendelu.pef.thoughtsreader.architecture.CommunicationError
 import retrofit2.Response
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
 interface IBaseRemoteRepository {
 
-    // todo interceptor SO a
+    // todo interceptor ze StackOverflow
     fun <T: Any> processResponse(call: Response<T>): CommunicationResult<T> {
         try {
             if (call.isSuccessful) {

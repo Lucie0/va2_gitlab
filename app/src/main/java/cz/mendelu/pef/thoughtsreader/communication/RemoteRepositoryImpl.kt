@@ -23,14 +23,6 @@ class RemoteRepositoryImpl
         )
     }
 
-    override suspend fun getNearbySearchByKeywords(
-        latitude: Double,
-        longitude: Double,
-        keyword: List<String>
-    ): CommunicationResult<MyResponse> {
-        TODO("Not yet implemented")
-    }
-
     private fun fromLatLngToLoc(latitude: Double, longitude: Double): String {
         return "$latitude,$longitude"
     }

@@ -80,6 +80,5 @@ package cz.mendelu.pef.thoughtsreader.ui.elements
 //    Spacer(modifier = Modifier.padding(PaddingValues(halfMargin())))
 //    // tlacitko Pokracovat
 //    OrangeButton(text = "Pokračovat") {
-//        // todo
 //    }
 //}

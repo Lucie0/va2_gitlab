@@ -13,6 +13,6 @@ interface IRemoteRepository : IBaseRemoteRepository {
 
     suspend fun getNearbySearchByKeyword(latitude: Double, longitude: Double, keyword: String): CommunicationResult<MyResponse>
 
-    suspend fun getNearbySearchByKeywords(latitude: Double, longitude: Double, keyword: List<String>): CommunicationResult<MyResponse>
+//    suspend fun getNearbySearchByKeywords(latitude: Double, longitude: Double, keyword: List<String>): CommunicationResult<MyResponse>
 
 }
