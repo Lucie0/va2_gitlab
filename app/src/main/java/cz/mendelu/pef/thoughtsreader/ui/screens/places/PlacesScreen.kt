@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,9 +27,6 @@ import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestinatio
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 
-// store
-//
-
 @Destination
 @Composable
 fun PlacesScreen(
@@ -38,17 +36,24 @@ fun PlacesScreen(
 ) {
 
     val viewModel = hiltViewModel<PlacesScreenVM>()
+
     viewModel.keyword = label
+
+    LaunchedEffect(label) {
+        viewModel.getResponse(49.1951, 16.6068, viewModel.keyword)
+    }
+
 //    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
     val apiUiState: MutableState<UIState<List<String>, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
 
-    val types: MutableState<List<String>> = rememberSaveable { mutableStateOf(listOf()) }
+    var types: MutableState<List<String>> = rememberSaveable { mutableStateOf(listOf()) }
 
     viewModel.apiUiState.value.let {
         apiUiState.value = it
     }
     viewModel.types.let {
-        types.value = it
+        println("*** aktualizace")
+        types = it
     }
 
     BaseScreen(
@@ -80,7 +85,7 @@ fun PlacesScreenContent(
     navigator: DestinationsNavigator,
 //    data: MyResponse?
     data: List<String>?,
-    actions: PlacesScreenActions
+    actions: PlacesScreenVM
 ) {
     Column(
         modifier = Modifier
@@ -109,7 +114,7 @@ fun PlacesScreenContent(
                 // tlacitko Zobrazit v mape
                 OrangeButton(
                     text = "Zobrazit v mapě",
-                    enabled = actions.getListOfTypesIsNotEmpty()
+                    enabled = actions.types.value.isNotEmpty()
                 ) {
                     navigator.navigate(MapScreenDestination(types = actions.getTypesInArrayList()))
                     actions.emptyList()

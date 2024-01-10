@@ -15,7 +15,7 @@ class MainScreenVM @Inject constructor(
         setEmptyLabels()
     }
 
-    private fun setEmptyLabels(){
+    fun setEmptyLabels(){
         launch {
             dataStore.emptyLabels()
         }

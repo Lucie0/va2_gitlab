@@ -59,13 +59,13 @@ fun ObjectIdentifiedScreen(
     }
 
     BaseScreen(
-        topBarText = "Object Indentified",
+        topBarText = "Object Identified",
         onBackClick = {
             navigator.popBackStack()
         }
     ) {
         ObjectIdentifiedScreenContent(
-            paddingValues = PaddingValues(halfMargin()),
+            paddingValues = PaddingValues(basicMargin()),
             labels = viewModel.parseLabelsFromCamera(uiState.value.data ?: ""),
             label = uiState.value.data,
             navigator = navigator,
@@ -107,7 +107,7 @@ fun ObjectIdentifiedScreenContent(
                 context.startActivityForResult(Intent(context, CameraXLivePreviewActivity::class.java), 200)
             }
         } else {
-            Text(text = label ?: "CHYBA")
+//            Text(text = label ?: "CHYBA")
 
             //label "Objekt identifikován jako"
             Text("Objekt identifikován jako")
@@ -177,9 +177,10 @@ fun ObjectIdentifiedScreenContent(
                 text = "Pokračovat",
                 enabled = selectedOptionText != ""
             ) {
-                // todo predavat //ne arraylist nebo\\ jen jednu polozku, kterou si uivate vybere?
-                navigator.navigate(PlacesScreenDestination(label = label ?: "none"))
+                // predavat //ne arraylist nebo\\ jen jednu polozku, kterou si uivate vybere?
+                navigator.navigate(PlacesScreenDestination(label = selectedOptionText))
             }
+
             // tlacitko Zkusit znovu
             OrangeButton(
                 text = "Zkusit znovu",

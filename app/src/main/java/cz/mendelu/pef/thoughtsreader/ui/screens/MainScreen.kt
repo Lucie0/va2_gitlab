@@ -14,6 +14,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootNavGraph
@@ -39,6 +40,8 @@ import cz.mendelu.pef.thoughtsreader.vision.CameraXLivePreviewActivity
 fun MainScreen(
     navigator: DestinationsNavigator
 ){
+    val viewModel = hiltViewModel<MainScreenVM>()
+    viewModel.setEmptyLabels()
 
     val systemUiController = rememberSystemUiController()
     if(isSystemInDarkTheme()){

@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesScreenActions
-import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesScreenVM
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 
 @Composable
@@ -40,7 +39,6 @@ fun OrangeCheckBox(
                     } else {
                         //add to list
                         actions.addTypeToList(text)
-
                     }
                 },
                 role = Role.Checkbox

@@ -23,16 +23,16 @@ class PlacesScreenVM @Inject constructor(
     val apiUiState: MutableState<UIState<List<String>, PlacesErrors>> = mutableStateOf(UIState())
     var keyword: String = ""
 
-//    var types: MutableState<List<String>> = mutableStateOf(listOf())
-    var types = listOf<String>()
+    var types: MutableState<List<String>> = mutableStateOf(listOf())
+//    var types = listOf<String>()
 
     init {
         // todo nahradit za keyword a souradnice z mobilu
         // gettnuti kvuli typum napsanych u jednotlivych mist z API pro vygenerovani moznosti
-        getResponse(49.1951, 16.6068, "wetsuit")
+//        getResponse(49.1951, 16.6068, keyword) //"wetsuit"
     }
 
-    private fun getResponse(latitude: Double, longitude: Double, keyword: String) {
+    fun getResponse(latitude: Double, longitude: Double, keyword: String) {
         launch {
 //            print("*** LAUNCH ")
             val result =
@@ -123,20 +123,17 @@ class PlacesScreenVM @Inject constructor(
     }
 
     override fun removeDashesFromText(text: String): String {
-        val replacedText = text.replace("_", " ")
-//        println("*** $replacedText")
-
-        return replacedText
+        return text.replace("_", " ")
     }
 
     override fun addTypeToList(text: String) {
-        types = types.plus(text)
-//        println("++ $types")
+        types.value = types.value.plus(text)
+        println("++ $types")
     }
 
     override fun removeTypeFromList(text: String) {
-        types = types.minus(text)
-//        println("-- $types")
+        types.value = types.value.minus(text)
+        println("-- $types")
     }
 
 
@@ -144,18 +141,19 @@ class PlacesScreenVM @Inject constructor(
     override fun getTypesInArrayList(): ArrayList<String> {
         val array = arrayListOf<String>()
 
-        types.forEach {
+        types.value.forEach {
             array.add(it)
         }
         return array
     }
 
     override fun emptyList() {
-        types = arrayListOf()
+        types = mutableStateOf(listOf())
     }
 
     override fun getListOfTypesIsNotEmpty(): Boolean {
-        return types.isNotEmpty()
+        println("**** not empty list?")
+        return types.value.isNotEmpty()
     }
 
 
