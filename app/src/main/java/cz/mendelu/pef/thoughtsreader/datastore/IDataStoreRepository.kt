@@ -7,4 +7,6 @@ interface IDataStoreRepository {
     suspend fun setLabels(string: String)
 
     suspend fun getLabels(): Flow<String>
+
+    suspend fun emptyLabels()
 }

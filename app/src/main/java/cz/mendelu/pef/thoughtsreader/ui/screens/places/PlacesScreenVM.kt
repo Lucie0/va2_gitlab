@@ -5,11 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
-import cz.mendelu.pef.thoughtsreader.communication.IRemoteRepository
 import cz.mendelu.pef.thoughtsreader.communication.RemoteRepositoryImpl
-import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
-import cz.mendelu.pef.thoughtsreader.model.MyResult
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +21,7 @@ class PlacesScreenVM @Inject constructor(
     // todo resit rekompozicovani screeny kvuli nacteni keyword?
 
     val apiUiState: MutableState<UIState<List<String>, PlacesErrors>> = mutableStateOf(UIState())
-    var keyword: Label = Label(-1, "")
+    var keyword: String = ""
 
 //    var types: MutableState<List<String>> = mutableStateOf(listOf())
     var types = listOf<String>()

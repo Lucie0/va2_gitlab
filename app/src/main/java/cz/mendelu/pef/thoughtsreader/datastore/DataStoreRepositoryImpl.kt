@@ -26,7 +26,16 @@ class DataStoreRepositoryImpl @Inject constructor(
     override suspend fun getLabels(): Flow<String> {
         val preferencesKey = stringPreferencesKey(DataStoreConstants.LABELS)
         return context.dataStore.data.map {preferences ->
-            preferences[preferencesKey] ?: "nothing"
+            preferences[preferencesKey] ?: ""
         }
     }
+
+    override suspend fun emptyLabels() {
+        val preferencesKey = stringPreferencesKey(DataStoreConstants.LABELS)
+        context.dataStore.edit { preferences ->
+            preferences[preferencesKey] = ""
+        }
+    }
+
+
 }

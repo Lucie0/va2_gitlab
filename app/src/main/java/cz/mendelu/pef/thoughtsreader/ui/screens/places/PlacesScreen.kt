@@ -17,8 +17,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import cz.mendelu.pef.thoughtsreader.R
-import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
@@ -26,8 +24,6 @@ import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeCheckBox
 import cz.mendelu.pef.thoughtsreader.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
-import cz.mendelu.pef.thoughtsreader.ui.theme.getBodyTextStyle
-import cz.mendelu.pef.thoughtsreader.ui.theme.getHeadlineTextStyle
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 
 // store
@@ -37,7 +33,7 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 @Composable
 fun PlacesScreen(
 //    labels: ArrayList<Label>,
-    label: Label,
+    label: String,
     navigator: DestinationsNavigator
 ) {
 

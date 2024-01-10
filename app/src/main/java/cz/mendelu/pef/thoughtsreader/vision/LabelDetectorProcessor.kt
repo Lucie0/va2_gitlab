@@ -16,10 +16,8 @@
 
 package cz.mendelu.pef.thoughtsreader.vision
 
-import android.R
 import android.content.Context
 import android.util.Log
-import android.widget.ToggleButton
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.label.ImageLabel
@@ -57,7 +55,7 @@ class LabelDetectorProcessor(
 
   // ON SUCCESS !!!
   override fun onSuccess(labels: List<ImageLabel>, graphicOverlay: GraphicOverlay) {
-    graphicOverlay.add(LabelGraphic(graphicOverlay, labels))
+//    graphicOverlay.add(LabelGraphic(graphicOverlay, labels))
     //
     onImageFoundListener.imageFound(labels)
     //

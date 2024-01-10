@@ -12,6 +12,12 @@ class MainActivityVM @Inject constructor(
     private val dataStore: IDataStoreRepository
 ) : BaseViewModel() {
 
+    init {
+        launch {
+            dataStore.emptyLabels()
+        }
+    }
+
     fun setLabels(string: String){
         launch {
             dataStore.setLabels(string)

@@ -9,9 +9,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import cz.mendelu.pef.thoughtsreader.ui.theme.Purple40
 import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 
@@ -23,7 +21,8 @@ fun LoadingScreen(
         .fillMaxSize()
         .background(getBackgroundColor()),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally) {
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
 
         CircularProgressIndicator(
             modifier = Modifier.size(48.dp),

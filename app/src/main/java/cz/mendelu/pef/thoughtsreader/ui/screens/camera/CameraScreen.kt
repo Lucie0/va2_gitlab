@@ -15,7 +15,7 @@ fun CameraScreen(
     OrangeButton(
         text = "Pokračovat",
     ) {
-        navigator.navigate(ObjectIdentifiedScreenDestination(labels = labels))
+        navigator.navigate(ObjectIdentifiedScreenDestination())
 //        navigator.navigate(PokScreenDestination(label = Label(100)))
     }
 }

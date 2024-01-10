@@ -20,7 +20,6 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -28,14 +27,8 @@ import com.google.android.gms.common.annotation.KeepName
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.vision.label.ImageLabel
 import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
-import cz.mendelu.pef.thoughtsreader.model.Label
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.CannotRecognizeObjectScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InputObjectScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MainScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
 
 /** Live preview demo app for ML Kit APIs using CameraX. */
 @KeepName
@@ -65,6 +58,8 @@ class CameraXLivePreviewActivity(
     // smazano 38
     private var lensFacing = CameraSelector.LENS_FACING_BACK
     private var cameraSelector: CameraSelector? = null
+
+    var resulText = ""
 
 
 //    fun checkCameraPermissions(context: Context?) {
@@ -98,7 +93,7 @@ class CameraXLivePreviewActivity(
         btn.setOnClickListener {
             var intent = Intent(applicationContext, MainActivity::class.java)
 //                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra("key", "value")
+                .putExtra("key", resulText)
 
 //                applicationContext
 //                .startActivity(Intent(baseContext, MainActivity::class.java)
@@ -287,29 +282,19 @@ class CameraXLivePreviewActivity(
 //    }
 
     override fun imageFound(labels: List<ImageLabel>) {
-        graphicOverlay?.add(LabelGraphic(graphicOverlay!!, labels))
-        println("SUCCESS!!!")
+//        graphicOverlay?.add(LabelGraphic(graphicOverlay!!, labels))
+//        println("SUCCESS!!!")
+
+        resulText = ""
         for (l in labels) {
+            resulText += l.text
+            resulText += ","
             println(l.text)
         }
-
-        // todo add navigation to objectIdentified
-
-        // toto funguje, ale hned se prebikne a zobrazi se mainScreen
-//        applicationContext.startActivity(Intent(applicationContext, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-
-
-//        navigator.navigate(
-//            ObjectIdentifiedScreenDestination(
-//                arrayListOf(
-////                    Label(labels[0].index, labels[0].text)
-//                    Label(0, "text")
-//                )
-//            )
-//        )
     }
 
     override fun onFailure(exception: Exception) {
+        // todo
 //        navigator.navigate(CannotRecognizeObjectScreenDestination(exception))
     }
 
