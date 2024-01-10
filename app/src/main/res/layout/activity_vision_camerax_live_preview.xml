@@ -37,6 +37,7 @@
 
   <ToggleButton
       android:id="@+id/facing_switch"
+      android:tag="toggle"
       android:layout_width="48dp"
       android:layout_height="48dp"
       android:layout_gravity="center_vertical"

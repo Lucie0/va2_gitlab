@@ -161,4 +161,8 @@ dependencies {
     implementation("com.google.mlkit:image-labeling:17.0.7")
 // load images from url
     implementation("io.coil-kt:coil-compose:2.4.0")
+
+    //registerforResult
+    implementation("androidx.fragment:fragment-ktx:1.3.6")
+//    implementation("androidx")
 }

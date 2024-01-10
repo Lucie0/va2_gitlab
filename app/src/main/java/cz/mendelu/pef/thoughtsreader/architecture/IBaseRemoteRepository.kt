@@ -7,6 +7,8 @@ import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
 interface IBaseRemoteRepository {
+
+    // todo interceptor SO a
     fun <T: Any> processResponse(call: Response<T>): CommunicationResult<T> {
         try {
             if (call.isSuccessful) {

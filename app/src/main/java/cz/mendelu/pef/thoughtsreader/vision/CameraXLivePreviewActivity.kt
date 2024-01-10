@@ -7,6 +7,7 @@ import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.util.Log
 import android.widget.CompoundButton
+import android.widget.LinearLayout
 import android.widget.Toast
 import android.widget.ToggleButton
 import androidx.annotation.RequiresApi
@@ -32,23 +33,28 @@ import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.CannotRecognizeObjectScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InputObjectScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MainScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
 
 /** Live preview demo app for ML Kit APIs using CameraX. */
 @KeepName
 @RequiresApi(VERSION_CODES.LOLLIPOP)
-class CameraXLivePreviewActivity() :
+class CameraXLivePreviewActivity(
+//    val navigator: DestinationsNavigator
+) :
 // interface step 32
     AppCompatActivity(), OnImageFoundListener, CompoundButton.OnCheckedChangeListener {
     // smazano dedeni 17
-    val navigator: DestinationsNavigator
-        get() {
-           return navigator
-        }
+//    val navigator: DestinationsNavigator
+//        get() {
+//           return navigator
+//        }
 
     private var previewView: PreviewView? = null
     private var graphicOverlay: GraphicOverlay? = null
-    private lateinit var button: ToggleButton
+
+//    private var button: ToggleButton
 
     private var cameraProvider: ProcessCameraProvider? = null
     private var camera: Camera? = null
@@ -85,6 +91,25 @@ class CameraXLivePreviewActivity() :
         //screen z camery
         previewView = findViewById(R.id.preview_view)
         //button
+        var lin = (findViewById<LinearLayout>(R.id.control))//.findViewWithTag(R.id.facing_switch)
+        var btn = lin.findViewWithTag<ToggleButton>("toggle")//R.id.facing_switch)
+        println("*** $btn")
+
+        btn.setOnClickListener {
+            var intent = Intent(applicationContext, MainActivity::class.java)
+//                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .putExtra("key", "value")
+
+//                applicationContext
+//                .startActivity(Intent(baseContext, MainActivity::class.java)
+//                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+//                    .putExtra("key", "value")
+//                )
+            setResult(RESULT_OK, intent)
+            finish()
+//            navigator.navigate(InputObjectScreenDestination)
+        }
+
 //        button = findViewById(android.R.id.switch_widget)
 //        button.setOnClickListener {
 //            navigator.navigate(MainScreenDestination)
@@ -285,7 +310,7 @@ class CameraXLivePreviewActivity() :
     }
 
     override fun onFailure(exception: Exception) {
-        navigator.navigate(CannotRecognizeObjectScreenDestination(exception))
+//        navigator.navigate(CannotRecognizeObjectScreenDestination(exception))
     }
 
 
