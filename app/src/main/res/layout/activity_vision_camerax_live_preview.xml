@@ -14,10 +14,10 @@
       android:layout_height="0dp"
       app:layout_constraintTop_toTopOf="parent"
       app:layout_constraintBottom_toTopOf="@+id/control"/>
-<!--  step 12 ^ prepsano constraintBottom-->
+  <!--  step 12 ^ prepsano constraintBottom-->
 
-<!--  step 11 uprava nazvu-->
-<!--  <cz.mendelu.pef.mlkit.GraphicOverlay-->
+  <!--  step 11 uprava nazvu-->
+  <!--  <cz.mendelu.pef.mlkit.GraphicOverlay-->
   <cz.mendelu.pef.thoughtsreader.vision.GraphicOverlay
       android:id="@+id/graphic_overlay"
       android:layout_width="0dp"
@@ -35,15 +35,16 @@
       android:background="#000"
       android:orientation="horizontal">
 
-  <ToggleButton
-      android:id="@+id/facing_switch"
-      android:layout_width="48dp"
-      android:layout_height="48dp"
-      android:layout_gravity="center_vertical"
-      android:background="@layout/toggle_style"
-      android:checked="false"
-      android:textOff=""
-      android:textOn=""/>
+    <ToggleButton
+        android:id="@+id/facing_switch"
+        android:tag="toggle"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center_vertical"
+        android:background="@layout/toggle_style"
+        android:checked="false"
+        android:textOff=""
+        android:textOn=""/>
   </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

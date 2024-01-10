@@ -19,6 +19,7 @@ import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootNavGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
@@ -65,7 +66,7 @@ fun MainScreenContent(
     paddingValues: PaddingValues,
     navigator: DestinationsNavigator?
 ){
-    val context = LocalContext.current
+    val context = LocalContext.current as MainActivity
 //    val image: ImageBitmap = loadImageResource(id = R.drawable.va2_design).value.asImageBitmap()
 
     Column(
@@ -109,7 +110,13 @@ fun MainScreenContent(
         }
 
         OrangeButton(text = "Camera", ) {
-            context.startActivity(Intent(context, CameraXLivePreviewActivity::class.java))
+            // fungujici
+//            context.startActivity(Intent(context, CameraXLivePreviewActivity::class.java))
+
+            // pro result
+            context.startActivityForResult(Intent(context, CameraXLivePreviewActivity::class.java), 200)
+
+
 //            startActivity(Intent(Context, CameraXLivePreviewActivity::class.java))
 //            navigator!!.navigate(MapScreenDestination())
         }

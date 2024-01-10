@@ -16,20 +16,26 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.mlkit.vision.label.ImageLabel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.model.Label
+import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesErrors
+import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesScreenVM
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
@@ -40,6 +46,16 @@ fun ObjectIdentifiedScreen(
     labels: ArrayList<Label>,
     navigator: DestinationsNavigator
 ) {
+
+    val viewModel = hiltViewModel<ObjectIdentifiedScreenVM>()
+    val uiState: MutableState<UIState<String, PlacesErrors>> = rememberSaveable { mutableStateOf(
+        UIState()
+    ) }
+
+    viewModel.uiState.value.let {
+        uiState.value = it
+    }
+
     BaseScreen(
         topBarText = "Object Indentified",
         onBackClick = {
@@ -49,6 +65,7 @@ fun ObjectIdentifiedScreen(
         ObjectIdentifiedScreenContent(
             paddingValues = PaddingValues(halfMargin()),
             labels = labels,
+            label = uiState.value.data,
             navigator = navigator
         )
     }
@@ -59,6 +76,7 @@ fun ObjectIdentifiedScreen(
 fun ObjectIdentifiedScreenContent(
     paddingValues: PaddingValues,
     labels: ArrayList<Label>,
+    label: String?,
     navigator: DestinationsNavigator
 ) {
 //    Column(
@@ -70,6 +88,7 @@ fun ObjectIdentifiedScreenContent(
             .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        Text(text = label ?: "chyba")
         //label "Objekt identifikován jako"
         Text("Objekt identifikován jako")
         // label Zvire
