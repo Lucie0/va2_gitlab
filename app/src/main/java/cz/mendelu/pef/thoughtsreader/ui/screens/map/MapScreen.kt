@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.ui.screens
+package cz.mendelu.pef.thoughtsreader.ui.screens.map
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
@@ -54,7 +54,7 @@ fun MapScreen(
         when(it){
             MapScreenUIState.Init -> {
                 // todo souradnice z mobilu
-                println("* INIT")
+//                println("* INIT")
                 println(viewModel.fromArrayListToOneString())
                 viewModel.getResponse(49.1951, 16.6068, viewModel.fromArrayListToOneString())
             }
@@ -74,7 +74,7 @@ fun MapScreen(
     }
 
     BaseScreen(
-        topBarText = "Map",
+        topBarText = "Map", //+ "${apiUiState.value.data?.results?.size}"
         onBackClick = {
             navigator.popBackStack()
         },

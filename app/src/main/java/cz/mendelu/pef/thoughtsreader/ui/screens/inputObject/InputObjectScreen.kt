@@ -12,6 +12,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -33,9 +34,10 @@ import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
-import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 
 // rucni zadani
 
@@ -55,10 +57,13 @@ fun InputObjectScreen(
         topBarText = "Input an Object",
         onBackClick = {
             navigator.popBackStack()
-        }) {
+        },
+        showLoading = uiState.value.loading
+    ) {
         InputObjectScreenContent(
-            paddingValues = PaddingValues(halfMargin()),
-            options = uiState.value.data
+            paddingValues = PaddingValues(basicMargin()),
+            options = uiState.value.data,
+            navigator = navigator
         )
     }
 }
@@ -68,7 +73,8 @@ fun InputObjectScreen(
 @Composable
 fun InputObjectScreenContent(
     paddingValues: PaddingValues,
-    options: List<Label>?
+    options: List<Label>?,
+    navigator: DestinationsNavigator
 ){
     // select box (dropdown menu) kategorie
 
@@ -80,65 +86,75 @@ fun InputObjectScreenContent(
         modifier = Modifier
             .padding(paddingValues)
             .fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
+//        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ExposedDropdownMenuBox(
-            expanded = expanded,
-            onExpandedChange = {
-                expanded = !expanded
-            }
+
+        Text("Choose category of object:", style = MaterialTheme.typography.titleMedium)
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalAlignment =  Alignment.CenterHorizontally
         ) {
-            TextField(
-                readOnly = true,
-                value = selectedOptionText,
-                placeholder = { Text("Choose category")},
-                onValueChange = { },
-                label = { Text("Category") },
-                trailingIcon = {
-                    ExposedDropdownMenuDefaults.TrailingIcon(
-                        expanded = expanded,
-                    )
-                },
-                colors = ExposedDropdownMenuDefaults.textFieldColors(
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedIndicatorColor = getTintColor(),
-                    focusedIndicatorColor = basicTextColor(),
-                    focusedLabelColor = getTintColor(),
-                    unfocusedLabelColor = basicTextColor(),
-                    focusedTrailingIconColor = basicTextColor(),
-                    unfocusedTrailingIconColor = basicTextColor(),
-                    ),
-                modifier = Modifier.menuAnchor(),
-            )
-            ExposedDropdownMenu(
+            ExposedDropdownMenuBox(
                 expanded = expanded,
-                onDismissRequest = {
-                    expanded = false
-                },
+                onExpandedChange = {
+                    expanded = !expanded
+                }
             ) {
-                options?.forEach { opt ->
-                    DropdownMenuItem(
-                        text = {
-                            Text(text = opt.name ?: "no name")
-                        },
-                        onClick = {
-                            selectedOptionText = opt.name ?: "no name"
-                            expanded = false
-                        },
-                        colors = MenuDefaults.itemColors(getTintColor()) // barva options
-                    )
+                TextField(
+                    readOnly = true,
+                    value = selectedOptionText,
+                    placeholder = { Text("Choose category") },
+                    onValueChange = { },
+                    label = { Text("Category") },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(
+                            expanded = expanded,
+                        )
+                    },
+                    colors = ExposedDropdownMenuDefaults.textFieldColors(
+                        unfocusedContainerColor = Color.Transparent,
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedIndicatorColor = getTintColor(),
+                        focusedIndicatorColor = basicTextColor(),
+                        focusedLabelColor = getTintColor(),
+                        unfocusedLabelColor = basicTextColor(),
+                        focusedTrailingIconColor = basicTextColor(),
+                        unfocusedTrailingIconColor = basicTextColor(),
+                    ),
+                    modifier = Modifier.menuAnchor(),
+                )
+                ExposedDropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = {
+                        expanded = false
+                    },
+                ) {
+                    options?.forEach { opt ->
+                        DropdownMenuItem(
+                            text = {
+                                Text(text = opt.name ?: "no name")
+                            },
+                            onClick = {
+                                selectedOptionText = opt.name ?: "no name"
+                                expanded = false
+                            },
+                            colors = MenuDefaults.itemColors(getTintColor()) // barva options
+                        )
+                    }
                 }
             }
-        }
 
-        // text (vybrano)
-        // chip -- kategorie, co vybrano
+            // text (vybrano)
+            // chip -- kategorie, co vybrano
 
-        Spacer(modifier = Modifier.padding(PaddingValues(halfMargin())))
-        // tlacitko Pokracovat
-        OrangeButton(text = "Pokračovat") {
-            // todo
+            Spacer(modifier = Modifier.padding(PaddingValues(basicMargin())))
+
+            // tlacitko Pokracovat
+            OrangeButton(text = "Pokračovat") {
+                navigator.navigate(PlacesScreenDestination(selectedOptionText))
+            }
         }
     }
 

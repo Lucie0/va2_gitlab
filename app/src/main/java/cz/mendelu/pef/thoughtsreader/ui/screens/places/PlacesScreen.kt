@@ -25,7 +25,6 @@ import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeCheckBox
 import cz.mendelu.pef.thoughtsreader.ui.elements.PlaceholderScreenContent
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.MapScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
-import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 
 @Destination
 @Composable
@@ -101,7 +100,7 @@ fun PlacesScreenContent(
 
         LazyColumn(
             modifier = Modifier
-                .padding(halfMargin()),
+                .padding(basicMargin()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item {
@@ -114,7 +113,7 @@ fun PlacesScreenContent(
                     OrangeCheckBox(actions.removeDashesFromText(it), actions)
                 }
 
-                Spacer(modifier = Modifier.padding(halfMargin()))
+                Spacer(modifier = Modifier.padding(basicMargin()))
 
                 // tlacitko Zobrazit v mape
                 OrangeButton(

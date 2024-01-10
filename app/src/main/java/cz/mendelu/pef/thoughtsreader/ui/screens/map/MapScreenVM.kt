@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.ui.screens
+package cz.mendelu.pef.thoughtsreader.ui.screens.map
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf

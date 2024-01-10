@@ -30,9 +30,7 @@ class InputObjectVM @Inject constructor(private val repository: IThoughtsReaderR
                     data = it,
                     errors = null
                 )
-
             }
         }
     }
-
 }

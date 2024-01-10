@@ -267,19 +267,7 @@ class CameraXLivePreviewActivity(
 
     companion object {
         private const val TAG = "CameraXLivePreview"
-        //smazat 36
     }
-
-//    override fun imageFound(text: Text) {
-//        //step 35
-//        text.textBlocks.forEach {
-//            if (it.text.contains("kotlin")) {
-//                // stopnuti framovani
-//                onPause()
-//                Toast.makeText(this, "Vyhodit studenta", Toast.LENGTH_SHORT).show()
-//            }
-//        }
-//    }
 
     override fun imageFound(labels: List<ImageLabel>) {
 //        graphicOverlay?.add(LabelGraphic(graphicOverlay!!, labels))
@@ -294,7 +282,7 @@ class CameraXLivePreviewActivity(
     }
 
     override fun onFailure(exception: Exception) {
-        // todo
+        // to do
 //        navigator.navigate(CannotRecognizeObjectScreenDestination(exception))
     }
 

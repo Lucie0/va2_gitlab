@@ -1,6 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.ui.screens
-
-import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesScreenUIState
+package cz.mendelu.pef.thoughtsreader.ui.screens.map
 
 sealed class MapScreenUIState {
     object Init: MapScreenUIState()

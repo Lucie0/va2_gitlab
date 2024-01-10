@@ -1,18 +1,15 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootNavGraph
+import androidx.compose.ui.Modifier
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
-import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
-import cz.mendelu.pef.thoughtsreader.ui.theme.smallMargin
+import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 
 //@Destination(start = true)
 //@RootNavGraph(start = true)
@@ -23,7 +20,7 @@ fun TryScreen(){
         topBarText = "MainScreen",
     ) {
         TryScreenContent(
-            paddingValues = PaddingValues(halfMargin())
+            paddingValues = PaddingValues(basicMargin())
         )
     }
 }

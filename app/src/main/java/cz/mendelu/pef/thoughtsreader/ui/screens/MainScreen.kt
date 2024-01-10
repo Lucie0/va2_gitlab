@@ -28,7 +28,6 @@ import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InputObjectScreenDe
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
-import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 
 @RootNavGraph(start = true)
 @Destination(start = true)
@@ -53,7 +52,7 @@ fun MainScreen(
         topBarText = "Thoughts Reader",
     ) {
         MainScreenContent(
-            paddingValues = PaddingValues(halfMargin()),
+            paddingValues = PaddingValues(basicMargin()),
             navigator = navigator
         )
     }
@@ -133,7 +132,7 @@ fun PreviewMainScreen() {
         topBarText = "Thoughts Reader",
     ) {
         MainScreenContent(
-            paddingValues = PaddingValues(halfMargin()),
+            paddingValues = PaddingValues(basicMargin()),
             navigator = null
         )
     }
