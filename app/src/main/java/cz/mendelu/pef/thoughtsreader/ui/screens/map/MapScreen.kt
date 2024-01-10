@@ -152,7 +152,7 @@ fun MapScreenContent(
                             algorithm = GridBasedAlgorithm()
                             renderer = clusterRenderer
                             renderer?.setOnClusterItemClickListener {
-                                // navigace do detailscreeny
+                                // todo ? navigace do detailscreeny?
 //                                navigator.navigate(DetailScreenDestination)
                                 true
                             }

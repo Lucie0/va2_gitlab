@@ -1,13 +1,10 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.inputObject
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -26,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
@@ -38,8 +34,6 @@ import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestina
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
-
-// rucni zadani
 
 @Destination
 @Composable
@@ -81,6 +75,8 @@ fun InputObjectScreenContent(
 //    val options = listOf("Option 1", "Option 2", "Option 3", "Option 4", "Option 5") // spoustu policek to zvladne -- scrolluje
     var expanded by remember { mutableStateOf(false) }
     var selectedOptionText by remember { mutableStateOf("") }
+
+    // todo loading pri nacitani z DB?
 
     Column(
         modifier = Modifier
@@ -156,30 +152,5 @@ fun InputObjectScreenContent(
                 navigator.navigate(PlacesScreenDestination(selectedOptionText))
             }
         }
-    }
-
-}
-
-
-@Composable
-fun OutlinedTextFieldBackground(
-    color: Color,
-    content: @Composable () -> Unit
-) {
-    // This box just wraps the background and the OutlinedTextField
-    Box {
-        // This box works as background
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .padding(top = 8.dp) // adding some space to the label
-                .background(
-                    color,
-                    // rounded corner to match with the OutlinedTextField
-                    shape = RoundedCornerShape(4.dp)
-                )
-        )
-        // OutlineTextField will be the content...
-        content()
     }
 }
