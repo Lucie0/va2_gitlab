@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
@@ -27,6 +26,7 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.noneMargin
 @Composable
 fun BaseScreen(
     topBarText: String?,
+    bottomBar: @Composable () -> Unit = {},
     onBackClick: (() -> Unit)? = null,
     showSidePadding: Boolean = true,
     drawFullScreenContent: Boolean = false,
@@ -79,7 +79,8 @@ fun BaseScreen(
                     containerColor = getTintColor(),
                 )
             )
-        }
+        },
+        bottomBar = bottomBar
     ) {
         if (placeholderScreenContent != null) {
             PlaceHolderScreen(

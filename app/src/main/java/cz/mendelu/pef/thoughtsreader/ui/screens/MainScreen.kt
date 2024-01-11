@@ -23,7 +23,7 @@ import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.CannotRecognizeObjectScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InfoScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InputObjectScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
@@ -95,8 +95,9 @@ fun MainScreenContent(
             navigator!!.navigate(InputObjectScreenDestination())
         }
         // tlacitko Info
-        OrangeButton(text = "CannotRecognizeObject Info", ) {
-            navigator!!.navigate(CannotRecognizeObjectScreenDestination(Exception("MyException")))
+        OrangeButton(text = "Info", ) {
+            navigator!!.navigate(InfoScreenDestination())
+//            navigator!!.navigate(CannotRecognizeObjectScreenDestination(Exception("MyException")))
         }
 
         // ------------- testovaci

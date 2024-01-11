@@ -98,7 +98,7 @@ fun ObjectIdentifiedScreenContent(
     ) {
 
         if ((label == null) or (label == "")) {
-            Text("Vyfoťte objekt, který chcete identifikovat:", style = MaterialTheme.typography.titleMedium)
+            Text("K identifikaci objektu klikněte na tlačítko:", style = MaterialTheme.typography.titleMedium)
 
             Spacer(modifier = Modifier.padding(basicMargin()))
 
@@ -123,7 +123,7 @@ fun ObjectIdentifiedScreenContent(
 
             //label "Objekt identifikován jako"
             Text(
-                text = "Objekt byl identifikován ve více kategoriích, vyberte nejvhodnější:",
+                text = "Objekt byl identifikován ve více (${labels.size}) kategoriích, vyberte nejvhodnější:",
                 style = MaterialTheme.typography.titleMedium
             )
 
@@ -202,7 +202,7 @@ fun ObjectIdentifiedScreenContent(
 
                 // tlacitko Zkusit znovu
                 OrangeButton(
-                    text = "Zkusit znovu",
+                    text = "Znovu vyfotit",
                     icon = Icons.Rounded.RestartAlt
                 ) {
                     // navigace do kamery

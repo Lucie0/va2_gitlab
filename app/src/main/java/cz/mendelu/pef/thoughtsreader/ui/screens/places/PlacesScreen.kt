@@ -1,8 +1,10 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.places
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
@@ -51,7 +53,7 @@ fun PlacesScreen(
         apiUiState.value = it
     }
     viewModel.types.let {
-        println("*** aktualizace")
+//        println("*** aktualizace")
         types = it
     }
 
@@ -59,6 +61,23 @@ fun PlacesScreen(
         topBarText = "Places",
         onBackClick = {
             navigator.popBackStack()
+        },
+        bottomBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(basicMargin()),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                // tlacitko Zobrazit v mape
+                OrangeButton(
+                    text = "Zobrazit v mapě",
+                    enabled = viewModel.types.value.isNotEmpty()
+                ) {
+                    navigator.navigate(MapScreenDestination(types = viewModel.getTypesInArrayList()))
+                    viewModel.emptyList()
+                }
+            }
         },
         drawFullScreenContent = true,
         showLoading = apiUiState.value.loading,
@@ -113,16 +132,9 @@ fun PlacesScreenContent(
                     OrangeCheckBox(actions.removeDashesFromText(it), actions)
                 }
 
-                Spacer(modifier = Modifier.padding(basicMargin()))
+//                Spacer(modifier = Modifier.padding(basicMargin()))
 
-                // tlacitko Zobrazit v mape
-                OrangeButton(
-                    text = "Zobrazit v mapě",
-                    enabled = actions.types.value.isNotEmpty()
-                ) {
-                    navigator.navigate(MapScreenDestination(types = actions.getTypesInArrayList()))
-                    actions.emptyList()
-                }
+
             }
         }
     }
