@@ -35,6 +35,8 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
 fun MainScreen(
     navigator: DestinationsNavigator
 ){
+//    LocationScreen()
+
     val viewModel = hiltViewModel<MainScreenVM>()
     viewModel.setEmptyLabels()
 
@@ -81,7 +83,7 @@ fun MainScreenContent(
             )
 
         // tlacitko Vyfotit objekt
-        OrangeButton(text = "Identifikace pomocí fotografie", ) {
+        OrangeButton(text = "Identifikace objektu pomocí fotografie", ) {
             //            var labels = listOf<ImageLabel>(ImageLabel("pok1",0.5f, 0),ImageLabel("pok2",0.5f, 0),ImageLabel("pok1",0.5f, 0))
             val labels = arrayListOf<Label>(Label(100, "chair"), Label(99, "musical instrument"))
             navigator!!.navigate(ObjectIdentifiedScreenDestination())//labels = labels))
@@ -91,7 +93,7 @@ fun MainScreenContent(
 //            navigator!!.navigate(InputObjectScreenDestination())
 //        }
         // tlacitko Rucne vyhledat
-        OrangeButton(text = "Identifikace pomocí výběru", ) {
+        OrangeButton(text = "Identifikace objektu pomocí výběru", ) {
             navigator!!.navigate(InputObjectScreenDestination())
         }
         // tlacitko Info

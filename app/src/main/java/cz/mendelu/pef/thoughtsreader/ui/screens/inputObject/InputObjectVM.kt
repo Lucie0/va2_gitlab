@@ -1,7 +1,12 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.inputObject
 
+import android.annotation.SuppressLint
+import android.os.Looper
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
 import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.database.IThoughtsReaderRepository
 import cz.mendelu.pef.thoughtsreader.model.Label
@@ -31,6 +36,26 @@ class InputObjectVM @Inject constructor(private val repository: IThoughtsReaderR
                     errors = null
                 )
             }
+        }
+    }
+
+
+    @SuppressLint("MissingPermission")
+    fun startLocationUpdates(
+        locationCallback: LocationCallback?,
+        fusedLocationClient: FusedLocationProviderClient?
+    ) {
+        locationCallback?.let {
+            val locationRequest = LocationRequest.create().apply {
+                interval = 10000
+                fastestInterval = 5000
+                priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+            }
+            fusedLocationClient?.requestLocationUpdates(
+                locationRequest,
+                it,
+                Looper.getMainLooper()
+            )
         }
     }
 }

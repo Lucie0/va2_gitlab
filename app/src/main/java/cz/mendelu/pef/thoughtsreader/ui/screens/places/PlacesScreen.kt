@@ -1,8 +1,8 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.places
 
-import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
 import android.content.pm.PackageManager
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -28,13 +28,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationCallback
-import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.model.Location
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
@@ -55,8 +51,6 @@ fun PlacesScreen(
     val viewModel = hiltViewModel<PlacesScreenVM>()
     viewModel.keyword = label
 
-
-
 //    val uiState: MutableState<UIState<MyResponse, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
     val apiUiState: MutableState<UIState<List<String>, PlacesErrors>> = rememberSaveable { mutableStateOf(UIState()) }
     var types: MutableState<List<String>> = rememberSaveable { mutableStateOf(listOf()) }
@@ -68,12 +62,31 @@ fun PlacesScreen(
 //        println("*** aktualizace")
         types = it
     }
+    // ---------- BEGIN NEW GPS ------------------------------------------------
+    val context = LocalContext.current
+    var currentLocation by remember { mutableStateOf(Location(null, null)) }
 
+    // Create a permission launcher
+    val requestPermissionLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.RequestPermission(),
+            onResult = { isGranted: Boolean ->
+                if (isGranted) {
+                    // Permission granted, update the location
+                    getCurrentLocation(context) { loc ->
+                        currentLocation = loc //"Latitude: $lat, Longitude: $long"
+                    }
+                }
+            })
+    // ---------- END NEW GPS ------------------------------------------------
+
+    // ---------- BEGIN GPS ------------------------------------------------
+    /*
     // permission for gps
     //gps
     var locationCallback: LocationCallback? = null
     var fusedLocationClient: FusedLocationProviderClient? = null
-    var locationRequired = false
+    var locationRequired = true
     //end gps
     val context = LocalContext.current
     val permissions = arrayOf(
@@ -117,16 +130,25 @@ fun PlacesScreen(
         launcherMultiplePermissions.launch(permissions)
     }
 
-    LaunchedEffect(label) {
-        viewModel.getResponse(
-            latitude = (if(currentLocation.lat != 0.0) currentLocation.lat else 49.1951)!!,
-            longitude = (if(currentLocation.lng != 0.0) currentLocation.lng else 16.6068)!!,
-            keyword = viewModel.keyword
-        )
-    }
-
     if (currentLocation.lat == 0.0) {
         Toast.makeText(context, "Čekání na GPS...", Toast.LENGTH_SHORT).show()
+    }
+*/
+    // ----------  END GPS ------------------------------------------------
+
+    LaunchedEffect(label) {
+        if (hasLocationPermission(context)) {
+            // Permission already granted, update the location
+            getCurrentLocation(context) { loc ->
+                currentLocation = loc//"Latitude: $lat, Longitude: $long"
+            }
+        }
+
+        viewModel.getResponse(
+            latitude = currentLocation.lat ?: 49.1951,
+            longitude = currentLocation.lng ?: 16.6068,
+            keyword = viewModel.keyword
+        )
     }
 
     BaseScreen(
@@ -144,13 +166,26 @@ fun PlacesScreen(
                 // tlacitko Zobrazit v mape
                 OrangeButton(
                     text = "Zobrazit v mapě",
-                    enabled = viewModel.types.value.isNotEmpty() && currentLocation.lat != 0.0
+                    enabled = viewModel.types.value.isNotEmpty()// todo && currentLocation.lat != null
                 ) {
-                    navigator.navigate(MapScreenDestination(
-                        types = viewModel.getTypesInArrayList(),
-                        currentLocation = currentLocation)
-                    )
-                    viewModel.emptyList()
+                    // GPS
+                    if (hasLocationPermission(context)) {
+                        // Permission already granted, update the location
+                        getCurrentLocation(context) { loc ->
+                            currentLocation = loc//"Latitude: $lat, Longitude: $long"
+                        }
+
+                        navigator.navigate(
+                            MapScreenDestination(
+                                types = viewModel.getTypesInArrayList(),
+                                currentLocation = currentLocation)
+                        )
+                        viewModel.emptyList()
+                    } else {
+                        // Request location permission
+                        requestPermissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    }
+                    // END GPS
                 }
             }
         },
@@ -193,8 +228,8 @@ fun PlacesScreenContent(
             .padding(basicMargin()),
     ) {
         Text("Choose type of place to show in map:", style = MaterialTheme.typography.titleMedium)
-//        Text(text = "Latitude : " + currentLocation.lat)
-//        Text(text = "Longitude : " + currentLocation.lng)
+        Text(text = "Latitude : " + currentLocation.lat)
+        Text(text = "Longitude : " + currentLocation.lng)
 
         LazyColumn(
             modifier = Modifier
@@ -237,3 +272,27 @@ fun PlacesScreenContent(
 //        )
 //    }
 //}
+
+private fun hasLocationPermission(context: Context): Boolean {
+    return ContextCompat.checkSelfPermission(
+        context,
+        android.Manifest.permission.ACCESS_FINE_LOCATION
+    ) == PackageManager.PERMISSION_GRANTED
+}
+
+@SuppressLint("MissingPermission")
+private fun getCurrentLocation(context: Context, callback: (Location) -> Unit) {
+    val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
+    fusedLocationClient.lastLocation
+        .addOnSuccessListener { location ->
+            if (location != null) {
+                val lat = location.latitude
+                val lng = location.longitude
+                callback(Location(lat, lng))
+            }
+        }
+        .addOnFailureListener { exception ->
+            // Handle location retrieval failure
+            exception.printStackTrace()
+        }
+}

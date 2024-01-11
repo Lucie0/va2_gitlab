@@ -1,15 +1,12 @@
 package cz.mendelu.pef.thoughtsreader
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationCallback
-import com.google.android.gms.location.LocationRequest
+import androidx.compose.runtime.*
+import com.google.android.gms.location.*
 import com.ramcosta.composedestinations.DestinationsNavHost
 import cz.mendelu.pef.thoughtsreader.ui.screens.NavGraphs
 import cz.mendelu.pef.thoughtsreader.ui.theme.ThoughtsReaderTheme
@@ -24,7 +21,7 @@ class MainActivity : ComponentActivity() {
     //gps
     private var locationCallback: LocationCallback? = null
     private var fusedLocationClient: FusedLocationProviderClient? = null
-    private var locationRequired = false
+    private var locationRequired = true
     //end gps
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,23 +29,24 @@ class MainActivity : ComponentActivity() {
         setContent {
             ThoughtsReaderTheme {
                 DestinationsNavHost(navGraph = NavGraphs.root)
+            }
 
-/*
+        /*
                 // A surface container using the 'background' color from the theme
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = getBackgroundColor()
-                ) {
+//                Surface(
+//                    modifier = Modifier.fillMaxSize(),
+//                    color = getBackgroundColor()
+//                ) {
                     val context = LocalContext.current
                     var currentLocation by remember {
-                        mutableStateOf(LocationDetails(0.toDouble(), 0.toDouble()))
+                        mutableStateOf(Location(0.toDouble(), 0.toDouble()))
                     }
                     fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
                     locationCallback = object : LocationCallback() {
                         override fun onLocationResult(p0: LocationResult) {
                             for (lo in p0.locations) {
                                 // Update UI with location data
-                                currentLocation = LocationDetails(lo.latitude, lo.longitude)
+                                currentLocation = Location(lo.latitude, lo.longitude)
                             }
                         }
                     }
@@ -66,17 +64,17 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
+//                    Column(
+//                        modifier = Modifier.fillMaxWidth(),
+//                        horizontalAlignment = Alignment.CenterHorizontally,
+//                        verticalArrangement = Arrangement.Center
+//                    ) {
                         val permissions = arrayOf(
-                            Manifest.permission.ACCESS_COARSE_LOCATION,
-                            Manifest.permission.ACCESS_FINE_LOCATION
+                            android.Manifest.permission.ACCESS_COARSE_LOCATION,
+                            android.Manifest.permission.ACCESS_FINE_LOCATION
                         )
-                        Button(onClick = {
-                            if (permissions.all {
+//                        Button(onClick = {
+                            if (permissions.all { it ->
                                     ContextCompat.checkSelfPermission(
                                         context,
                                         it
@@ -87,20 +85,21 @@ class MainActivity : ComponentActivity() {
                             } else {
                                 launcherMultiplePermissions.launch(permissions)
                             }
-                        }) {
-                            Text(text = "Get current location")
-                        }
+//                        }) {
+//                            Text(text = "Get current location")
+//                        }
 
-                        Text(text = "Latitude : " + currentLocation.latitude)
-                        Text(text = "Longitude : " + currentLocation.longitude)
-                    }
+//                        Text(text = "Latitude : " + currentLocation.lat)
+//                        Text(text = "Longitude : " + currentLocation.lng)
+//                    }
 
-                }
-                */
-            }
+//                }
+//                */
+
+
         }
     }
-
+/*
     @SuppressLint("MissingPermission")
     private fun startLocationUpdates() {
         locationCallback?.let {
@@ -116,6 +115,7 @@ class MainActivity : ComponentActivity() {
             )
         }
     }
+    */
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

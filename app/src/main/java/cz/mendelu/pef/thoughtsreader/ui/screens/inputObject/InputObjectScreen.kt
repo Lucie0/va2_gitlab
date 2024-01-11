@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
@@ -41,6 +40,60 @@ fun InputObjectScreen(
     viewModel.uiState.value.let {
         uiState.value = it
     }
+
+
+    //GPS
+/*
+    // permission for gps
+    //gps
+    var locationCallback: LocationCallback? = null
+    var fusedLocationClient: FusedLocationProviderClient? = null
+    var locationRequired = true
+    //end gps
+    val context = LocalContext.current
+    val permissions = arrayOf(
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION
+    )
+    var currentLocation by remember {
+        mutableStateOf(Location(0.toDouble(), 0.toDouble()))
+    }
+    fusedLocationClient = LocationServices.getFusedLocationProviderClient(context as MainActivity)
+    locationCallback = object : LocationCallback() {
+        override fun onLocationResult(p0: LocationResult) {
+            for (lo in p0.locations) {
+                // Update UI with location data
+                currentLocation = Location(lo.latitude, lo.longitude)
+            }
+        }
+    }
+    val launcherMultiplePermissions = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissionsMap ->
+        val areGranted = permissionsMap.values.reduce { acc, next -> acc && next }
+        if (areGranted) {
+            locationRequired = true
+            viewModel.startLocationUpdates(locationCallback, fusedLocationClient)
+            Toast.makeText(context, "Permission Granted", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(context, "Permission Denied", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    if (permissions.all {
+            ContextCompat.checkSelfPermission(
+                context,
+                it
+            ) == PackageManager.PERMISSION_GRANTED
+        }) {
+        // Get the location
+        viewModel.startLocationUpdates(locationCallback, fusedLocationClient)
+    } else {
+        launcherMultiplePermissions.launch(permissions)
+    }
+    //GPS
+
+ */
 
     BaseScreen(
         topBarText = "Input an Object",
@@ -106,16 +159,7 @@ fun InputObjectScreenContent(
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.padding(PaddingValues(basicMargin())))
-
-//            // tlacitko Pokracovat
-//            OrangeButton(
-//                text = "Pokračovat" + if(selectedOption != "") " ($selectedOption)" else "",
-//                enabled = selectedOption != ""
-//            ) {
-//                navigator.navigate(PlacesScreenDestination(selectedOption))
-//            }
+//            Spacer(modifier = Modifier.padding(PaddingValues(basicMargin())))
         }
     }
 }

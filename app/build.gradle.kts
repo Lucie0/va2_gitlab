@@ -165,5 +165,7 @@ dependencies {
 
     //registerforResult
     implementation("androidx.fragment:fragment-ktx:1.3.6")
-//    implementation("androidx")
+
+    // gps
+    implementation("com.google.accompanist:accompanist-permissions:0.25.0")
 }

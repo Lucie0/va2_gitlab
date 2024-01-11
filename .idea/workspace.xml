@@ -9,7 +9,7 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="bottombar, strings">
+    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="Waiting for gps stuff">
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/checksums.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/md5-checksums.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.0/checksums/sha1-checksums.bin" afterDir="false" />
@@ -22,11 +22,11 @@
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/MainActivity.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/map/MapScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/map/MapScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/inputObject/InputObjectScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/inputObject/InputObjectScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/inputObject/InputObjectVM.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/inputObject/InputObjectVM.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreenVM.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreenVM.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,11 +133,11 @@
       <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\assets\database" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\java\cz\mendelu\pef\thoughtsreader" />
+      <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\java\cz\mendelu\pef\thoughtsreader\" />
       <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\java\cz\mendelu\pef\thoughtsreader\ui\screens\objectIden" />
       <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\java\cz\mendelu\pef\thoughtsreader\ui\screens\map" />
       <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\java\cz\mendelu\pef\thoughtsreader\ui\screens\inputObject" />
-      <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\java\cz\mendelu\pef\thoughtsreader\ui\screens\camera" />
-      <recent name="C:\LUCINKA\MENDELU\5-semestr-ZS-2023-2024\VA2-Vyvoj-aplikaci-pro-Android-2\xpacako1_project\app\src\main\java\cz\mendelu\pef\thoughtsreader\ui\screens\places" />
     </key>
     <key name="MoveKotlinTopLevelDeclarationsDialog.RECENTS_KEY">
       <recent name="cz.mendelu.pef.thoughtsreader.ui.screens" />
@@ -485,7 +485,21 @@
       <option name="project" value="LOCAL" />
       <updated>1704973587972</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="mapscreen -- current location, mylocationBtn, showMyLocationBtn">
+      <created>1704976283291</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1704976283291</updated>
+    </task>
+    <task id="LOCAL-00038" summary="Waiting for gps stuff">
+      <created>1704977409813</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1704977409813</updated>
+    </task>
+    <option name="localTasksCounter" value="39" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -500,8 +514,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="title align to left" />
-    <MESSAGE value="barvy" />
     <MESSAGE value="component orangeButton" />
     <MESSAGE value="ikonky" />
     <MESSAGE value="color v checkboxu" />
@@ -525,6 +537,8 @@
     <MESSAGE value="Input screen -- from dropdown to radiobuttons" />
     <MESSAGE value="Input screen -- from dropdown to radiobuttons, bottombar" />
     <MESSAGE value="bottombar, strings" />
-    <option name="LAST_COMMIT_MESSAGE" value="bottombar, strings" />
+    <MESSAGE value="mapscreen -- current location, mylocationBtn, showMyLocationBtn" />
+    <MESSAGE value="Waiting for gps stuff" />
+    <option name="LAST_COMMIT_MESSAGE" value="Waiting for gps stuff" />
   </component>
 </project>

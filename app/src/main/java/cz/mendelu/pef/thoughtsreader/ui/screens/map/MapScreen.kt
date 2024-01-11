@@ -58,8 +58,8 @@ fun MapScreen(
             MapScreenUIState.Init -> {
 //                println(viewModel.fromArrayListToOneString())
                 viewModel.getResponse(
-                    latitude = (if(currentLocation.lat != 0.0) currentLocation.lat else 49.1951)!!,
-                    longitude = (if(currentLocation.lng != 0.0) currentLocation.lng else 16.6068)!!,
+                    latitude = currentLocation.lat ?: 49.1951,
+                    longitude = currentLocation.lng ?: 16.6068,
                     keyword = viewModel.fromArrayListToOneString())
             }
             MapScreenUIState.Success -> {
@@ -123,8 +123,8 @@ fun MapScreenContent(
     val cameraPositionState = rememberCameraPositionState {
         position = CameraPosition.fromLatLngZoom(
             LatLng(
-                (if (currentLocation.lat != 0.0) currentLocation.lat else 49.1951)!!,
-                (if (currentLocation.lng != 0.0) currentLocation.lng else 16.6068)!!
+                currentLocation.lat ?: 49.1951,
+                currentLocation.lng ?: 16.6068,
             ), 10f
         )
     }
