@@ -1,6 +1,11 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.objectIden
 
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import androidx.activity.compose.ManagedActivityResultLauncher
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,7 +33,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.MainActivity
@@ -43,6 +50,7 @@ import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 import cz.mendelu.pef.thoughtsreader.vision.CameraXLivePreviewActivity
 
+@OptIn(ExperimentalPermissionsApi::class)
 @Destination
 @Composable
 fun ObjectIdentifiedScreen(
@@ -58,6 +66,20 @@ fun ObjectIdentifiedScreen(
     viewModel.uiState.value.let {
         uiState.value = it
     }
+
+//    // CAMERA
+////    val cameraPermissionState = rememberPermissionState(Manifest.permission.CAMERA)
+//
+//    val launcher = rememberLauncherForActivityResult(
+//        ActivityResultContracts.RequestPermission()
+//    ) { isGranted ->
+//        if (isGranted) {
+//            // Open camera
+//        } else {
+//            // Show dialog
+//        }
+//    }
+//    // END CAMERA
 
     BaseScreen(
         topBarText = "Object Identification",
@@ -85,7 +107,7 @@ fun ObjectIdentifiedScreenContent(
     actions: ObjectIdentifiedScreenVM
 ) {
 
-    val context = LocalContext.current as MainActivity
+    val contextA = LocalContext.current as MainActivity
 //    Column(
 //        modifier = Modifier.padding(paddingValues)
 //    ) {
@@ -96,6 +118,20 @@ fun ObjectIdentifiedScreenContent(
         verticalArrangement = Arrangement.Center,
 //        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // CAMERA
+        val context = LocalContext.current
+
+        val permission = android.Manifest.permission.CAMERA
+        val launcher = rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { isGranted ->
+            if (isGranted) {
+                // Open camera
+            } else {
+                // Show dialog
+            }
+        }
+        // CAMERA
 
         if ((label == null) or (label == "")) {
             Text("K identifikaci objektu klikněte na tlačítko:", style = MaterialTheme.typography.titleMedium)
@@ -109,13 +145,17 @@ fun ObjectIdentifiedScreenContent(
             ) {
                 // tlacitko Camera
                 OrangeButton(text = "Vyfotit objekt") {
-                    // navigace do kamery
-                    context.startActivityForResult(
-                        Intent(
-                            context,
-                            CameraXLivePreviewActivity::class.java
-                        ), 200
-                    )
+
+                    if (checkAndRequestCameraPermission(context, permission, launcher)) {
+                        // navigace do kamery
+                        contextA.startActivityForResult(
+                            Intent(
+                                context,
+                                CameraXLivePreviewActivity::class.java
+                            ), 200
+                        )
+                    }
+
                 }
             }
         } else {
@@ -206,7 +246,7 @@ fun ObjectIdentifiedScreenContent(
                     icon = Icons.Rounded.RestartAlt
                 ) {
                     // navigace do kamery
-                    context.startActivityForResult(
+                    contextA.startActivityForResult(
                         Intent(
                             context,
                             CameraXLivePreviewActivity::class.java
@@ -215,5 +255,21 @@ fun ObjectIdentifiedScreenContent(
                 }
             }
         }
+    }
+}
+
+fun checkAndRequestCameraPermission(
+    context: Context,
+    permission: String,
+    launcher: ManagedActivityResultLauncher<String, Boolean>,
+) : Boolean {
+    val permissionCheckResult = ContextCompat.checkSelfPermission(context, permission)
+    return if (permissionCheckResult == PackageManager.PERMISSION_GRANTED) {
+        // Open camera because permission is already granted
+        true
+    } else {
+        // Request a permission
+        launcher.launch(permission)
+        false
     }
 }

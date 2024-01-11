@@ -228,8 +228,8 @@ fun PlacesScreenContent(
             .padding(basicMargin()),
     ) {
         Text("Choose type of place to show in map:", style = MaterialTheme.typography.titleMedium)
-        Text(text = "Latitude : " + currentLocation.lat)
-        Text(text = "Longitude : " + currentLocation.lng)
+//        Text(text = "Latitude : " + currentLocation.lat)
+//        Text(text = "Longitude : " + currentLocation.lng)
 
         LazyColumn(
             modifier = Modifier
@@ -237,18 +237,11 @@ fun PlacesScreenContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item {
-//                Text(
-//                    "Choose type of place to show in map",
-//                    style = MaterialTheme.typography.titleMedium
-//                )
                 // checkboxy
                 data?.forEach {
                     OrangeCheckBox(actions.removeDashesFromText(it), actions)
                 }
-
 //                Spacer(modifier = Modifier.padding(basicMargin()))
-
-
             }
         }
     }
