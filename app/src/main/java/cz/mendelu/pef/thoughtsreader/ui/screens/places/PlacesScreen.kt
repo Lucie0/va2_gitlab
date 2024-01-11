@@ -1,9 +1,7 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.places
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.pm.PackageManager
-import android.os.Looper
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,7 +30,6 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
-import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.ramcosta.composedestinations.annotation.Destination
@@ -101,7 +98,7 @@ fun PlacesScreen(
         val areGranted = permissionsMap.values.reduce { acc, next -> acc && next }
         if (areGranted) {
             locationRequired = true
-            startLocationUpdates(locationCallback, fusedLocationClient)
+            viewModel.startLocationUpdates(locationCallback, fusedLocationClient)
             Toast.makeText(context, "Permission Granted", Toast.LENGTH_SHORT).show()
         } else {
             Toast.makeText(context, "Permission Denied", Toast.LENGTH_SHORT).show()
@@ -115,7 +112,7 @@ fun PlacesScreen(
             ) == PackageManager.PERMISSION_GRANTED
         }) {
         // Get the location
-        startLocationUpdates(locationCallback, fusedLocationClient)
+        viewModel.startLocationUpdates(locationCallback, fusedLocationClient)
     } else {
         launcherMultiplePermissions.launch(permissions)
     }
@@ -128,6 +125,9 @@ fun PlacesScreen(
         )
     }
 
+    if (currentLocation.lat == 0.0) {
+        Toast.makeText(context, "Čekání na GPS...", Toast.LENGTH_SHORT).show()
+    }
 
     BaseScreen(
         topBarText = "Places",
@@ -144,9 +144,12 @@ fun PlacesScreen(
                 // tlacitko Zobrazit v mape
                 OrangeButton(
                     text = "Zobrazit v mapě",
-                    enabled = viewModel.types.value.isNotEmpty()
+                    enabled = viewModel.types.value.isNotEmpty() && currentLocation.lat != 0.0
                 ) {
-                    navigator.navigate(MapScreenDestination(types = viewModel.getTypesInArrayList(), currentLocation = currentLocation))
+                    navigator.navigate(MapScreenDestination(
+                        types = viewModel.getTypesInArrayList(),
+                        currentLocation = currentLocation)
+                    )
                     viewModel.emptyList()
                 }
             }
@@ -175,25 +178,6 @@ fun PlacesScreen(
     }
 }
 
-@SuppressLint("MissingPermission")
-fun startLocationUpdates(
-    locationCallback: LocationCallback?,
-    fusedLocationClient: FusedLocationProviderClient?
-) {
-    locationCallback?.let {
-        val locationRequest = LocationRequest.create().apply {
-            interval = 10000
-            fastestInterval = 5000
-            priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-        }
-        fusedLocationClient?.requestLocationUpdates(
-            locationRequest,
-            it,
-            Looper.getMainLooper()
-        )
-    }
-}
-
 @Composable
 fun PlacesScreenContent(
     paddingValues: PaddingValues,
@@ -209,9 +193,8 @@ fun PlacesScreenContent(
             .padding(basicMargin()),
     ) {
         Text("Choose type of place to show in map:", style = MaterialTheme.typography.titleMedium)
-        Text(text = "Latitude : " + currentLocation.lat)
-        Text(text = "Longitude : " + currentLocation.lng)
-
+//        Text(text = "Latitude : " + currentLocation.lat)
+//        Text(text = "Longitude : " + currentLocation.lng)
 
         LazyColumn(
             modifier = Modifier
@@ -235,3 +218,22 @@ fun PlacesScreenContent(
         }
     }
 }
+
+//@SuppressLint("MissingPermission")
+//fun startLocationUpdates(
+//    locationCallback: LocationCallback?,
+//    fusedLocationClient: FusedLocationProviderClient?
+//) {
+//    locationCallback?.let {
+//        val locationRequest = LocationRequest.create().apply {
+//            interval = 10000
+//            fastestInterval = 5000
+//            priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+//        }
+//        fusedLocationClient?.requestLocationUpdates(
+//            locationRequest,
+//            it,
+//            Looper.getMainLooper()
+//        )
+//    }
+//}

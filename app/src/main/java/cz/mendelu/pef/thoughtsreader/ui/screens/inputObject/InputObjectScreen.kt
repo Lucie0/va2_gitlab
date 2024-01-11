@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,8 +75,6 @@ fun InputObjectScreen(
     }
 }
 
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InputObjectScreenContent(
     paddingValues: PaddingValues,
@@ -86,9 +83,6 @@ fun InputObjectScreenContent(
     selectedOption: String,
     navigator: DestinationsNavigator
 ){
-
-
-
     Column(
         modifier = Modifier
             .padding(paddingValues)

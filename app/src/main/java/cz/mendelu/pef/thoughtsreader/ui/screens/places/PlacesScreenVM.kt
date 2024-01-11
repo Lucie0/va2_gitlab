@@ -1,7 +1,12 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.places
 
+import android.annotation.SuppressLint
+import com.google.android.gms.location.LocationRequest
+import android.os.Looper
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
@@ -26,7 +31,7 @@ class PlacesScreenVM @Inject constructor(
 //    var types = listOf<String>()
 
     init {
-        // todo a souradnice z mobilu
+        //  souradnice z mobilu
         // gettnuti kvuli typum napsanych u jednotlivych mist z API pro vygenerovani moznosti
 //        getResponse(49.1951, 16.6068, keyword) //"wetsuit"
     }
@@ -155,21 +160,24 @@ class PlacesScreenVM @Inject constructor(
         return types.value.isNotEmpty()
     }
 
-//    @SuppressLint("MissingPermission")
-//    fun startLocationUpdates() {
-//        locationCallback?.let {
-//            val locationRequest = LocationRequest.create().apply {
-//                interval = 10000
-//                fastestInterval = 5000
-//                priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-//            }
-//            fusedLocationClient?.requestLocationUpdates(
-//                locationRequest,
-//                it,
-//                Looper.getMainLooper()
-//            )
-//        }
-//    }
+    @SuppressLint("MissingPermission")
+    fun startLocationUpdates(
+        locationCallback: LocationCallback?,
+        fusedLocationClient: FusedLocationProviderClient?
+    ) {
+        locationCallback?.let {
+            val locationRequest = LocationRequest.create().apply {
+                interval = 10000
+                fastestInterval = 5000
+                priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+            }
+            fusedLocationClient?.requestLocationUpdates(
+                locationRequest,
+                it,
+                Looper.getMainLooper()
+            )
+        }
+    }
 
 
 }

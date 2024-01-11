@@ -56,9 +56,7 @@ fun MapScreen(
     viewModel.uiState.value.let {
         when(it){
             MapScreenUIState.Init -> {
-                // todo souradnice z mobilu
-//                println("* INIT")
-                println(viewModel.fromArrayListToOneString())
+//                println(viewModel.fromArrayListToOneString())
                 viewModel.getResponse(
                     latitude = (if(currentLocation.lat != 0.0) currentLocation.lat else 49.1951)!!,
                     longitude = (if(currentLocation.lng != 0.0) currentLocation.lng else 16.6068)!!,
@@ -114,6 +112,7 @@ fun MapScreenContent(
     val mapUiSettings by remember {
         mutableStateOf(
             MapUiSettings(
+                compassEnabled = true,
                 zoomControlsEnabled = false,
                 mapToolbarEnabled = false,
                 myLocationButtonEnabled = true
