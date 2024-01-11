@@ -1,28 +1,23 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.inputObject
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
@@ -30,10 +25,9 @@ import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
+import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeRadioButton
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
-import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
-import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 
 @Destination
 @Composable
@@ -42,6 +36,8 @@ fun InputObjectScreen(
 ){
     val viewModel = hiltViewModel<InputObjectVM>()
     val uiState: MutableState<UIState<List<Label>, InputObjectErrors>> = rememberSaveable { mutableStateOf(UIState()) }
+
+    val (selectedOption, onOptionSelected) = remember { mutableStateOf("") }
 
     viewModel.uiState.value.let {
         uiState.value = it
@@ -52,12 +48,30 @@ fun InputObjectScreen(
         onBackClick = {
             navigator.popBackStack()
         },
-        showLoading = uiState.value.loading
+        showLoading = uiState.value.loading,
+        bottomBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(basicMargin()),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                OrangeButton(
+                    text = "Pokračovat" + if (selectedOption != "") " ($selectedOption)" else "",
+                    enabled = selectedOption != ""
+                ) {
+                    navigator.navigate(PlacesScreenDestination(selectedOption))
+                }
+            }
+        }
+
     ) {
         InputObjectScreenContent(
             paddingValues = PaddingValues(basicMargin()),
             options = uiState.value.data,
-            navigator = navigator
+            navigator = navigator,
+            selectedOption = selectedOption,
+            onOptionSelected = onOptionSelected
         )
     }
 }
@@ -68,15 +82,12 @@ fun InputObjectScreen(
 fun InputObjectScreenContent(
     paddingValues: PaddingValues,
     options: List<Label>?,
+    onOptionSelected: (String) -> Unit,
+    selectedOption: String,
     navigator: DestinationsNavigator
 ){
-    // select box (dropdown menu) kategorie
 
-//    val options = listOf("Option 1", "Option 2", "Option 3", "Option 4", "Option 5") // spoustu policek to zvladne -- scrolluje
-    var expanded by remember { mutableStateOf(false) }
-    var selectedOptionText by remember { mutableStateOf("") }
 
-    // todo loading pri nacitani z DB?
 
     Column(
         modifier = Modifier
@@ -92,65 +103,25 @@ fun InputObjectScreenContent(
                 .fillMaxWidth(),
             horizontalAlignment =  Alignment.CenterHorizontally
         ) {
-            ExposedDropdownMenuBox(
-                expanded = expanded,
-                onExpandedChange = {
-                    expanded = !expanded
-                }
-            ) {
-                TextField(
-                    readOnly = true,
-                    value = selectedOptionText,
-                    placeholder = { Text("Choose category") },
-                    onValueChange = { },
-                    label = { Text("Category") },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(
-                            expanded = expanded,
-                        )
-                    },
-                    colors = ExposedDropdownMenuDefaults.textFieldColors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedIndicatorColor = getTintColor(),
-                        focusedIndicatorColor = basicTextColor(),
-                        focusedLabelColor = getTintColor(),
-                        unfocusedLabelColor = basicTextColor(),
-                        focusedTrailingIconColor = basicTextColor(),
-                        unfocusedTrailingIconColor = basicTextColor(),
-                    ),
-                    modifier = Modifier.menuAnchor(),
-                )
-                ExposedDropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = {
-                        expanded = false
-                    },
-                ) {
-                    options?.forEach { opt ->
-                        DropdownMenuItem(
-                            text = {
-                                Text(text = opt.name ?: "no name")
-                            },
-                            onClick = {
-                                selectedOptionText = opt.name ?: "no name"
-                                expanded = false
-                            },
-                            colors = MenuDefaults.itemColors(getTintColor()) // barva options
-                        )
-                    }
+            Column(Modifier.selectableGroup()) {
+                options?.forEach {
+                    OrangeRadioButton(
+                        text = it.name,
+                        onOptionSelected = onOptionSelected,
+                        selectedOption = selectedOption
+                    )
                 }
             }
-
-            // text (vybrano)
-            // chip -- kategorie, co vybrano
 
             Spacer(modifier = Modifier.padding(PaddingValues(basicMargin())))
 
-            // tlacitko Pokracovat
-            OrangeButton(text = "Pokračovat") {
-                navigator.navigate(PlacesScreenDestination(selectedOptionText))
-            }
+//            // tlacitko Pokracovat
+//            OrangeButton(
+//                text = "Pokračovat" + if(selectedOption != "") " ($selectedOption)" else "",
+//                enabled = selectedOption != ""
+//            ) {
+//                navigator.navigate(PlacesScreenDestination(selectedOption))
+//            }
         }
     }
 }
