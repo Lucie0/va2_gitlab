@@ -26,12 +26,14 @@ import com.google.maps.android.clustering.algo.GridBasedAlgorithm
 import com.google.maps.android.clustering.view.ClusterRenderer
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapEffect
+import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.MapsComposeExperimentalApi
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.map.CustomMapRenderer
+import cz.mendelu.pef.thoughtsreader.model.Location
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
 import cz.mendelu.pef.thoughtsreader.model.Place
 import cz.mendelu.pef.thoughtsreader.model.UIState
@@ -42,6 +44,7 @@ import cz.mendelu.pef.thoughtsreader.ui.elements.PlaceholderScreenContent
 @Composable
 fun MapScreen(
     types: ArrayList<String>,
+    currentLocation: Location,
     navigator: DestinationsNavigator
 ) {
 
@@ -56,7 +59,10 @@ fun MapScreen(
                 // todo souradnice z mobilu
 //                println("* INIT")
                 println(viewModel.fromArrayListToOneString())
-                viewModel.getResponse(49.1951, 16.6068, viewModel.fromArrayListToOneString())
+                viewModel.getResponse(
+                    latitude = (if(currentLocation.lat != 0.0) currentLocation.lat else 49.1951)!!,
+                    longitude = (if(currentLocation.lng != 0.0) currentLocation.lng else 16.6068)!!,
+                    keyword = viewModel.fromArrayListToOneString())
             }
             MapScreenUIState.Success -> {
                 viewModel.uiState.value = MapScreenUIState.Default
@@ -90,7 +96,8 @@ fun MapScreen(
         MapScreenContent(
             paddingValues = it,
             navigator = navigator,
-            mapData = viewModel.convertFromMyResponseToPlace(apiUiState.value.data!!)
+            mapData = viewModel.convertFromMyResponseToPlace(apiUiState.value.data!!),
+            currentLocation = currentLocation
         )
     }
 }
@@ -100,20 +107,27 @@ fun MapScreen(
 fun MapScreenContent(
     paddingValues: PaddingValues,
     navigator: DestinationsNavigator,
-    mapData: MutableList<Place>
+    mapData: MutableList<Place>,
+    currentLocation: Location
 ) {
     // map
     val mapUiSettings by remember {
         mutableStateOf(
             MapUiSettings(
                 zoomControlsEnabled = false,
-                mapToolbarEnabled = false
+                mapToolbarEnabled = false,
+                myLocationButtonEnabled = true
             )
         )
     }
 
     val cameraPositionState = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom(LatLng(49.1951, 16.6068,), 10f)
+        position = CameraPosition.fromLatLngZoom(
+            LatLng(
+                (if (currentLocation.lat != 0.0) currentLocation.lat else 49.1951)!!,
+                (if (currentLocation.lng != 0.0) currentLocation.lng else 16.6068)!!
+            ), 10f
+        )
     }
 
     val context = LocalContext.current
@@ -131,7 +145,8 @@ fun MapScreenContent(
         GoogleMap(
             modifier = Modifier.fillMaxHeight(),
             uiSettings = mapUiSettings,
-            cameraPositionState = cameraPositionState
+            cameraPositionState = cameraPositionState,
+            properties = MapProperties(isMyLocationEnabled = true)
         ) {
 
             if (mapData.isNotEmpty()) {

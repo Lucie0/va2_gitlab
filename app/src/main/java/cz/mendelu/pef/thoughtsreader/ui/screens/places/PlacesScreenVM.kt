@@ -155,6 +155,21 @@ class PlacesScreenVM @Inject constructor(
         return types.value.isNotEmpty()
     }
 
+//    @SuppressLint("MissingPermission")
+//    fun startLocationUpdates() {
+//        locationCallback?.let {
+//            val locationRequest = LocationRequest.create().apply {
+//                interval = 10000
+//                fastestInterval = 5000
+//                priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+//            }
+//            fusedLocationClient?.requestLocationUpdates(
+//                locationRequest,
+//                it,
+//                Looper.getMainLooper()
+//            )
+//        }
+//    }
 
 
 }
