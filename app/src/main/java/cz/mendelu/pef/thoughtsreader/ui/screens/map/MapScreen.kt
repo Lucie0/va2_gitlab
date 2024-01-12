@@ -32,6 +32,7 @@ import com.google.maps.android.compose.MapsComposeExperimentalApi
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.map.CustomMapRenderer
 import cz.mendelu.pef.thoughtsreader.model.Location
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
@@ -78,7 +79,7 @@ fun MapScreen(
     }
 
     BaseScreen(
-        topBarText = "Map", //+ "${apiUiState.value.data?.results?.size}"
+        topBarText = stringResource(R.string.Map_title), //+ "${apiUiState.value.data?.results?.size}"
         onBackClick = {
             navigator.popBackStack()
         },
@@ -183,10 +184,12 @@ fun MapScreenContent(
 
 
             } else {
+                val toastText = stringResource(R.string.Map_places_not_found)
+
                 LaunchedEffect(1) {
                     Toast.makeText(
                         context,
-                        "Nenalezena žádná místa",
+                        toastText,
                         Toast.LENGTH_SHORT
                     ).show()
                 }

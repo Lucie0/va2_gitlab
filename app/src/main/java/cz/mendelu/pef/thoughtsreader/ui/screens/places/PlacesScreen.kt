@@ -31,6 +31,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.location.LocationServices
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Location
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
@@ -152,7 +153,7 @@ fun PlacesScreen(
     }
 
     BaseScreen(
-        topBarText = "Places",
+        topBarText = stringResource(R.string.Places_title),
         onBackClick = {
             navigator.popBackStack()
         },
@@ -165,7 +166,7 @@ fun PlacesScreen(
             ) {
                 // tlacitko Zobrazit v mape
                 OrangeButton(
-                    text = "Zobrazit v mapě",
+                    text = stringResource(R.string.Places_show_in_map),
                     enabled = viewModel.types.value.isNotEmpty()// todo && currentLocation.lat != null
                 ) {
                     // GPS
@@ -198,7 +199,7 @@ fun PlacesScreen(
         } else if (apiUiState.value.data?.isEmpty() == true) {
             PlaceholderScreenContent(
                 image = null,
-                text = "Nenalezeny žádné výsledky, vyberte jinou kategorii."
+                text = stringResource(R.string.Places_results_not_found_choose_another_category)
             )
         } else null
 
@@ -227,7 +228,7 @@ fun PlacesScreenContent(
             .padding(paddingValues)
             .padding(basicMargin()),
     ) {
-        Text("Choose type of place to show in map:", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.Places_choose_type_of_place), style = MaterialTheme.typography.titleMedium)
 //        Text(text = "Latitude : " + currentLocation.lat)
 //        Text(text = "Longitude : " + currentLocation.lng)
 

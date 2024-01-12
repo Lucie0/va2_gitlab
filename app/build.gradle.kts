@@ -44,6 +44,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.4.4"
@@ -168,4 +169,8 @@ dependencies {
 
     // gps
     implementation("com.google.accompanist:accompanist-permissions:0.25.0")
+
+    // Hilt testing
+    androidTestImplementation("com.google.dagger:hilt-android-testing:2.44")
+    kaptAndroidTest("com.google.dagger:hilt-android-compiler:2.44")
 }

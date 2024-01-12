@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Čtečka myšlenek</string>
+
+    <string name="failed_to_load_the_list">Nepodařilo se načíst seznam</string>
+    <string name="no_internet_connection">Zařízení není připojeno k internetu</string>
+    <string name="unknown_error">Neznámá chyba</string>
+
+    <string name="BTN_continue">Pokračovat</string>
+    <string name="I_version">Verze</string>
+
+    <string name="IanO_title">Zadat objekt</string>
+    <string name="IanO_choose_category_of_object">Vyberte kategorii objektu:</string>
+
+    <string name="Map_places_not_found">Nenalezena žádná místa</string>
+    <string name="Map_title">Mapa</string>
+
+    <string name="OId_to_identification_click_on_button">K identifikaci objektu klikněte na tlačítko:</string>
+    <string name="OId_capture_an_object">Vyfotit objekt</string>
+    <string name="OId_object_identified_in_more_categories">Objekt byl identifikován ve více (%1$s) kategoriích, vyberte nejvhodnější:</string>
+    <string name="OId_choose_category">Vybrat kategorii</string>
+    <string name="OId_category">Kategorie</string>
+    <string name="OId_capture_again">Znovu vyfotit</string>
+    <string name="OId_title">Identifikace objektu</string>
+
+    <string name="Places_title">Místa</string>
+    <string name="Places_show_in_map">Zobrazit v mapě</string>
+    <string name="Places_results_not_found_choose_another_category">Nenalezeny žádné výsledky, vyberte jinou kategorii.</string>
+    <string name="Places_choose_type_of_place">Vyberte typ místa, které chcete zobrazit v mapě:</string>
+
+    <string name="M_identification_photo">Identifikace objektu pomocí fotografie</string>
+    <string name="M_identification_choose">Identifikace objektu pomocí výběru</string>
+    <string name="M_info">Info</string>
+</resources>

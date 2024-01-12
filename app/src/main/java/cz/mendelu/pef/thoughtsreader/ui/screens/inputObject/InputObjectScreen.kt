@@ -16,9 +16,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
@@ -96,7 +98,7 @@ fun InputObjectScreen(
  */
 
     BaseScreen(
-        topBarText = "Input an Object",
+        topBarText = stringResource(R.string.IanO_title),
         onBackClick = {
             navigator.popBackStack()
         },
@@ -109,7 +111,7 @@ fun InputObjectScreen(
                 horizontalArrangement = Arrangement.Center
             ) {
                 OrangeButton(
-                    text = "Pokračovat" + if (selectedOption != "") " ($selectedOption)" else "",
+                    text = stringResource(R.string.BTN_continue) + if (selectedOption != "") " ($selectedOption)" else "",
                     enabled = selectedOption != ""
                 ) {
                     navigator.navigate(PlacesScreenDestination(selectedOption))
@@ -143,7 +145,10 @@ fun InputObjectScreenContent(
 //        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
 
-        Text("Choose category of object:", style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.IanO_choose_category_of_object),
+            style = MaterialTheme.typography.titleMedium
+        )
 
         Column(
             modifier = Modifier

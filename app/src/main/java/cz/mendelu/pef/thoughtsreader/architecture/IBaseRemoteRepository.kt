@@ -21,6 +21,9 @@ interface IBaseRemoteRepository {
                         )
                     )
                 }
+            } else if (call.code() == NO_INTERNET_CONNECTION_CODE) {
+                return CommunicationResult.ConnectionError()
+
             } else {
                 return CommunicationResult.Error(CommunicationError(call.code(), call.errorBody().toString()))
             }

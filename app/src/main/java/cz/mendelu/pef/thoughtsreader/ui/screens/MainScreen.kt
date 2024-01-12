@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
@@ -20,7 +21,6 @@ import com.ramcosta.composedestinations.annotation.RootNavGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
-import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InfoScreenDestination
@@ -83,9 +83,9 @@ fun MainScreenContent(
             )
 
         // tlacitko Vyfotit objekt
-        OrangeButton(text = "Identifikace objektu pomocí fotografie", ) {
+        OrangeButton(text = stringResource(R.string.M_identification_photo)) {
             //            var labels = listOf<ImageLabel>(ImageLabel("pok1",0.5f, 0),ImageLabel("pok2",0.5f, 0),ImageLabel("pok1",0.5f, 0))
-            val labels = arrayListOf<Label>(Label(100, "chair"), Label(99, "musical instrument"))
+//            val labels = arrayListOf<Label>(Label(100, "chair"), Label(99, "musical instrument"))
             navigator!!.navigate(ObjectIdentifiedScreenDestination())//labels = labels))
         }
 
@@ -93,11 +93,11 @@ fun MainScreenContent(
 //            navigator!!.navigate(InputObjectScreenDestination())
 //        }
         // tlacitko Rucne vyhledat
-        OrangeButton(text = "Identifikace objektu pomocí výběru", ) {
+        OrangeButton(text = stringResource(R.string.M_identification_choose)) {
             navigator!!.navigate(InputObjectScreenDestination())
         }
         // tlacitko Info
-        OrangeButton(text = "Info", ) {
+        OrangeButton(text = stringResource(R.string.M_info)) {
             navigator!!.navigate(InfoScreenDestination())
 //            navigator!!.navigate(CannotRecognizeObjectScreenDestination(Exception("MyException")))
         }

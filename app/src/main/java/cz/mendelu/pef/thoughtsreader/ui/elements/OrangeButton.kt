@@ -2,11 +2,8 @@ package cz.mendelu.pef.thoughtsreader.ui.elements
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.ShoppingCart
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -41,6 +38,7 @@ fun OrangeButton(
                 modifier = Modifier.size(18.dp)
             )
             // todo PETR: mezera mezi iconou a textem 8.dp
+            Spacer(Modifier.width(8.dp))
         }
         Text(text)
     }

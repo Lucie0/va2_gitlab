@@ -33,12 +33,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.MainActivity
+import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.UIState
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
@@ -82,7 +84,7 @@ fun ObjectIdentifiedScreen(
 //    // END CAMERA
 
     BaseScreen(
-        topBarText = "Object Identification",
+        topBarText = stringResource(R.string.OId_title),
         onBackClick = {
             navigator.popBackStack()
         }
@@ -134,7 +136,10 @@ fun ObjectIdentifiedScreenContent(
         // CAMERA
 
         if ((label == null) or (label == "")) {
-            Text("K identifikaci objektu klikněte na tlačítko:", style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.OId_to_identification_click_on_button),
+                style = MaterialTheme.typography.titleMedium
+            )
 
             Spacer(modifier = Modifier.padding(basicMargin()))
 
@@ -144,7 +149,7 @@ fun ObjectIdentifiedScreenContent(
                 horizontalAlignment =  Alignment.CenterHorizontally
             ) {
                 // tlacitko Camera
-                OrangeButton(text = "Vyfotit objekt") {
+                OrangeButton(text = stringResource(R.string.OId_capture_an_object)) {
 
                     if (checkAndRequestCameraPermission(context, permission, launcher)) {
                         // navigace do kamery
@@ -163,7 +168,10 @@ fun ObjectIdentifiedScreenContent(
 
             //label "Objekt identifikován jako"
             Text(
-                text = "Objekt byl identifikován ve více (${labels.size}) kategoriích, vyberte nejvhodnější:",
+                text = stringResource(
+                    R.string.OId_object_identified_in_more_categories,
+                    labels.size
+                ),
                 style = MaterialTheme.typography.titleMedium
             )
 
@@ -186,9 +194,9 @@ fun ObjectIdentifiedScreenContent(
                     TextField(
                         readOnly = true,
                         value = selectedOptionText,
-                        placeholder = { Text("Choose category") },
+                        placeholder = { Text(stringResource(R.string.OId_choose_category)) },
                         onValueChange = { },
-                        label = { Text("Category") },
+                        label = { Text(stringResource(R.string.OId_category)) },
                         trailingIcon = {
                             ExposedDropdownMenuDefaults.TrailingIcon(
                                 expanded = expanded,
@@ -233,7 +241,7 @@ fun ObjectIdentifiedScreenContent(
 
                 // tlacitko Pokracovat
                 OrangeButton(
-                    text = "Pokračovat",
+                    text = stringResource(id = R.string.BTN_continue),
                     enabled = selectedOptionText != ""
                 ) {
                     // predavat //ne arraylist nebo\\ jen jednu polozku, kterou si uivate vybere?
@@ -242,7 +250,7 @@ fun ObjectIdentifiedScreenContent(
 
                 // tlacitko Zkusit znovu
                 OrangeButton(
-                    text = "Znovu vyfotit",
+                    text = stringResource(R.string.OId_capture_again),
                     icon = Icons.Rounded.RestartAlt
                 ) {
                     // navigace do kamery

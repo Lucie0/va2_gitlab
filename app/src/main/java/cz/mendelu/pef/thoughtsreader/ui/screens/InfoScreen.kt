@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import cz.mendelu.pef.thoughtsreader.BuildConfig
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
@@ -35,8 +36,8 @@ fun InfoScreenContent(
     navigator: DestinationsNavigator
 ) {
     ListItem(
-        headlineContent = { Text(stringResource(R.string.I_version))},
-        supportingContent = { Text("1.0")},
+        headlineContent = { Text(stringResource(R.string.I_version)) },
+        supportingContent = { Text(BuildConfig.VERSION_NAME) },
         colors = ListItemDefaults.colors(getBackgroundColor())
     )
 //    Divider()

@@ -6,10 +6,35 @@
     <string name="pref_key_front_camera_picture_size" translatable="false">fcpts</string>
     <string name="pref_key_info_hide" translatable="false">ih</string>
 
-    <string name="failed_to_load_the_list">Failed to load the list</string>
-    <string name="no_internet_connection">No internet connection</string>
-    <string name="unknown_error">Unknown error</string>
+    <string name="failed_to_load_the_list">Failed to Load the List</string>
+    <string name="no_internet_connection">No Internet Connection</string>
+    <string name="unknown_error">Unknown Error</string>
+
+    <string name="BTN_continue">Continue</string>
 
     <string name="I_version">Version</string>
+
+    <string name="IanO_title">Input an Object</string>
+    <string name="IanO_choose_category_of_object">Choose category of object:</string>
+
+    <string name="Map_places_not_found">No places found</string>
+    <string name="Map_title">Map</string>
+
+    <string name="OId_to_identification_click_on_button">Click the button to identify the object:</string>
+    <string name="OId_capture_an_object">Take a picture of the object</string>
+    <string name="OId_object_identified_in_more_categories">The object was identified in multiple (%1$s) categories, select the most appropriate one:</string>
+    <string name="OId_choose_category">Choose category</string>
+    <string name="OId_category">Category</string>
+    <string name="OId_capture_again">Take a picture again</string>
+    <string name="OId_title">Object Identification</string>
+
+    <string name="Places_title">Places</string>
+    <string name="Places_show_in_map">Show in map</string>
+    <string name="Places_results_not_found_choose_another_category">No results found, please select another category.</string>
+    <string name="Places_choose_type_of_place">Choose type of place to show in map:</string>
+
+    <string name="M_identification_photo">Object identification via camera</string>
+    <string name="M_identification_choose">Object identification via selection</string>
+    <string name="M_info">Info</string>
 
 </resources>
