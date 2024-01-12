@@ -9,21 +9,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="fixed asking for user permission to camera">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/architecture/NetworkInterceptor.kt" afterDir="false" />
+    <list default="true" id="ebe00824-e50b-48e7-970a-cb3e1553db26" name="Changes" comment="NetworkInterCeptor, strings">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/architecture/IBaseRemoteRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/architecture/IBaseRemoteRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/di/api/RetrofitModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/di/api/RetrofitModule.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/elements/OrangeButton.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/elements/OrangeButton.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/InfoScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/InfoScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/MainScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/camera/CameraScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/camera/CameraScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/inputObject/InputObjectScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/inputObject/InputObjectScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/map/MapScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/map/MapScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/objectIden/ObjectIdentifiedScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/objectIden/ObjectIdentifiedScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/ui/screens/places/PlacesScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/di/localdb/DataStoreModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/cz/mendelu/pef/thoughtsreader/di/localdb/DataStoreModule.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,6 +68,7 @@
       <list>
         <option value="resourceFile" />
         <option value="Kotlin File" />
+        <option value="valueResourceFile" />
       </list>
     </option>
   </component>
@@ -510,7 +500,21 @@
       <option name="project" value="LOCAL" />
       <updated>1704983003693</updated>
     </task>
-    <option name="localTasksCounter" value="41" />
+    <task id="LOCAL-00041" summary="NetworkInterCeptor, strings">
+      <created>1705054744844</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1705054744844</updated>
+    </task>
+    <task id="LOCAL-00042" summary="NetworkInterCeptor, strings">
+      <created>1705054955319</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1705054955319</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -525,7 +529,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="color v checkboxu" />
     <MESSAGE value="padding mezi tlacitkem a dropdownem" />
     <MESSAGE value="databaze labels" />
     <MESSAGE value="modules" />
@@ -550,6 +553,7 @@
     <MESSAGE value="Waiting for gps stuff" />
     <MESSAGE value="fixed asking for user permission to GPS" />
     <MESSAGE value="fixed asking for user permission to camera" />
-    <option name="LAST_COMMIT_MESSAGE" value="fixed asking for user permission to camera" />
+    <MESSAGE value="NetworkInterCeptor, strings" />
+    <option name="LAST_COMMIT_MESSAGE" value="NetworkInterCeptor, strings" />
   </component>
 </project>

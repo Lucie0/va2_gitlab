@@ -37,7 +37,6 @@ fun OrangeButton(
                 contentDescription = text,
                 modifier = Modifier.size(18.dp)
             )
-            // todo PETR: mezera mezi iconou a textem 8.dp
             Spacer(Modifier.width(8.dp))
         }
         Text(text)

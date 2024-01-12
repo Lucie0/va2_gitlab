@@ -167,7 +167,7 @@ fun PlacesScreen(
                 // tlacitko Zobrazit v mape
                 OrangeButton(
                     text = stringResource(R.string.Places_show_in_map),
-                    enabled = viewModel.types.value.isNotEmpty()// todo && currentLocation.lat != null
+                    enabled = viewModel.types.value.isNotEmpty()
                 ) {
                     // GPS
                     if (hasLocationPermission(context)) {

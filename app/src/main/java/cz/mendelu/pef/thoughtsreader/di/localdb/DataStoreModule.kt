@@ -20,3 +20,10 @@ object DataStoreRepositoryModule {
             IDataStoreRepository = DataStoreRepositoryImpl(MainApplication.appContext)
 
 }
+
+// todo @Provides
+//    @Singleton
+//    fun provideDataStoreRepository(@ApplicationContext context: Context):
+//            IDataStoreRepository = DataStoreRepositoryImpl(context)
+//
+//}

@@ -20,6 +20,7 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+//        todo testInstrumentationRunner = "cz.mendelu.pef.petstore.HiltTestRunner"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true

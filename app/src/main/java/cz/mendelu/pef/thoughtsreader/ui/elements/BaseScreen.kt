@@ -48,7 +48,7 @@ fun BaseScreen(
                         modifier = Modifier
 //                            .fillMaxWidth()
                                 .wrapContentWidth(align = Alignment.CenterHorizontally)
-                            .clip(shape = RoundedCornerShape(15.dp)), // todo TOPAPPBAR proc neni zaobleny?
+                            .clip(shape = RoundedCornerShape(15.dp)),
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         if (topBarText != null) {
