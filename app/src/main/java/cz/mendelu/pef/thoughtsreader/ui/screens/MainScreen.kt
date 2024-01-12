@@ -51,7 +51,7 @@ fun MainScreen(
         )
     }
     BaseScreen(
-        topBarText = "Thoughts Reader",
+        topBarText = stringResource(id = R.string.app_name),
     ) {
         MainScreenContent(
             paddingValues = PaddingValues(basicMargin()),
