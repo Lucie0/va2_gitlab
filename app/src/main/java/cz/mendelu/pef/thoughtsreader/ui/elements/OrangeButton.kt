@@ -20,6 +20,7 @@ fun OrangeButton(
     text: String,
     icon:  ImageVector? = null,
     enabled: Boolean = true,
+    modifier: Modifier? = Modifier,
     onClick: () -> Unit
 ){
     Button(
@@ -29,7 +30,8 @@ fun OrangeButton(
             contentColor = basicTextColor()
         ),
         contentPadding = PaddingValues(start = if (icon == null) 24.dp else 16.dp, end=24.dp),
-        enabled = enabled
+        enabled = enabled,
+        modifier = Modifier
     ) {
         if (icon != null) {
             Icon(
