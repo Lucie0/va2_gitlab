@@ -17,6 +17,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.ramcosta.composedestinations.DestinationsNavHost
 import cz.mendelu.pef.thoughtsreader.ui.screens.NavGraphs
+import cz.mendelu.pef.thoughtsreader.ui.screens.TestTagImage
 import cz.mendelu.pef.thoughtsreader.ui.theme.ThoughtsReaderTheme
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -48,6 +49,12 @@ class MainScreenTests {
     @Test
     fun test_is_displayed_buttons(){
         launchLoginScreenWithNavigation()
+
+        with(composeRule) {
+            onNodeWithTag(TestTagImage).assertIsDisplayed()
+
+            waitForIdle()
+        }
     }
 
     //  2 - HIGH
