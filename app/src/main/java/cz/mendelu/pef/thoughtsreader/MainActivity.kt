@@ -120,19 +120,17 @@ class MainActivity : ComponentActivity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-//        if (requestCode === request_Code) {
-            if (resultCode == RESULT_OK) {
-                val returnedResult = data?.getStringExtra("key")
-                println(data)
-                println()
-                // OR
-                // String returnedResult = data.getDataString();
-                println("*** $returnedResult")
-                if (returnedResult != null) {
-                    viewModel.setLabels(returnedResult)
-                }
+        if (resultCode == RESULT_OK) {
+            val returnedResult = data?.getStringExtra("key")
+            println(data)
+            println()
+            // OR
+            // String returnedResult = data.getDataString();
+            println("*** $returnedResult")
+            if (returnedResult != null) {
+                viewModel.setLabels(returnedResult)
             }
-//        }
+        }
     }
 }
 

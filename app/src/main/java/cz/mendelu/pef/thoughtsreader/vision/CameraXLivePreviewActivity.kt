@@ -195,9 +195,9 @@ class CameraXLivePreviewActivity(
             imageProcessor!!.stop()
         }
 //        imageProcessor =
-            imageProcessor = LabelDetectorProcessor(this, this, ImageLabelerOptions.DEFAULT_OPTIONS)
-                    // smazano okolni cases, protoze potrebuju jen text recognition
-            // step 34 this
+        imageProcessor = LabelDetectorProcessor(this, this, ImageLabelerOptions.DEFAULT_OPTIONS)
+        // smazano okolni cases, protoze potrebuju jen text recognition
+        // step 34 this
 //                        TextRecognitionProcessor(this, this, TextRecognizerOptions.Builder().build())
 
 
