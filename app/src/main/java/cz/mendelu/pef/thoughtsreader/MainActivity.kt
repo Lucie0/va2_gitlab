@@ -5,10 +5,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.runtime.*
-import com.google.android.gms.location.*
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 import com.ramcosta.composedestinations.DestinationsNavHost
-import cz.mendelu.pef.thoughtsreader.ui.screens.NavGraphs
+import cz.mendelu.pef.thoughtsreader.ui.NavGraphs
 import cz.mendelu.pef.thoughtsreader.ui.theme.ThoughtsReaderTheme
 import dagger.hilt.android.AndroidEntryPoint
 

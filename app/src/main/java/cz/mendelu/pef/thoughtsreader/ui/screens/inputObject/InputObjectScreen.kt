@@ -23,10 +23,10 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
+import cz.mendelu.pef.thoughtsreader.ui.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeRadioButton
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 
 @Destination

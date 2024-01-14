@@ -1,12 +1,12 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.places
 
 import android.annotation.SuppressLint
-import com.google.android.gms.location.LocationRequest
 import android.os.Looper
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
@@ -100,6 +100,7 @@ class PlacesScreenVM @Inject constructor(
 //                        )
 //                    }
                 }
+                else -> {}
             }
         }
     }
@@ -126,9 +127,9 @@ class PlacesScreenVM @Inject constructor(
         return list
     }
 
-    override fun removeDashesFromText(text: String): String {
-        return text.replace("_", " ")
-    }
+//    overrideride fun removeDashesFromText(text: String): String {
+//        return text.replace("_", " ")
+//    }
 
     override fun addTypeToList(text: String) {
         types.value = types.value.plus(text)

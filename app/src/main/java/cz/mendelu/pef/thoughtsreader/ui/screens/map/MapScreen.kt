@@ -38,6 +38,7 @@ import cz.mendelu.pef.thoughtsreader.model.Location
 import cz.mendelu.pef.thoughtsreader.model.MyResponse
 import cz.mendelu.pef.thoughtsreader.model.Place
 import cz.mendelu.pef.thoughtsreader.model.UIState
+import cz.mendelu.pef.thoughtsreader.ui.destinations.DetailScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.PlaceholderScreenContent
 
@@ -168,7 +169,7 @@ fun MapScreenContent(
                             renderer = clusterRenderer
                             renderer?.setOnClusterItemClickListener {
                                 // todo ? navigace do detailscreeny?
-//                                navigator.navigate(DetailScreenDestination)
+                                navigator.navigate(DetailScreenDestination(it))
                                 true
                             }
                         }

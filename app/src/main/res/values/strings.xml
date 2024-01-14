@@ -36,5 +36,9 @@
     <string name="M_identification_photo">Object identification via camera</string>
     <string name="M_identification_choose">Object identification via selection</string>
     <string name="M_info">Info</string>
+    <string name="M_testtagimage">testTagImage</string>
+    <string name="M_testtagbtnphoto">testTagBTNPhoto</string>
+    <string name="M_testtagbtnselect">testTagBTNSelect</string>
+    <string name="M_testtagbtninfo">testTagBTNInfo</string>
 
 </resources>

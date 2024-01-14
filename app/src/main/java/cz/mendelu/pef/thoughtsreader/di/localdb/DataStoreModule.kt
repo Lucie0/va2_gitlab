@@ -1,11 +1,12 @@
 package cz.mendelu.pef.thoughtsreader.di.localdb
 
-import cz.mendelu.pef.thoughtsreader.MainApplication
+import android.content.Context
 import cz.mendelu.pef.thoughtsreader.datastore.DataStoreRepositoryImpl
 import cz.mendelu.pef.thoughtsreader.datastore.IDataStoreRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
@@ -16,8 +17,8 @@ object DataStoreRepositoryModule {
 
     @Provides
     @Singleton
-    fun provideDataStoreRepository():
-            IDataStoreRepository = DataStoreRepositoryImpl(MainApplication.appContext)
+    fun provideDataStoreRepository(@ApplicationContext context: Context):
+            IDataStoreRepository = DataStoreRepositoryImpl(context)
 
 }
 

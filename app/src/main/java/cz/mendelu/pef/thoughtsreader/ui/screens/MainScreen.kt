@@ -11,7 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,18 +21,21 @@ import com.ramcosta.composedestinations.annotation.RootNavGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
+import cz.mendelu.pef.thoughtsreader.ui.destinations.InfoScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.destinations.InputObjectScreenDestination
+import cz.mendelu.pef.thoughtsreader.ui.destinations.ObjectIdentifiedScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InfoScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InputObjectScreenDestination
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
+//import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InfoScreenDestination
+//import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.InputObjectScreenDestination
+//import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
 
-const val TestTagImage = "testTagImage"
-const val TestTagBTNPhoto = "testTagBTNPhoto"
-const val TestTagBTNSelect = "testTagBTNSelect"
-const val TestTagBTNInfo = "testTagBTNInfo"
+//const val TestTagImage = context.getString(R.string.M_testtagimage)
+//const val TestTagBTNPhoto = context.getString(R.string.testtagbtnphoto)
+//const val TestTagBTNSelect = context.getString(R.string.testtagbtnselect)
+//const val TestTagBTNInfo = context.getString(R.string.M_testtagbtninfo)
 
 @RootNavGraph(start = true)
 @Destination(start = true)
@@ -85,14 +87,15 @@ fun MainScreenContent(
             painterResource(R.drawable.va2_design),
             contentDescription = "",
             contentScale = ContentScale.FillWidth,
-            modifier = Modifier.padding(basicMargin() * 2)
-                .testTag(TestTagImage)
+            modifier = Modifier
+                .padding(basicMargin() * 2)
+//                .testTag(TestTagImage)
             )
 
         // tlacitko Vyfotit objekt
         OrangeButton(
             text = stringResource(R.string.M_identification_photo),
-            modifier = Modifier.testTag(TestTagBTNPhoto)
+//            modifier = Modifier.testTag(TestTagBTNPhoto)
         ) {
             //            var labels = listOf<ImageLabel>(ImageLabel("pok1",0.5f, 0),ImageLabel("pok2",0.5f, 0),ImageLabel("pok1",0.5f, 0))
 //            val labels = arrayListOf<Label>(Label(100, "chair"), Label(99, "musical instrument"))
@@ -105,14 +108,14 @@ fun MainScreenContent(
         // tlacitko Rucne vyhledat
         OrangeButton(
             text = stringResource(R.string.M_identification_choose),
-            modifier = Modifier.testTag(TestTagBTNSelect)
+//            modifier = Modifier.testTag(TestTagBTNSelect)
         ) {
             navigator!!.navigate(InputObjectScreenDestination())
         }
         // tlacitko Info
         OrangeButton(
             text = stringResource(R.string.M_info),
-            modifier = Modifier.testTag(TestTagBTNInfo)
+//            modifier = Modifier.testTag(TestTagBTNInfo)
         ) {
             navigator!!.navigate(InfoScreenDestination())
 //            navigator!!.navigate(CannotRecognizeObjectScreenDestination(Exception("MyException")))

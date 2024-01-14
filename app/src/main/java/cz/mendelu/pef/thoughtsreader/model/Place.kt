@@ -7,6 +7,8 @@ import java.io.Serializable
 data class Place(
     var latitude: Double,
     var longitude: Double,
+    var vicinity: String,
+    var name: String,
 ) : Serializable, ClusterItem {
 
     var id: Long? = null

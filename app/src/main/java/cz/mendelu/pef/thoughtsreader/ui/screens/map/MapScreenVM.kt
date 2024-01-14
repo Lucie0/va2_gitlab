@@ -24,8 +24,6 @@ class MapScreenVM @Inject constructor(
     var uiState: MutableState<MapScreenUIState> = mutableStateOf(MapScreenUIState.Init)
 
     var types: ArrayList<String> = arrayListOf()
-
-
     init {
         // gettnuti kvuli points of interest
         println("*** $types")
@@ -116,7 +114,14 @@ class MapScreenVM @Inject constructor(
         var list = listOf<Place>()
         response.results?.forEach {
             if (it?.geometry?.location?.lat != null && it.geometry?.location?.lng != null) {
-                list = list.plus(Place(latitude = it.geometry?.location?.lat!!, longitude = it.geometry?.location?.lng!!))
+                list = list.plus(
+                    Place(
+                        latitude = it.geometry?.location?.lat!!,
+                        longitude = it.geometry?.location?.lng!!,
+                        vicinity = it.vicinity!!,
+                        name = it.name!!
+                    )
+                )
             }
         }
         println(list)

@@ -14,10 +14,13 @@ import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
 import com.ramcosta.composedestinations.DestinationsNavHost
+import cz.mendelu.pef.thoughtsreader.communication.IRemoteRepository
+import cz.mendelu.pef.thoughtsreader.database.IThoughtsReaderRepository
+import cz.mendelu.pef.thoughtsreader.fake.FakeRemoteRepositoryImpl
+import cz.mendelu.pef.thoughtsreader.fake.FakeTRRepositoryImpl
+import cz.mendelu.pef.thoughtsreader.mock.DataStoreMock
 import cz.mendelu.pef.thoughtsreader.ui.screens.NavGraphs
-import cz.mendelu.pef.thoughtsreader.ui.screens.TestTagImage
 import cz.mendelu.pef.thoughtsreader.ui.theme.ThoughtsReaderTheme
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -33,6 +36,10 @@ import org.junit.runners.MethodSorters
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class MainScreenTests {
 
+    private lateinit var dataStore: DataStoreMock
+    private lateinit var database: IThoughtsReaderRepository
+    private lateinit var api: IRemoteRepository
+
     private lateinit var navController: NavHostController
 
     @get:Rule(order = 0)
@@ -44,6 +51,11 @@ class MainScreenTests {
     @Before
     fun setUp() {
         hiltRule.inject()
+
+        dataStore = DataStoreMock()
+        database = FakeTRRepositoryImpl()
+        api = FakeRemoteRepositoryImpl()
+
     }
 
     @Test
@@ -51,11 +63,67 @@ class MainScreenTests {
         launchLoginScreenWithNavigation()
 
         with(composeRule) {
-            onNodeWithTag(TestTagImage).assertIsDisplayed()
+//            onNodeWithText(activity.getString(R.string.M_ide)).assertIsDisplayed()
+            onNodeWithText(activity.getString(R.string.M_identification_photo)).assertIsDisplayed()
+            onNodeWithText(activity.getString(R.string.M_identification_choose)).assertIsDisplayed()
+            onNodeWithText(activity.getString(R.string.M_info)).assertIsDisplayed()
 
             waitForIdle()
+            Thread.sleep(1000)
         }
     }
+
+    @Test
+    fun test_navigation_to_photo_screen(){
+        // potreba DataStore
+        // do nej napsat, ze mam uz labely
+        dataStore.setLabels1("Label,Label1")
+        launchLoginScreenWithNavigation()
+
+        with(composeRule) {
+            onNodeWithText(activity.getString(R.string.M_identification_photo)).assertIsDisplayed()
+            onNodeWithText(activity.getString(R.string.M_identification_photo)).performClick()
+
+            waitForIdle()
+            Thread.sleep(5000)
+
+            onNodeWithText(activity.getString(R.string.OId_capture_an_object)).assertIsDisplayed()
+        }
+    }
+
+//    @Test
+//    fun test_navigation_to_selection_screen(){
+        // todo potreba DB
+////        database.getAllLabels()
+//
+//        launchLoginScreenWithNavigation()
+//
+//        with(composeRule) {
+//            onNodeWithText(activity.getString(R.string.M_identification_choose)).assertIsDisplayed()
+//            onNodeWithText(activity.getString(R.string.M_identification_choose)).performClick()
+//
+//            waitForIdle()
+//            Thread.sleep(5000)
+//
+//            onNodeWithText(activity.getString(R.string.IanO_choose_category_of_object)).assertIsDisplayed()
+//        }
+//    }
+    @Test
+    fun test_navigation_to_info_screen(){
+        launchLoginScreenWithNavigation()
+
+        with(composeRule) {
+            onNodeWithText(activity.getString(R.string.M_info)).assertIsDisplayed()
+            onNodeWithText(activity.getString(R.string.M_info)).performClick()
+
+            waitForIdle()
+            Thread.sleep(5000)
+
+            onNodeWithText(activity.getString(R.string.I_version)).assertIsDisplayed()
+
+        }
+    }
+
 
     //  2 - HIGH
 //    @Test
@@ -147,7 +215,7 @@ class MainScreenTests {
     private fun launchLoginScreenWithNavigation() {
         composeRule.activity.setContent {
             ThoughtsReaderTheme {
-                navController = rememberNavController()
+//                navController = rememberNavController()
                 DestinationsNavHost(navGraph = NavGraphs.root)
 //                MainNavHost(
 //                    navController = navController,

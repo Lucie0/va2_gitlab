@@ -31,4 +31,9 @@
     <string name="M_identification_photo">Identifikace objektu pomocí fotografie</string>
     <string name="M_identification_choose">Identifikace objektu pomocí výběru</string>
     <string name="M_info">Info</string>
+
+    <string name="M_testtagimage">testTagImage</string>
+    <string name="M_testtagbtnphoto">testTagBTNPhoto</string>
+    <string name="M_testtagbtnselect">testTagBTNSelect</string>
+    <string name="M_testtagbtninfo">testTagBTNInfo</string>
 </resources>

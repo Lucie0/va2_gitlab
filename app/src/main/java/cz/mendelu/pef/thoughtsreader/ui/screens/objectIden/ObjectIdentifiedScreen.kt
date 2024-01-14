@@ -42,15 +42,18 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.UIState
+import cz.mendelu.pef.thoughtsreader.ui.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
-import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesErrors
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 import cz.mendelu.pef.thoughtsreader.vision.CameraXLivePreviewActivity
+
+//const val TestTagTextOI = "testTagTextOI"
+//const val TestTagTextOIBeforeCamera = "testTagTextOIBeforeCamera"
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Destination
@@ -138,7 +141,8 @@ fun ObjectIdentifiedScreenContent(
         if ((label == null) or (label == "")) {
             Text(
                 stringResource(R.string.OId_to_identification_click_on_button),
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium,
+//                modifier = Modifier.testTag(TestTagTextOI)
             )
 
             Spacer(modifier = Modifier.padding(basicMargin()))
@@ -172,7 +176,8 @@ fun ObjectIdentifiedScreenContent(
                     R.string.OId_object_identified_in_more_categories,
                     labels.size
                 ),
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium,
+//                modifier = Modifier.testTag(TestTagTextOIBeforeCamera)
             )
 
             // dropdown
