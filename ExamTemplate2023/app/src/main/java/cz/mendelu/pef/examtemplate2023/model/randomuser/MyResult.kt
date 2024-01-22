@@ -4,6 +4,7 @@ import com.squareup.moshi.JsonClass
 import cz.mendelu.pef.examtemplate2023.model.MyDob
 import cz.mendelu.pef.examtemplate2023.model.MyId
 import cz.mendelu.pef.examtemplate2023.model.MyLogin
+import cz.mendelu.pef.examtemplate2023.model.MyPicture
 
 
 @JsonClass(generateAdapter = true)
@@ -24,6 +25,8 @@ data class MyResult(
     var registered: MyDob?,
     var phone: String?,
     var id: MyId?,
+    var picture: MyPicture?,
+    var nat: String?
 
     )
 
