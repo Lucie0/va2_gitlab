@@ -172,6 +172,32 @@ class InfoScreenVM @Inject constructor(
                     }
                 }
 
+            val result3 = withContext(Dispatchers.IO) {
+                randomUserRR.getUser()
+            }
+
+            when(result3){
+                is CommunicationResult.Success -> {
+                    data.errors = null
+                    data.randomUser = result3.data
+
+                    apiUiState.value = UIState(
+                        loading = false,
+                        data = data,
+                        errors = null
+                    )
+//                        api2UiState.value = UIState(
+//                            loading = false,
+//                            data = result.data,
+//                            errors = null
+//                        )
+                }
+
+                is CommunicationResult.ConnectionError -> TODO()
+                is CommunicationResult.Error -> TODO()
+                is CommunicationResult.Exception -> TODO()
+            }
+
 
         }
     }

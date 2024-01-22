@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.ramcosta.composedestinations.annotation.Destination
 import cz.mendelu.pef.examtemplate2023.model.Agify
 import cz.mendelu.pef.examtemplate2023.model.Data
@@ -89,9 +90,19 @@ fun InfoScreenContent(
             }
 
             Text("with probability: ${data2.nationalize?.country?.first()?.probability}")
+
+            if (data2.randomUser != null) {
+                AsyncImage(
+                    model = data2.randomUser!!.results.first().picture?.large,
+                    contentDescription = "",
+                )
+                Text("${data2.randomUser!!.results.first().picture?.large}")
+            }
         } else {
             Text("Anything not found")
         }
+
+
     }
 
 }
