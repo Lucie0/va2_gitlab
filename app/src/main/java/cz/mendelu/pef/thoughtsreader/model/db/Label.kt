@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.model
+package cz.mendelu.pef.thoughtsreader.model.db
 
 import androidx.annotation.NonNull
 import androidx.room.ColumnInfo

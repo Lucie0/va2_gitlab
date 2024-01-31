@@ -3,7 +3,7 @@ package cz.mendelu.pef.thoughtsreader.fake
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
 import cz.mendelu.pef.thoughtsreader.communication.IRemoteRepository
 import cz.mendelu.pef.thoughtsreader.mock.ServerMock
-import cz.mendelu.pef.thoughtsreader.model.MyResponse
+import cz.mendelu.pef.thoughtsreader.model.api.MyResponse
 import javax.inject.Inject
 
 class FakeRemoteRepositoryImpl @Inject constructor() : IRemoteRepository {

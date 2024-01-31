@@ -1,10 +1,10 @@
 package cz.mendelu.pef.thoughtsreader.mock
 
 import cz.mendelu.pef.thoughtsreader.communication.API
-import cz.mendelu.pef.thoughtsreader.model.Geometry
-import cz.mendelu.pef.thoughtsreader.model.Location
-import cz.mendelu.pef.thoughtsreader.model.MyResponse
-import cz.mendelu.pef.thoughtsreader.model.MyResult
+import cz.mendelu.pef.thoughtsreader.model.api.Geometry
+import cz.mendelu.pef.thoughtsreader.model.api.Location
+import cz.mendelu.pef.thoughtsreader.model.api.MyResponse
+import cz.mendelu.pef.thoughtsreader.model.api.MyResult
 import retrofit2.Response
 
 object ServerMock: API {

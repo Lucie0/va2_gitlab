@@ -1,19 +1,9 @@
 package cz.mendelu.pef.thoughtsreader
 
-//import cz.mendelu.pef.petstore.ui.activities.MainActivity
-//import cz.mendelu.pef.petstore.ui.navigation.MainNavHost
-//import cz.mendelu.pef.petstore.ui.screens.listofpets.RouteListOfPets
-//import cz.mendelu.pef.petstore.ui.screens.login.RouteLogin
-//import cz.mendelu.pef.petstore.ui.screens.login.TestTagLoginButton
-//import cz.mendelu.pef.petstore.ui.screens.login.TestTagLoginInputEmail
-//import cz.mendelu.pef.petstore.ui.screens.login.TestTagLoginInputEmailError
-//import cz.mendelu.pef.petstore.ui.screens.login.TestTagLoginInputPassword
-//import cz.mendelu.pef.petstore.ui.screens.login.TestTagLoginInputPasswordError
 import androidx.activity.compose.setContent
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.navigation.NavHostController
 import com.ramcosta.composedestinations.DestinationsNavHost
 import cz.mendelu.pef.thoughtsreader.communication.IRemoteRepository
 import cz.mendelu.pef.thoughtsreader.database.IThoughtsReaderRepository
@@ -40,7 +30,7 @@ class MainScreenTests {
     private lateinit var database: IThoughtsReaderRepository
     private lateinit var api: IRemoteRepository
 
-    private lateinit var navController: NavHostController
+//    private lateinit var navController: NavHostController
 
     @get:Rule(order = 0)
     val hiltRule = HiltAndroidRule(this)
@@ -73,6 +63,13 @@ class MainScreenTests {
         }
     }
 
+//    @Test
+//    fun skip_camera_screen(){
+//        with(composeRule){
+//            Text(text = "")
+//        }
+//    }
+
     @Test
     fun test_navigation_to_photo_screen(){
         // potreba DataStore
@@ -93,7 +90,7 @@ class MainScreenTests {
 
 //    @Test
 //    fun test_navigation_to_selection_screen(){
-        // todo potreba DB
+////         todo pada na appcontext
 ////        database.getAllLabels()
 //
 //        launchLoginScreenWithNavigation()
@@ -108,6 +105,7 @@ class MainScreenTests {
 //            onNodeWithText(activity.getString(R.string.IanO_choose_category_of_object)).assertIsDisplayed()
 //        }
 //    }
+
     @Test
     fun test_navigation_to_info_screen(){
         launchLoginScreenWithNavigation()

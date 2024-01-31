@@ -9,7 +9,7 @@ import com.google.maps.android.clustering.Cluster
 import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.clustering.view.DefaultClusterRenderer
 import cz.mendelu.pef.thoughtsreader.R
-import cz.mendelu.pef.thoughtsreader.model.Place
+import cz.mendelu.pef.thoughtsreader.model.db.Place
 
 class CustomMapRenderer(
     // context nemam k dispozici, tak z nej bude promenna

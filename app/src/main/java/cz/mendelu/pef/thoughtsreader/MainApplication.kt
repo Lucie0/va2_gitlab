@@ -19,6 +19,8 @@ class MainApplication : Application() {
     }
 
     companion object {
+//        @Inject
+//        @ApplicationContext
         lateinit var appContext: Context
             private set
     }

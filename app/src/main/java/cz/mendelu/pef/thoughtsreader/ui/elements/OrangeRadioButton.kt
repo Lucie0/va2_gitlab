@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 
 
 /*
@@ -84,10 +84,10 @@ fun OrangeRadioButton(
         RadioButton(
             selected = (text == selectedOption),
             onClick = null, // null recommended for accessibility with screenreaders
-            colors = androidx.compose.material3.RadioButtonDefaults.colors(
-                selectedColor = getTintColor(),
-                unselectedColor = getTintColor()
-            )
+//            colors = androidx.compose.material3.RadioButtonDefaults.colors(
+//                selectedColor = getTintColor(),
+//                unselectedColor = getTintColor()
+//            )
         )
         Text(
             text = text,

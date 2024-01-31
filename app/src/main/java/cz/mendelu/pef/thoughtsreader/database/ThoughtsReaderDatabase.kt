@@ -4,13 +4,16 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import cz.mendelu.pef.thoughtsreader.model.Label
+import androidx.room.TypeConverters
+import cz.mendelu.pef.thoughtsreader.model.db.Label
+import cz.mendelu.pef.thoughtsreader.model.db.Place
 
 @Database(
-    entities = [Label::class],
-    version = 1,
+    entities = [Label::class, Place::class],
+    version = 2,
     exportSchema = true
 )
+@TypeConverters(Converters::class)
 abstract class ThoughtsReaderDatabase :
     RoomDatabase() { // abychom pracovali se soubory, potrebujeme context
 
@@ -29,6 +32,7 @@ abstract class ThoughtsReaderDatabase :
                             "thoughts_reader_database"
                         )
                             .createFromAsset("database/init.db")
+                            .addTypeConverter(Converters())
                             .build()
                     }
                 }

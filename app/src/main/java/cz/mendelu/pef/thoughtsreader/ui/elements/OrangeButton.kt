@@ -12,8 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
-import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 
 @Composable
 fun OrangeButton(
@@ -26,8 +26,8 @@ fun OrangeButton(
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(
-            containerColor = getTintColor(),
-            contentColor = basicTextColor()
+//            containerColor = getTintColor(),
+//            contentColor = basicTextColor()
         ),
         contentPadding = PaddingValues(start = if (icon == null) 24.dp else 16.dp, end=24.dp),
         enabled = enabled,

@@ -1,7 +1,7 @@
 package cz.mendelu.pef.thoughtsreader.communication
 
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
-import cz.mendelu.pef.thoughtsreader.model.MyResponse
+import cz.mendelu.pef.thoughtsreader.model.api.MyResponse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

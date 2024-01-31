@@ -1,6 +1,6 @@
 package cz.mendelu.pef.thoughtsreader.communication
 
-import cz.mendelu.pef.thoughtsreader.model.MyResponse
+import cz.mendelu.pef.thoughtsreader.model.api.MyResponse
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query

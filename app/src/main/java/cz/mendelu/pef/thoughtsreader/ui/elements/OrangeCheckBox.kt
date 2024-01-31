@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesScreenActions
-import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 
 @Composable
 fun OrangeCheckBox(
@@ -49,9 +48,9 @@ fun OrangeCheckBox(
         Checkbox(
             checked = checkedState,
             onCheckedChange = null,
-            colors = CheckboxDefaults.colors(
-                checkedColor = getTintColor()
-            )
+//            colors = CheckboxDefaults.colors(
+//                checkedColor = getTintColor()
+//            )
         )
         Text(
             text = text,

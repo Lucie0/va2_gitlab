@@ -21,19 +21,39 @@
     <string name="OId_choose_category">Vybrat kategorii</string>
     <string name="OId_category">Kategorie</string>
     <string name="OId_capture_again">Znovu vyfotit</string>
-    <string name="OId_title">Identifikace objektu</string>
+    <string name="OId_title">Klasifikace objektu</string>
 
     <string name="Places_title">Místa</string>
     <string name="Places_show_in_map">Zobrazit v mapě</string>
     <string name="Places_results_not_found_choose_another_category">Nenalezeny žádné výsledky, vyberte jinou kategorii.</string>
     <string name="Places_choose_type_of_place">Vyberte typ místa, které chcete zobrazit v mapě:</string>
 
-    <string name="M_identification_photo">Identifikace objektu pomocí fotografie</string>
-    <string name="M_identification_choose">Identifikace objektu pomocí výběru</string>
+<!--    <string name="M_identification_photo">Identifikace objektu pomocí fotografie</string>-->
+    <string name="M_identification_photo">Najít místo pomocí fotografie</string>
+<!--    <string name="M_identification_choose">Identifikace objektu pomocí výběru</string>-->
+    <string name="M_identification_choose">Najít místo pomocí výběru</string>
     <string name="M_info">Info</string>
+    <string name="M_favorite_places">Oblíbená místa</string>
 
     <string name="M_testtagimage">testTagImage</string>
     <string name="M_testtagbtnphoto">testTagBTNPhoto</string>
     <string name="M_testtagbtnselect">testTagBTNSelect</string>
     <string name="M_testtagbtninfo">testTagBTNInfo</string>
+
+    <string name="D_rating">Hodnocení: %1$s</string>
+    <string name="D_open_now">Nyní otevřeno: %1$s</string>
+    <string name="yes">ano</string>
+    <string name="no">ne</string>
+
+    <string name="D_detail_about_place">Podrobnosti o místě:</string>
+    <string name="D_categories">Kategorie:</string>
+    <string name="D_title">Detail</string>
+    <string name="D_place_was_added_to_favorites_places">Místo bylo přidáno do oblíbených</string>
+    <string name="D_place_was_removed_from_favorites_places">Místo bylo odebráno z oblíbených</string>
+
+    <string name="LP_title">Oblíbená místa</string>
+    <string name="LOP_no_favorite_places">Žádná oblíbená místa</string>
+
+
+
 </resources>

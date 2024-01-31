@@ -26,19 +26,33 @@
     <string name="OId_choose_category">Choose category</string>
     <string name="OId_category">Category</string>
     <string name="OId_capture_again">Take a picture again</string>
-    <string name="OId_title">Object Identification</string>
+    <string name="OId_title">Object classification</string>
 
     <string name="Places_title">Places</string>
     <string name="Places_show_in_map">Show in map</string>
     <string name="Places_results_not_found_choose_another_category">No results found, please select another category.</string>
     <string name="Places_choose_type_of_place">Choose type of place to show in map:</string>
 
-    <string name="M_identification_photo">Object identification via camera</string>
-    <string name="M_identification_choose">Object identification via selection</string>
+    <string name="M_identification_photo">Find place via camera</string>
+    <string name="M_identification_choose">Find place via selection</string>
+    <string name="M_favorite_places">Favorite places</string>
     <string name="M_info">Info</string>
+
     <string name="M_testtagimage">testTagImage</string>
     <string name="M_testtagbtnphoto">testTagBTNPhoto</string>
     <string name="M_testtagbtnselect">testTagBTNSelect</string>
     <string name="M_testtagbtninfo">testTagBTNInfo</string>
+    <string name="D_rating">Rating: %1$s</string>
+    <string name="D_open_now">Open now: %1$s</string>
+    <string name="yes">yes</string>
+    <string name="no">no</string>
+    <string name="D_detail_about_place">Details about place:</string>
+    <string name="D_categories">Categories:</string>
+    <string name="D_title">Detail</string>
+    <string name="D_place_was_added_to_favorites_places">Place was added to Favorites Places</string>
+    <string name="D_place_was_removed_from_favorites_places">Place was removed from Favorites Places</string>
+    <string name="LP_title">List of Favorite Places</string>
+    <string name="LOP_no_favorite_places">No favorite places</string>
+
 
 </resources>

@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.model
+package cz.mendelu.pef.thoughtsreader.model.api
 
 import com.squareup.moshi.JsonClass
 import java.io.Serializable

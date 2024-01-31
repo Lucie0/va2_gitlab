@@ -9,8 +9,8 @@ import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.database.IThoughtsReaderRepository
-import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
+import cz.mendelu.pef.thoughtsreader.model.db.Label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -23,11 +23,11 @@ class InputObjectVM @Inject constructor(private val repository: IThoughtsReaderR
     var uiState: MutableState<UIState<List<Label>, InputObjectErrors>> = mutableStateOf(UIState())
     var labels: List<Label> = listOf()
 
-    init {
-        loadLabels()
-    }
+//    init {
+//        loadLabels()
+//    }
 
-    private fun loadLabels(){
+    fun loadLabels(){
         launch {
             repository.getAllLabels().collect(){
                 uiState.value = UIState(

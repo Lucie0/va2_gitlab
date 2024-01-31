@@ -10,6 +10,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,12 +22,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.R
-import cz.mendelu.pef.thoughtsreader.model.Label
 import cz.mendelu.pef.thoughtsreader.model.UIState
-import cz.mendelu.pef.thoughtsreader.ui.destinations.PlacesScreenDestination
+import cz.mendelu.pef.thoughtsreader.model.db.Label
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeRadioButton
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
 
 @Destination
@@ -42,6 +43,11 @@ fun InputObjectScreen(
     viewModel.uiState.value.let {
         uiState.value = it
     }
+
+    LaunchedEffect(key1 = 1) {
+        viewModel.loadLabels()
+    }
+
 
 
     //GPS

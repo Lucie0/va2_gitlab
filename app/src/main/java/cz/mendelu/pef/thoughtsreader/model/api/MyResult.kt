@@ -1,4 +1,4 @@
-package cz.mendelu.pef.thoughtsreader.model
+package cz.mendelu.pef.thoughtsreader.model.api
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -28,7 +28,7 @@ data class MyResult(
     @Json(name = "plus_code")
     var plusCode: PlusCode?,
 
-    var rating: Float?,
+    var rating: Double?,
     var reference: String?,
     var scope: String?,
     var types: List<String?>?,

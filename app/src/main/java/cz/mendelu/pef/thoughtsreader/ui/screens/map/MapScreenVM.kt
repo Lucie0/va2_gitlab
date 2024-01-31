@@ -6,9 +6,10 @@ import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
 import cz.mendelu.pef.thoughtsreader.communication.RemoteRepositoryImpl
-import cz.mendelu.pef.thoughtsreader.model.MyResponse
-import cz.mendelu.pef.thoughtsreader.model.Place
+import cz.mendelu.pef.thoughtsreader.database.IThoughtsReaderRepository
 import cz.mendelu.pef.thoughtsreader.model.UIState
+import cz.mendelu.pef.thoughtsreader.model.api.MyResponse
+import cz.mendelu.pef.thoughtsreader.model.db.Place
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -18,11 +19,13 @@ import javax.inject.Inject
 @HiltViewModel
 class MapScreenVM @Inject constructor(
     private val remoteRepository: RemoteRepositoryImpl,
+    private val repository: IThoughtsReaderRepository
     ) : BaseViewModel() {
 
     val apiUiState: MutableState<UIState<MyResponse, MapErrors>> = mutableStateOf(UIState())
     var uiState: MutableState<MapScreenUIState> = mutableStateOf(MapScreenUIState.Init)
 
+    var placeToShow: Place? = null
     var types: ArrayList<String> = arrayListOf()
     init {
         // gettnuti kvuli points of interest
@@ -109,6 +112,11 @@ class MapScreenVM @Inject constructor(
             .replace("]", "")
             .replace(" ", "")
     }
+    fun findPlace(item: Place) {
+        launch {
+            placeToShow =repository.findPlace(item)
+        }
+    }
 
     fun convertFromMyResponseToPlace(response: MyResponse): MutableList<Place> {
         var list = listOf<Place>()
@@ -119,7 +127,10 @@ class MapScreenVM @Inject constructor(
                         latitude = it.geometry?.location?.lat!!,
                         longitude = it.geometry?.location?.lng!!,
                         vicinity = it.vicinity!!,
-                        name = it.name!!
+                        name = it.name!!,
+                        openingHours = it.openingHours?.openNow.toString(),
+                        rating = it.rating,
+                        types = it.types
                     )
                 )
             }

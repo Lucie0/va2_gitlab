@@ -4,7 +4,7 @@ package cz.mendelu.pef.thoughtsreader.ui.screens.camera
 //import androidx.compose.ui.res.stringResource
 //import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 //import cz.mendelu.pef.thoughtsreader.R
-//import cz.mendelu.pef.thoughtsreader.model.Label
+//import cz.mendelu.pef.thoughtsreader.model.db.Label
 //import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
 //import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.ObjectIdentifiedScreenDestination
 //

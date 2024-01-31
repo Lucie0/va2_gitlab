@@ -11,8 +11,8 @@ import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.architecture.BaseViewModel
 import cz.mendelu.pef.thoughtsreader.architecture.CommunicationResult
 import cz.mendelu.pef.thoughtsreader.communication.RemoteRepositoryImpl
-import cz.mendelu.pef.thoughtsreader.model.MyResponse
 import cz.mendelu.pef.thoughtsreader.model.UIState
+import cz.mendelu.pef.thoughtsreader.model.api.MyResponse
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

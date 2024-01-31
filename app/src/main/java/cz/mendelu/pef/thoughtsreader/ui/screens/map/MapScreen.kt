@@ -34,13 +34,13 @@ import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.map.CustomMapRenderer
-import cz.mendelu.pef.thoughtsreader.model.Location
-import cz.mendelu.pef.thoughtsreader.model.MyResponse
-import cz.mendelu.pef.thoughtsreader.model.Place
 import cz.mendelu.pef.thoughtsreader.model.UIState
-import cz.mendelu.pef.thoughtsreader.ui.destinations.DetailScreenDestination
+import cz.mendelu.pef.thoughtsreader.model.api.Location
+import cz.mendelu.pef.thoughtsreader.model.api.MyResponse
+import cz.mendelu.pef.thoughtsreader.model.db.Place
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.PlaceholderScreenContent
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.DetailScreenDestination
 
 @Destination
 @Composable
@@ -97,7 +97,8 @@ fun MapScreen(
             paddingValues = it,
             navigator = navigator,
             mapData = viewModel.convertFromMyResponseToPlace(apiUiState.value.data!!),
-            currentLocation = currentLocation
+            currentLocation = currentLocation,
+            viewModel = viewModel
         )
     }
 }
@@ -108,7 +109,8 @@ fun MapScreenContent(
     paddingValues: PaddingValues,
     navigator: DestinationsNavigator,
     mapData: MutableList<Place>,
-    currentLocation: Location
+    currentLocation: Location,
+    viewModel: MapScreenVM
 ) {
     // map
     val mapUiSettings by remember {
@@ -168,8 +170,8 @@ fun MapScreenContent(
                             algorithm = GridBasedAlgorithm()
                             renderer = clusterRenderer
                             renderer?.setOnClusterItemClickListener {
-                                // todo ? navigace do detailscreeny?
-                                navigator.navigate(DetailScreenDestination(it))
+                                viewModel.findPlace(it)
+                                navigator.navigate(DetailScreenDestination(it, viewModel.placeToShow != null))
                                 true
                             }
                         }

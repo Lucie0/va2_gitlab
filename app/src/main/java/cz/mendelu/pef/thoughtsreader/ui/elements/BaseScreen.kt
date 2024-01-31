@@ -5,7 +5,6 @@ package cz.mendelu.pef.thoughtsreader.ui.elements
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
@@ -13,12 +12,11 @@ import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
-import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
-import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
-import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.getBackgroundColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.noneMargin
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,8 +36,8 @@ fun BaseScreen(
 ) {
 
     Scaffold(
-        contentColor = basicTextColor(),
-        containerColor = getBackgroundColor(),
+//        contentColor = basicTextColor(),
+//        containerColor = getBackgroundColor(),
         floatingActionButton = floatingActionButton,
         topBar = {
             TopAppBar(
@@ -48,14 +46,15 @@ fun BaseScreen(
                         modifier = Modifier
 //                            .fillMaxWidth()
                                 .wrapContentWidth(align = Alignment.CenterHorizontally)
-                            .clip(shape = RoundedCornerShape(15.dp)),
+//                            .clip(shape = RoundedCornerShape(15.dp)),
+                                ,
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         if (topBarText != null) {
                             Text(
                                 text = topBarText,
                                 style = MaterialTheme.typography.titleLarge,
-                                color = basicTextColor(),
+//                                color = basicTextColor(),
                                 modifier = Modifier
                                     .padding(start = 0.dp)
 //                                    .weight(1.5f),
@@ -70,13 +69,13 @@ fun BaseScreen(
                             Icon(
                                 imageVector = Icons.Filled.ArrowBack,
                                 contentDescription = "Back",
-                                tint = basicTextColor()
+//                                tint = basicTextColor()
                             )
                         }
                     }
                 },
                 colors = topAppBarColors(
-                    containerColor = getTintColor(),
+//                    containerColor = getTintColor(),
                 )
             )
         },

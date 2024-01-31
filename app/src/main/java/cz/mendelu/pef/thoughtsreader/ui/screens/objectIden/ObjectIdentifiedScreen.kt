@@ -1,5 +1,7 @@
 package cz.mendelu.pef.thoughtsreader.ui.screens.objectIden
 
+//import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
+//import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -19,7 +21,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -42,13 +43,11 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import cz.mendelu.pef.thoughtsreader.MainActivity
 import cz.mendelu.pef.thoughtsreader.R
 import cz.mendelu.pef.thoughtsreader.model.UIState
-import cz.mendelu.pef.thoughtsreader.ui.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.elements.BaseScreen
 import cz.mendelu.pef.thoughtsreader.ui.elements.OrangeButton
+import cz.mendelu.pef.thoughtsreader.ui.screens.destinations.PlacesScreenDestination
 import cz.mendelu.pef.thoughtsreader.ui.screens.places.PlacesErrors
 import cz.mendelu.pef.thoughtsreader.ui.theme.basicMargin
-import cz.mendelu.pef.thoughtsreader.ui.theme.basicTextColor
-import cz.mendelu.pef.thoughtsreader.ui.theme.getTintColor
 import cz.mendelu.pef.thoughtsreader.ui.theme.halfMargin
 import cz.mendelu.pef.thoughtsreader.vision.CameraXLivePreviewActivity
 
@@ -210,12 +209,12 @@ fun ObjectIdentifiedScreenContent(
                         colors = ExposedDropdownMenuDefaults.textFieldColors(
                             unfocusedContainerColor = Color.Transparent,
                             focusedContainerColor = Color.Transparent,
-                            unfocusedIndicatorColor = getTintColor(),
-                            focusedIndicatorColor = basicTextColor(),
-                            focusedLabelColor = getTintColor(),
-                            unfocusedLabelColor = basicTextColor(),
-                            focusedTrailingIconColor = basicTextColor(),
-                            unfocusedTrailingIconColor = basicTextColor(),
+//                            unfocusedIndicatorColor = getTintColor(),
+//                            focusedIndicatorColor = basicTextColor(),
+//                            focusedLabelColor = getTintColor(),
+//                            unfocusedLabelColor = basicTextColor(),
+//                            focusedTrailingIconColor = basicTextColor(),
+//                            unfocusedTrailingIconColor = basicTextColor(),
                         ),
                         modifier = Modifier.menuAnchor(),
                     )
@@ -234,7 +233,7 @@ fun ObjectIdentifiedScreenContent(
                                     selectedOptionText = opt ?: "no name"
                                     expanded = false
                                 },
-                                colors = MenuDefaults.itemColors(getTintColor()) // barva options
+//                                colors = MenuDefaults.itemColors(getTintColor()) // barva options
                             )
                         }
                     }
